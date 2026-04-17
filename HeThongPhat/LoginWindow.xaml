@@ -1,7 +1,7 @@
 ﻿<Window x:Class="HeThongPhat.LoginWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Đăng Nhập" Height="740" Width="500"
+        Title="Đăng Nhập" Height="740" Width="503"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         WindowStartupLocation="CenterScreen" MouseDown="Window_MouseDown">
 
@@ -26,7 +26,8 @@
                         <Border Width="110" Height="110" CornerRadius="55" Background="White" HorizontalAlignment="Center" BorderBrush="#EEEEEE" BorderThickness="1">
                             <Image Source="pack://application:,,,/HeThongPhat;component/Assets/Logo.png" Margin="6" Stretch="Uniform"/>
                         </Border>
-                        <TextBlock Text="Khoa Rada" Foreground="White" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                        <TextBlock Text="PHẦN MÊM HỖ TRỢ HỌC TẬP" Foreground="White" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                        <TextBlock Text="BINH KHÍ ĐÀI RAĐA SÓNG XEN-TI-MÉT" Foreground="White" FontSize="25" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Grid>
             </Border>

@@ -10,6 +10,9 @@
 
   <ItemGroup>
     <None Remove="Assets\Background.png" />
+    <None Remove="Assets\Background1.jpg" />
+    <None Remove="Assets\Background1.webp" />
+    <None Remove="Assets\Background2.webp" />
     <None Remove="Assets\Banner.png" />
     <None Remove="Assets\Bodieuche.png" />
     <None Remove="Assets\logo.ico" />
@@ -24,6 +27,7 @@
 
   <ItemGroup>
     <Resource Include="Assets\Background.png" />
+    <Resource Include="Assets\Background2.webp" />
     <Resource Include="Assets\Banner.png" />
     <Resource Include="Assets\Bodieuche.png" />
     <Resource Include="Assets\logo.ico" />

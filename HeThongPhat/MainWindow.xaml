@@ -10,8 +10,10 @@
         WindowStartupLocation="CenterScreen" WindowState="Maximized"
         ResizeMode="NoResize">
     <Window.Background>
-        <ImageBrush ImageSource="pack://application:,,,/HeThongPhat;component/Assets/Background.png" 
-                    Stretch="UniformToFill"/>
+        <ImageBrush ImageSource="pack://application:,,,/HeThongPhat;component/Assets/Background2.webp"
+                Stretch="Fill"
+                ViewportUnits="RelativeToBoundingBox"
+                Viewport="0,0.1,1,1"/>
     </Window.Background>
 
     <Window.Resources>
@@ -97,7 +99,7 @@
                 </Border>
 
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="25,0,0,0">
-                    <TextBlock Text="KHOA RADA" FontStyle="Normal" FontWeight="Bold" FontSize="36">
+                    <TextBlock Text="KHOA RAĐA" FontStyle="Normal" FontWeight="Bold" FontSize="36">
                         <TextBlock.Foreground>
                             <SolidColorBrush x:Name="TextColorBrush" Color="#FFD700"/>
                         </TextBlock.Foreground>
@@ -124,14 +126,13 @@
                             </EventTrigger>
                         </TextBlock.Triggers>
                     </TextBlock>
-                    <TextBlock Text="KHOARADAR@GMAIL.COM" FontWeight="Bold" FontSize="16" Foreground="#DC3545" Margin="5,10,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
 
         <Border Grid.Row="1" Grid.ColumnSpan="4" Background="#CC1A233A" ClipToBounds="True">
             <Canvas>
-                <TextBlock Text="CHÀO MỪNG CÁC ĐỒNG CHÍ ĐẾN VỚI HỆ THỐNG QUẢN LÝ DỮ LIỆU KHOA RADA!    CHÀO MỪNG CÁC ĐỒNG CHÍ ĐẾN VỚI HỆ THỐNG QUẢN LÝ DỮ LIỆU KHOA RADA!" 
+                <TextBlock Text="CHÀO MỪNG CÁC ĐỒNG CHÍ ĐẾN VỚI PHẦN MỀM HỖ TRỢ HỌC TẬP BINH KHÍ ĐÀI RAĐA 36Д6M1-1!" 
                            Foreground="#FFD700" FontSize="16" Canvas.Top="6" FontWeight="Bold">
                     <TextBlock.RenderTransform>
                         <TranslateTransform x:Name="Marquee" X="1920"/>
@@ -217,6 +218,18 @@
                                 </Grid>
                             </Border>
 
+                            <Border Style="{StaticResource SidebarItemStyle}" MouseLeftButtonDown="MenuVideo_Click">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="🎬" FontSize="18" Foreground="#4D4D4D"/>
+                                    <TextBlock Grid.Column="1" Text="Video huấn luyện" FontWeight="Bold" FontSize="16" Foreground="#4D4D4D" Margin="15,0,0,0"/>
+                                    <TextBlock Grid.Column="2" Text="&gt;" FontSize="18" Foreground="#4D4D4D" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </Border>
                             <Border Style="{StaticResource SidebarItemStyle}" MouseLeftButtonDown="MenuTN_Click">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -229,19 +242,7 @@
                                     <TextBlock Grid.Column="2" Text=">" FontSize="18" Foreground="#4D4D4D" HorizontalAlignment="Right"/>
                                 </Grid>
                             </Border>
-
-                            <Border Style="{StaticResource SidebarItemStyle}" MouseLeftButtonDown="MenuVideo_Click">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="🎬" FontSize="18" Foreground="#4D4D4D"/>
-                                    <TextBlock Grid.Column="1" Text="Video" FontWeight="Bold" FontSize="16" Foreground="#4D4D4D" Margin="15,0,0,0"/>
-                                    <TextBlock Grid.Column="2" Text=">" FontSize="18" Foreground="#4D4D4D" HorizontalAlignment="Right"/>
-                                </Grid>
-                            </Border>
+                           
                         </StackPanel>
                     </StackPanel>
 

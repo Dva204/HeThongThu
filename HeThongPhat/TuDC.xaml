@@ -56,7 +56,7 @@
                 </Border>
 
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0">
-                    <TextBlock Text="KHOA RADA - TỦ ĐIỀU CHẾ" FontWeight="Bold" FontSize="28" Foreground="#FFD700">
+                    <TextBlock Text="PHẦN MỀM HỖ TRỢ HỌC TẬP BINH KHÍ HỆ THỐNG PHÁT ĐÀI RAĐA 36Д6M1-1" FontWeight="Bold" FontSize="28" Foreground="#FFD700">
                         <TextBlock.Effect>
                             <DropShadowEffect BlurRadius="4" ShadowDepth="2" Color="Black" Opacity="0.8"/>
                         </TextBlock.Effect>
@@ -67,7 +67,7 @@
 
         <Border Grid.Row="1" Background="#CC1A233A" ClipToBounds="True" Margin="0,5,0,0">
             <Canvas>
-                <TextBlock Text="ĐANG HIỂN THỊ SƠ ĐỒ KHỐI CHỨC NĂNG TỦ ĐIỀU CHẾ - HỆ THỐNG RADAR 36D6 M1-1" 
+                <TextBlock Text="SƠ ĐỒ KHỐI CHỨC NĂNG TỦ ĐIỀU CHẾ - HỆ THỐNG RADAR 36D6 M1-1" 
                            Foreground="#00E5FF" FontSize="14" Canvas.Top="5" FontWeight="Bold">
                     <TextBlock.RenderTransform>
                         <TranslateTransform x:Name="MarqueeTuTTH" X="1920"/>
@@ -91,13 +91,14 @@
 
         <Grid Grid.Row="2" Margin="0,5,0,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="8.7*"/>
-                <ColumnDefinition Width="1.3*"/>
+                <ColumnDefinition Width="319*"/>
+                <ColumnDefinition Width="1351*"/>
+                <ColumnDefinition Width="250*"/>
             </Grid.ColumnDefinitions>
 
-            <Image Source="pack://application:,,,/HeThongPhat;component/Assets/Bodieuche.png" Grid.Column="0" Stretch="Fill" />
+            <Image Source="pack://application:,,,/HeThongPhat;component/Assets/Bodieuche.png" Grid.Column="0" Stretch="Fill" Grid.ColumnSpan="2" />
 
-            <Border Grid.Column="1" Background="#1B4332" Padding="10" BorderThickness="1,0,0,0">
+            <Border Grid.Column="1" Background="#1B4332" Padding="10" BorderThickness="1,0,0,0" Grid.ColumnSpan="2" Margin="1351,0,0,0">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>

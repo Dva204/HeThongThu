@@ -61,7 +61,10 @@ namespace HeThongPhat
                 FontSize = 18,
                 FontWeight = FontWeights.Bold,
                 Foreground = Brushes.Black,
-                HorizontalAlignment = HorizontalAlignment.Center
+                HorizontalAlignment = HorizontalAlignment.Center,
+                TextAlignment = TextAlignment.Center,   // căn giữa chữ
+                TextWrapping = TextWrapping.Wrap,       // 🔥 QUAN TRỌNG
+                Width = 180
             });
 
             cardContent.Children.Add(new TextBlock
@@ -113,7 +116,7 @@ namespace HeThongPhat
         private void MenuDuLieuMoPhong_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             // 1. Đổi dòng tiêu đề
-            txtMainTitle.Text = "📝 DỮ LIỆU MÔ PHỎNG HỆ THỐNG RADAR";
+            txtMainTitle.Text = "📝 DỮ LIỆU MÔ PHỎNG";
             
             // 2. Xóa sạch các thẻ cũ trên màn hình
             wrpCards.Children.Clear();
@@ -121,7 +124,7 @@ namespace HeThongPhat
             // 3. Khai báo 5 khối dữ liệu mới lấy từ sơ đồ Nam gửi, kèm tên cửa sổ
             var radarModules = new[]
             {
-                new { Title = "Tạo tín hiệu phát", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(76, 175, 80), Emoji = "📡", Window = "TuTTH" },
+                new { Title = "Tạo tín hiệu phát và ngoại sai", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(76, 175, 80), Emoji = "📡", Window = "TuTTH" },
                 new { Title = "Khuếch đại sơ bộ", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(33, 150, 243), Emoji = "📻", Window = "TuKDSB" },
                 new { Title = "Khuếch đại công suất", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(244, 67, 54), Emoji = "🔋", Window = "TuKDCS" },
                 new { Title = "Tủ điều chế", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(255, 87, 34), Emoji = "🎛️", Window = "TuDC" },
