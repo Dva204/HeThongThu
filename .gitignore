@@ -361,3 +361,10 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Ignore video files
+*.mp4
+
+# Ignore thư mục video của bạn
+Resources/Video/
+Video/

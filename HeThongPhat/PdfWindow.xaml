@@ -1,0 +1,229 @@
+﻿<Window x:Class="HeThongPhat.PdfWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="PdfWindow" Height="450" Width="800"
+        Focusable="True"
+        PreviewKeyDown="Window_KeyDown"
+        Background="#F0F2F5">
+
+    <Window.Resources>
+        <!-- Style nút điều hướng chính -->
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="16,0">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style nút đóng -->
+        <Style x:Key="CloseButtonStyle" TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
+            <Setter Property="Background" Value="#EF5350"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Thanh tiêu đề tuỳ chỉnh -->
+            <RowDefinition Height="50"/>
+            <!-- Vùng hiển thị PDF -->
+            <RowDefinition Height="*"/>
+            <!-- Thanh điều hướng -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== THANH TIÊU ĐỀ ===== -->
+        <Border Grid.Row="0" Background="White"
+                MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Border.Effect>
+                <DropShadowEffect Color="#CCCCCC" BlurRadius="6"
+                                  ShadowDepth="1" Direction="270" Opacity="0.4"/>
+            </Border.Effect>
+            <Grid Margin="16,0">
+                <!-- Icon + Tên tài liệu -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="30" Height="30" CornerRadius="6"
+                            Background="#E3F2FD" Margin="0,0,10,0">
+                        <TextBlock Text="📄" FontSize="15"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="txtDocTitle"
+                               Text="Tài liệu PDF"
+                               FontSize="14" FontWeight="SemiBold"
+                               Foreground="#1A1A2E"
+                               FontFamily="Segoe UI"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Nút đóng góc trên phải -->
+                <Button Content="✕"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Width="32" Height="32"
+                        FontSize="13"
+                        Background="Transparent"
+                        Foreground="#888"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="BtnClose_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bd" Background="Transparent" CornerRadius="16">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#EF5350"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- ===== VÙNG HIỂN THỊ PDF ===== -->
+        <Border Grid.Row="1" Margin="20,16,20,12"
+                Background="White" CornerRadius="12">
+            <Border.Effect>
+                <DropShadowEffect Color="#AAAAAA" BlurRadius="12"
+                                  ShadowDepth="2" Direction="270" Opacity="0.2"/>
+            </Border.Effect>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          Focusable="False"
+                          Padding="4">
+                <Image x:Name="imgPdfPage"
+                       Stretch="Uniform"
+                       Margin="12"
+                       Focusable="False"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- ===== THANH ĐIỀU HƯỚNG ===== -->
+        <Border Grid.Row="2" Margin="20,0,20,16"
+                Background="White" CornerRadius="12"
+                Padding="16,12">
+            <Border.Effect>
+                <DropShadowEffect Color="#AAAAAA" BlurRadius="10"
+                                  ShadowDepth="1" Direction="90" Opacity="0.2"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- TRÁI: Nút Trang trước -->
+                <Button Grid.Column="0"
+                        x:Name="btnPrev"
+                        Content="◀  Trước"
+                        Style="{StaticResource NavButtonStyle}"
+                        Background="#1E88E5"
+                        Width="110"
+                        Click="BtnPrev_Click"/>
+
+                <!-- GIỮA: Thông tin trang + nhập số trang -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                    <!-- Trang hiện tại (có thể nhập) -->
+                    <TextBlock Text="Trang"
+                               FontSize="13" Foreground="#555"
+                               FontFamily="Segoe UI"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0"/>
+
+                    <Border BorderBrush="#BBDEFB" BorderThickness="1.5"
+                            CornerRadius="6" Background="#F8FBFF">
+                        <TextBox x:Name="txtGoToPage"
+                                 Width="48" Height="30"
+                                 FontSize="13" FontWeight="SemiBold"
+                                 Foreground="#1A1A2E"
+                                 FontFamily="Consolas"
+                                 TextAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 KeyDown="TxtGoToPage_KeyDown"
+                                 PreviewTextInput="TxtGoToPage_PreviewTextInput"/>
+                    </Border>
+
+                    <TextBlock x:Name="txtTotalPages"
+                               Text="/ 1"
+                               FontSize="13" Foreground="#555"
+                               FontFamily="Segoe UI"
+                               VerticalAlignment="Center"
+                               Margin="8,0,16,0"/>
+
+                    <!-- Nút Go -->
+                    <Button Content="↵ Đến"
+                            Style="{StaticResource NavButtonStyle}"
+                            Background="#42A5F5"
+                            Width="70"
+                            Click="BtnGoToPage_Click"
+                            ToolTip="Nhảy đến trang (Enter)"/>
+                </StackPanel>
+
+                <!-- PHẢI: Nút Trang sau + Đóng -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button x:Name="btnNext"
+                            Content="Sau  ▶"
+                            Style="{StaticResource NavButtonStyle}"
+                            Background="#1E88E5"
+                            Width="110"
+                            Margin="0,0,10,0"
+                            Click="BtnNext_Click"/>
+
+                    <Button Content="✖  Đóng"
+                            Style="{StaticResource CloseButtonStyle}"
+                            Width="100"
+                            Click="BtnClose_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

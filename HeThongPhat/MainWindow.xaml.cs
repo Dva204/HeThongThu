@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Media.Effects;
+using System.Windows.Media.Imaging;
 
 namespace HeThongPhat
 {
@@ -90,9 +91,21 @@ namespace HeThongPhat
             wrpCards.Children.Clear();
 
             // 3. Khai báo kèm tên cửa sổ
-            
+            var radarModules = new[]
+            {
+                new { Title = "Giáo trình 1", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(76, 175, 80), Emoji = "📚", Window = "GiaoTrinh1" },
+                new { Title = "Giáo trình 2", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(33, 150, 243), Emoji = "📚", Window = "GiaoTrinh2" },
+            };
 
-            // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình            
+            // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình
+            foreach (var module in radarModules)
+            {
+                // Truyền module.Window vào làm windowTag
+                var card = CreateModernDataCard(module.Title, module.Sub, module.Color, module.Emoji, module.Window);
+                // Gắn sự kiện click cho thẻ để mở cửa sổ
+                card.MouseLeftButtonDown += Process_MouseLeftGiaoTrinh;
+                wrpCards.Children.Add(card);
+            }
         }
         // ==========================================
         // SỰ KIỆN BẤM VÀO "Bài Giảng " TRÊN SIDEBAR
@@ -106,9 +119,22 @@ namespace HeThongPhat
             wrpCards.Children.Clear();
 
             // 3. Khai báo kèm tên cửa sổ
+            var radarModules = new[]
+            {
+                new { Title = "Bài Giảng 1", Sub = "KHỐI BÀI GIẢNG", Color = Color.FromRgb(76, 175, 80), Emoji = "📂", Window = "BaiGiang1" },
+                new { Title = "Bài Giảng 2", Sub = "KHỐI BÀI GIẢNG", Color = Color.FromRgb(33, 150, 243), Emoji = "📂", Window = "BaiGiang2" },
+            };
 
+            // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình
+            foreach (var module in radarModules)
+            {
+                // Truyền module.Window vào làm windowTag
+                var card = CreateModernDataCard(module.Title, module.Sub, module.Color, module.Emoji, module.Window);
+                // Gắn sự kiện click cho thẻ để mở cửa sổ
+                card.MouseLeftButtonDown += Process_MouseLeftBaiGiang;
+                wrpCards.Children.Add(card);
+            }
 
-            // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình            
         }
         // ==========================================
         // SỰ KIỆN BẤM VÀO "DỮ LIỆU MÔ PHỎNG" TRÊN SIDEBAR
@@ -165,15 +191,29 @@ namespace HeThongPhat
         private void MenuVideo_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             // 1. Đổi dòng tiêu đề
-            txtMainTitle.Text = "🎬 VIDEO DEMO";
-            
+            txtMainTitle.Text = "🎬 VIDEO HUẤN LUYỆN";
+
             // 2. Xóa sạch các thẻ cũ trên màn hình
             wrpCards.Children.Clear();
 
-            // 3. Khai báo kèm tên cửa sổ
+            // 3. Khai báo danh sách video
+            var trainingVideos = new[]
+            {
+                new { Title = "1. Kiểm tra nắn dòng", Sub = "", Color = Color.FromRgb(244, 67, 54), Emoji = "📹", VideoFile = "Video1.mp4" },
+                new { Title = "2. Kiểm tra, hiệu chỉnh công suất", Sub = "", Color = Color.FromRgb(33, 150, 243), Emoji = "📹", VideoFile = "Video2.mp4" },
+                new { Title = "3. Kiểm tra khuếch đại công suất", Sub = "", Color = Color.FromRgb(76, 175, 80), Emoji = "📹", VideoFile = "Video3.mp4" },
+                new { Title = "4. Kiểm tra điều chế", Sub = "", Color = Color.FromRgb(255, 87, 34), Emoji = "📹", VideoFile = "Video4.mp4" },
+                new { Title = "5. Kiểm tra, hiệu chỉnh tủ khuếch đại sơ bộ (365ГY)", Sub = "", Color = Color.FromRgb(233, 30, 99), Emoji = "📹", VideoFile = "Video5.mp4" },
+                new { Title = "6. Kiểm tra, hiệu chỉnh tủ tạo tín hiệu phát và ngoại sai 355ГБ01", Sub = "", Color = Color.FromRgb(156, 39, 176), Emoji = "📹", VideoFile = "Video6.mp4" }
+            };
 
-
-            // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình            
+            // 4. Tạo các thẻ video
+            foreach (var video in trainingVideos)
+            {
+                var card = CreateVideoCard(video.Title, video.Sub, video.Color, video.Emoji, video.VideoFile);
+                card.MouseLeftButtonDown += Process_MouseLeftVideo;
+                wrpCards.Children.Add(card);
+            }
         }
         // ==========================================
         // SỰ KIỆN BẤM VÀO THẺ DỮ LIỆU TRÊN MÀN HÌNH CHÍNH
@@ -233,12 +273,229 @@ namespace HeThongPhat
             }
         }
 
+        private void Process_MouseLeftGiaoTrinh(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            // Xử lý sự kiện khi click vào "Giáo trình"
+            //MessageBox.Show("Bạn đã chọn Giáo trình!");
+            if(sender is Border numGiaoTrinh && numGiaoTrinh.Tag is string windowTag)
+            {
+                switch (windowTag)
+                {
+                    case "GiaoTrinh1":
+                        openGiaoTrinhWindow("Giáo trình 1", "GiaoTrinh1.pdf");
+                        break;
+                    case "GiaoTrinh2":
+                        openGiaoTrinhWindow("Giáo trình 2", "GiaoTrinh2.pdf");
+                        break;  
+                    default:
+                        //MessageBox.Show("Không có giáo trình nào được chọn!", "Thông báo",
+                        //    MessageBoxButton.OK, MessageBoxImage.Information);
+                        break;
+                }
+            }
+        }
+
+    // Phương thức dùng chung để mở file PDF
+    private void OpenPdfFile(string title, string pdfFile, string resourcePath)
+    {
+        try
+        {
+            var uri = new Uri($"pack://application:,,,/Resources/{resourcePath}/{pdfFile}");
+            var streamInfo = Application.GetResourceStream(uri);
+
+            if (streamInfo == null)
+            {
+                MessageBox.Show($"Không tìm thấy file {pdfFile}", "Lỗi",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            string tempPath = System.IO.Path.Combine(System.IO.Path.GetTempPath(), pdfFile);
+
+            using (var fs = System.IO.File.Create(tempPath))
+            {
+                streamInfo.Stream.CopyTo(fs);
+            }
+
+            var viewer = new PdfWindow(tempPath, title)
+            {
+                Owner = this,
+                Topmost = false
+            };
+
+            viewer.Show();
+
+            viewer.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                viewer.Activate();
+                viewer.Focus();
+                Keyboard.Focus(viewer);
+            }), System.Windows.Threading.DispatcherPriority.Loaded);
+
+            viewer.Activate();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Lỗi khi mở file PDF: {ex.Message}", "Lỗi",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    // Phương thức mở giáo trình
+    private void openGiaoTrinhWindow(string title, string pdfFile)
+    {
+        OpenPdfFile(title, pdfFile, "GiaoTrinh");
+    }
+
+    // Phương thức mở bài giảng
+    private void openBaiGiangWindow(string title, string pdfFile)
+    {
+        OpenPdfFile(title, pdfFile, "BaiGiang");
+    }
+
+        private void Process_MouseLeftBaiGiang(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            // Xử lý sự kiện khi click vào "Bài giảng"
+            //MessageBox.Show("Bạn đã chọn Bài giảng!");
+            if (sender is Border numBaiGiang && numBaiGiang.Tag is string windowTag)
+            {
+                switch (windowTag)
+                {
+                    case "BaiGiang1":
+                        openBaiGiangWindow("Bài giảng 1", "BaiGiang1.pdf");
+                        break;
+                    case "BaiGiang2":
+                        openBaiGiangWindow("Bài giảng 2", "BaiGiang2.pdf");
+                        break;
+                    default:
+                        //MessageBox.Show("Không có bài giảng nào được chọn!", "Thông báo",
+                        //    MessageBoxButton.OK, MessageBoxImage.Information);
+                        break;
+                }
+            }
+        }
+
+
         // ==========================================
         // SỰ KIỆN BẤM NÚT THOÁT TRÊN SIDEBAR
         // ==========================================
         private void BtnThoat_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             Application.Current.Shutdown();
+        }
+
+        private Border CreateVideoCard(string title, string subtitle, Color themeColor, string iconEmoji, string videoFile)
+        {
+            // 1. Tạo khung card
+            var cardFrame = new Border
+            {
+                Width = 260, // Tăng chiều rộng cho video card
+                Height = 200, // Tăng chiều cao cho video card
+                Margin = new Thickness(0, 0, 20, 20),
+                Tag = $"{videoFile}|{title}", // Gắn tên file video vào đây để biết video nào cần mở
+                CornerRadius = new CornerRadius(15), // Bo góc mềm mại hơn
+                Background = Brushes.White,
+                Effect = new DropShadowEffect
+                {
+                    Color = Colors.Gray,
+                    Direction = 320,
+                    ShadowDepth = 5,
+                    Opacity = 0.5,
+                    BlurRadius = 10
+                }
+            };
+
+            // 2. Phần nội dung bên trong card
+            var cardContent = new StackPanel
+            {
+                VerticalAlignment = VerticalAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(10)
+            };
+            cardFrame.Child = cardContent;
+
+            // 3. Thêm biểu tượng video
+            var iconCircle = new Border
+            {
+                Width = 70,
+                Height = 70,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, 0, 0, 10),
+                CornerRadius = new CornerRadius(35),
+                Background = new SolidColorBrush(Color.FromArgb(50, themeColor.R, themeColor.G, themeColor.B))
+            };
+
+            iconCircle.Child = new TextBlock
+            {
+                Text = iconEmoji,
+                FontSize = 30,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            cardContent.Children.Add(iconCircle);
+
+            // 4. Thêm tiêu đề video
+            cardContent.Children.Add(new TextBlock
+            {
+                Text = title,
+                FontSize = 16,
+                FontWeight = FontWeights.Bold,
+                Foreground = Brushes.Black,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                TextAlignment = TextAlignment.Center,
+                TextWrapping = TextWrapping.Wrap,
+                Width = 220
+            });
+
+            // 5. Thêm phụ đề video
+            cardContent.Children.Add(new TextBlock
+            {
+                Text = subtitle,
+                FontSize = 12,
+                Foreground = Brushes.Gray,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, 10, 0, 0)
+            });
+
+            return cardFrame;
+        }
+
+        private void Process_MouseLeftVideo(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is Border videoCard && videoCard.Tag is string tagValue)
+            {
+                var parts = tagValue.Split('|');
+                string videoFile = parts[0];
+                string videoTitle = parts.Length > 1 ? parts[1] : "";
+                OpenVideoWindow(videoFile, videoTitle);
+            }
+        }
+
+        // Phương thức mở cửa sổ phát video
+        private void OpenVideoWindow(string videoFile, string videoTitle)
+        {
+            try
+            {
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+                string videoPath = System.IO.Path.Combine(baseDir, "Resources", "Video", videoFile);
+
+                if (!System.IO.File.Exists(videoPath))
+                {
+                    MessageBox.Show($"Không tìm thấy file video: {videoPath}", "Lỗi",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                var uri = new Uri(videoPath, UriKind.Absolute);
+                var videoWindow = new VideoWindow(uri, videoTitle); // truyền title vào đây
+                videoWindow.Owner = this;
+                videoWindow.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi mở video: {ex.Message}", "Lỗi",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

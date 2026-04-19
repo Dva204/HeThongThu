@@ -18,11 +18,28 @@
     <None Remove="Assets\logo.ico" />
     <None Remove="Assets\logo.png" />
     <None Remove="Assets\Nen.png" />
+    <None Remove="Assets\TaoTinHieuPhatVaNgoaiSai.png" />
     <None Remove="Assets\TuKDCS.png" />
     <None Remove="Assets\TuKDSB.png" />
     <None Remove="Assets\Tunancaoap.png" />
     <None Remove="Assets\Tutaotinhieu.png" />
     <None Remove="Assets\TuTTH.png" />
+    <None Remove="Resources\Video\Video1.mp4" />
+    <None Remove="Resources\Video\Video2.mp4" />
+    <None Remove="Resources\Video\Video3.mp4" />
+    <None Remove="Resources\Video\Video4.mp4" />
+    <None Remove="Resources\Video\Video5.mp4" />
+    <None Remove="Resources\Video\Video6.mp4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\BaiGiang\BaiGiang1.pdf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PdfiumViewer" Version="2.13.0" />
+    <PackageReference Include="PdfiumViewer.Native.x86_64.v8-xfa" Version="2018.4.8.256" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.6" />
   </ItemGroup>
 
   <ItemGroup>
@@ -33,11 +50,31 @@
     <Resource Include="Assets\logo.ico" />
     <Resource Include="Assets\logo.png" />
     <Resource Include="Assets\Nen.png" />
+    <Resource Include="Assets\TaoTinHieuPhatVaNgoaiSai.png" />
     <Resource Include="Assets\TuKDCS.png" />
     <Resource Include="Assets\TuKDSB.png" />
     <Resource Include="Assets\Tunancaoap.png" />
     <Resource Include="Assets\Tutaotinhieu.png" />
     <Resource Include="Assets\TuTTH.png" />
+    <Resource Include="Resources\GiaoTrinh\GiaoTrinh1.pdf" />
+    <Content Include="Resources\Video\Video1.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Video\Video2.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Video\Video3.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Video\Video4.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Video\Video5.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Video\Video6.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

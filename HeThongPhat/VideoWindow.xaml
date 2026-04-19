@@ -1,0 +1,353 @@
+﻿<Window x:Class="HeThongPhat.VideoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Video Huấn Luyện"
+        Height="600" Width="960"
+        MinHeight="480" MinWidth="720"
+        WindowStartupLocation="CenterOwner"
+        Background="#0A0A0F"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <!-- Style cho nút điều khiển tròn -->
+        <Style x:Key="CircleButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="44"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Background" Value="#1E1E2E"/>
+            <Setter Property="Foreground" Value="#E0E0E0"/>
+            <Setter Property="BorderBrush" Value="#2E2E4E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="22">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2D2D4E"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#6C63FF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#6C63FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style cho nút PLAY lớn -->
+        <Style x:Key="PlayButtonStyle" TargetType="Button" BasedOn="{StaticResource CircleButtonStyle}">
+            <Setter Property="Width" Value="56"/>
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Background" Value="#6C63FF"/>
+            <Setter Property="BorderBrush" Value="#8B85FF"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="28">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#6C63FF" BlurRadius="15" ShadowDepth="0" Opacity="0.6"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#7D75FF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#5A52E0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style cho Slider thanh tiến độ -->
+        <Style x:Key="ProgressSliderStyle" TargetType="Slider">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto" MinHeight="{TemplateBinding MinHeight}"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Track x:Name="PART_Track" Grid.Row="1">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge">
+                                        <RepeatButton.Style>
+                                            <Style TargetType="RepeatButton">
+                                                <Setter Property="Background" Value="#6C63FF"/>
+                                                <Setter Property="Height" Value="4"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="RepeatButton">
+                                                            <Border Background="{TemplateBinding Background}" CornerRadius="2"/>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </RepeatButton.Style>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge">
+                                        <RepeatButton.Style>
+                                            <Style TargetType="RepeatButton">
+                                                <Setter Property="Background" Value="#2E2E4E"/>
+                                                <Setter Property="Height" Value="4"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="RepeatButton">
+                                                            <Border Background="{TemplateBinding Background}" CornerRadius="2"/>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </RepeatButton.Style>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb x:Name="Thumb">
+                                        <Thumb.Style>
+                                            <Style TargetType="Thumb">
+                                                <Setter Property="Width" Value="14"/>
+                                                <Setter Property="Height" Value="14"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Thumb">
+                                                            <Ellipse x:Name="ellipse" Fill="#6C63FF" Width="14" Height="14">
+                                                                <Ellipse.Effect>
+                                                                    <DropShadowEffect Color="#6C63FF" BlurRadius="8" ShadowDepth="0" Opacity="0.8"/>
+                                                                </Ellipse.Effect>
+                                                            </Ellipse>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="ellipse" Property="Fill" Value="#8B85FF"/>
+                                                                    <Setter TargetName="ellipse" Property="Width" Value="16"/>
+                                                                    <Setter TargetName="ellipse" Property="Height" Value="16"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Thumb.Style>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style nút đóng góc trên -->
+        <Style x:Key="CloseTopButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#888"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#CC2233"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Thanh tiêu đề tuỳ chỉnh -->
+            <RowDefinition Height="48"/>
+            <!-- Vùng video -->
+            <RowDefinition Height="*"/>
+            <!-- Panel điều khiển -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== THANH TIÊU ĐỀ TUỲ CHỈNH ===== -->
+        <Border Grid.Row="0" Background="#0D0D1A" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                    <!-- Chấm trang trí -->
+                    <Ellipse Width="8" Height="8" Fill="#6C63FF" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="txtVideoTitle"
+                       Text="🎬  VIDEO HUẤN LUYỆN"
+                       Foreground="#E0E0E0"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"
+                       FontFamily="Segoe UI"/>
+                </StackPanel>
+                <!-- Nút đóng góc trên phải -->
+                <Button x:Name="btnCloseTop"
+                        Content="✕"
+                        Style="{StaticResource CloseTopButtonStyle}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,8,0"
+                        Click="CloseButton_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- ===== VÙNG VIDEO ===== -->
+        <Border Grid.Row="1" Background="#000000">
+            <MediaElement x:Name="mediaElement"
+                          LoadedBehavior="Manual"
+                          UnloadedBehavior="Stop"
+                          Stretch="Uniform"
+                          MediaOpened="MediaElement_MediaOpened"
+                          MediaEnded="MediaElement_MediaEnded"
+                          MouseLeftButtonDown="MediaElement_MouseLeftButtonDown"/>
+        </Border>
+
+        <!-- ===== PANEL ĐIỀU KHIỂN ===== -->
+        <Border Grid.Row="2" Background="#0D0D1A">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" BlurRadius="20" ShadowDepth="0" Opacity="0.8" Direction="90"/>
+            </Border.Effect>
+            <StackPanel Margin="20,14,20,18">
+
+                <!-- Thanh tiến độ + thời gian -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="txtCurrentTime"
+                               Text="00:00"
+                               Foreground="#9090B0"
+                               FontSize="12"
+                               FontFamily="Consolas"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+
+                    <Slider x:Name="progressSlider"
+                            Grid.Column="1"
+                            Style="{StaticResource ProgressSliderStyle}"
+                            Minimum="0" Maximum="100" Value="0"
+                            VerticalAlignment="Center"
+                            IsMoveToPointEnabled="True"
+                            ValueChanged="ProgressSlider_ValueChanged"
+                            PreviewMouseDown="ProgressSlider_PreviewMouseDown"
+                            PreviewMouseUp="ProgressSlider_PreviewMouseUp"/>
+
+                    <TextBlock x:Name="txtTotalTime"
+                               Grid.Column="2"
+                               Text="00:00"
+                               Foreground="#9090B0"
+                               FontSize="12"
+                               FontFamily="Consolas"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0"/>
+                </Grid>
+
+                <!-- Các nút điều khiển -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Trái: Phím tắt hint -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#1A1A2E" CornerRadius="6" Padding="8,4">
+                            <TextBlock Text="← → : Tua 10s   |   Space : Phát/Dừng"
+                                       Foreground="#555577"
+                                       FontSize="11"
+                                       FontFamily="Segoe UI"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Giữa: Nút điều khiển chính -->
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+
+                        <!-- Lùi 10s -->
+                        <Button x:Name="btnBackward"
+                                Style="{StaticResource CircleButtonStyle}"
+                                ToolTip="Lùi 10 giây (←)"
+                                Margin="6,0"
+                                Click="BackwardButton_Click">
+                            <TextBlock Text="⏪" FontSize="15" VerticalAlignment="Center"/>
+                        </Button>
+
+                        <!-- Phát / Dừng -->
+                        <Button x:Name="btnPlayPause"
+                                Style="{StaticResource PlayButtonStyle}"
+                                ToolTip="Phát / Tạm dừng (Space)"
+                                Margin="6,0"
+                                Click="PlayPauseButton_Click">
+                            <TextBlock x:Name="txtPlayIcon" Text="▶" FontSize="18" VerticalAlignment="Center" Margin="2,0,0,0"/>
+                        </Button>
+
+                        <!-- Dừng hoàn toàn -->
+                        <Button x:Name="btnStop"
+                                Style="{StaticResource CircleButtonStyle}"
+                                ToolTip="Dừng"
+                                Margin="6,0"
+                                Click="StopButton_Click">
+                            <TextBlock Text="⏹" FontSize="15" VerticalAlignment="Center"/>
+                        </Button>
+
+                        <!-- Tiến 10s -->
+                        <Button x:Name="btnForward"
+                                Style="{StaticResource CircleButtonStyle}"
+                                ToolTip="Tiến 10 giây (→)"
+                                Margin="6,0"
+                                Click="ForwardButton_Click">
+                            <TextBlock Text="⏩" FontSize="15" VerticalAlignment="Center"/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Phải: Nút đóng -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal"
+                                HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Style="{StaticResource CircleButtonStyle}"
+                                ToolTip="Đóng cửa sổ (Esc)"
+                                Click="CloseButton_Click">
+                            <TextBlock Text="✕" FontSize="14" VerticalAlignment="Center"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
