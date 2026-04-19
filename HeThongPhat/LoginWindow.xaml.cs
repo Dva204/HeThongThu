@@ -5,11 +5,15 @@ namespace HeThongPhat
 {
     public partial class LoginWindow : Window
     {
+        private AppSettings _settings;
+
         public LoginWindow()
         {
             InitializeComponent();
             // Đồng bộ mật khẩu lúc khởi động
             txtPassVisible.Text = txtPassHidden.Password;
+
+            _settings = AppSettings.Load();
         }
 
         // Chức năng: Kéo thả cửa sổ lơ lửng
@@ -43,7 +47,7 @@ namespace HeThongPhat
             }
 
             // 3. Nếu đã nhập đủ, tiến hành kiểm tra đúng sai (Tài khoản: viewer / Mật khẩu: 123456)
-            if (username == "viewer" && password == "123456")
+            if (username == _settings.username && password == _settings.password)
             {
                 // Mở giao diện chính và đóng cửa sổ đăng nhập
                 var main = new MainWindow();
@@ -61,6 +65,43 @@ namespace HeThongPhat
             {
                 MessageBox.Show("Tài khoản hoặc mật khẩu không chính xác!", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        //Lưu cài đặt ( Mật khẩu mới )
+        private void btnSaveSettings_Click(object sender, RoutedEventArgs e)
+        {
+            string oldPass = txtOldPassword.Password;
+            string newPass = txtNewPassword.Password;
+            string confirmPass = txtConfirmPassword.Password;
+
+            if(oldPass != _settings.password)
+            {
+                MessageBox.Show("Mật khẩu cũ không đúng!", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if(string.IsNullOrEmpty(newPass) || string.IsNullOrEmpty(confirmPass))
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ mật khẩu mới và xác nhận mật khẩu!", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if(newPass != confirmPass)
+            {
+                MessageBox.Show("Mật khẩu mới và xác nhận mật khẩu không khớp!", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            //Lưu setting
+            _settings.password = newPass;
+            _settings.Save();
+
+            //clear các ô sau khi lưu
+            txtOldPassword.Clear();
+            txtNewPassword.Clear();
+            txtConfirmPassword.Clear();
+
+            MessageBox.Show("Cài đặt đã được lưu thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+            SettingsPanel.Visibility = Visibility.Collapsed;
+            LoginPanel.Visibility = Visibility.Visible;
         }
 
         // Chức năng: Đóng mở bảng Cài đặt
@@ -102,6 +143,12 @@ namespace HeThongPhat
                 txtPassHidden.Password = txtPassVisible.Text;
                 txtPassHidden.Focus();
             }
+        }
+
+        // Chức năng: Đóng ứng dụng
+        private void btnCloseApp_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
         }
     }
 }

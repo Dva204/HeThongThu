@@ -22,12 +22,21 @@
                         <TextBlock Text="⚙" FontSize="24" Foreground="White" Opacity="0.5" Effect="{x:Null}"/>
                     </Button>
 
+                    <Button x:Name="btnCloseApp" Content="✕" Click="btnCloseApp_Click"
+                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="0,19,442,0" Background="Transparent" BorderBrush="Transparent"
+                            Foreground="White" FontSize="18" FontWeight="Bold" Cursor="Hand">
+                        <Button.Effect>
+                            <DropShadowEffect BlurRadius="5" ShadowDepth="0" Opacity="0.5" Color="Black"/>
+                        </Button.Effect>
+                    </Button>
+
                     <StackPanel VerticalAlignment="Center" Margin="0,10,0,0">
                         <Border Width="110" Height="110" CornerRadius="55" Background="White" HorizontalAlignment="Center" BorderBrush="#EEEEEE" BorderThickness="1">
                             <Image Source="pack://application:,,,/HeThongPhat;component/Assets/Logo.png" Margin="6" Stretch="Uniform"/>
                         </Border>
-                        <TextBlock Text="PHẦN MÊM HỖ TRỢ HỌC TẬP" Foreground="White" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
-                        <TextBlock Text="BINH KHÍ ĐÀI RAĐA SÓNG XEN-TI-MÉT" Foreground="White" FontSize="25" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <TextBlock Text="PHẦN MỀM HỖ TRỢ HỌC TẬP" Foreground="White" FontSize="25" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                        <TextBlock Text="BINH KHÍ ĐÀI RAĐA SÓNG XEN-TI-MÉT" Foreground="White" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Grid>
             </Border>
@@ -63,7 +72,7 @@
                         </Button.Effect>
                     </Button>
 
-                    <TextBlock Text="Phiên bản 2.0.1 (Web Edition)" Foreground="LightGray" HorizontalAlignment="Center" Margin="0,25,0,0" FontSize="11"/>
+                    <TextBlock Text="Phiên bản 2.0.1" Foreground="LightGray" HorizontalAlignment="Center" Margin="0,25,0,0" FontSize="11"/>
                 </StackPanel>
 
                 <Border x:Name="SettingsPanel" Visibility="Collapsed" Background="White" BorderBrush="#DEE2E6" BorderThickness="1" CornerRadius="15">
@@ -74,16 +83,27 @@
                                 <Button Content="✕" Click="btnToggleSettings_Click" HorizontalAlignment="Right" Background="Transparent" BorderBrush="Transparent" FontWeight="Bold" FontSize="18" Foreground="Gray"/>
                             </Grid>
 
-                            <TextBlock Text="TÊN TIÊU ĐỀ" FontSize="11" FontWeight="Bold" Foreground="Gray" Margin="0,0,0,4"/>
-                            <TextBox Text="KHOA QUÂN SỰ CHUNG" Padding="10,8" Margin="0,0,0,15" Background="#F9F9F9" BorderBrush="#E0E0E0"/>
+                            
+                          
+                            <TextBlock Text="MẬT KHẨU HIỆN TẠI" FontSize="11" FontWeight="Bold"
+           Foreground="Gray" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="txtOldPassword" Padding="10,8"
+             Margin="0,0,0,15" Background="#F9F9F9" BorderBrush="#E0E0E0"/>
 
-                            <TextBlock Text="URL LOGO" FontSize="11" FontWeight="Bold" Foreground="Gray" Margin="0,0,0,4"/>
-                            <TextBox Text="https://res.cloudinary.com/..." Padding="10,8" Margin="0,0,0,15" Background="#F9F9F9" BorderBrush="#E0E0E0" Foreground="LightGray"/>
+                            <TextBlock Text="MẬT KHẨU MỚI" FontSize="11" FontWeight="Bold"
+           Foreground="Gray" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="txtNewPassword" Padding="10,8"
+             Margin="0,0,0,15" Background="#F9F9F9" BorderBrush="#E0E0E0"/>
 
-                            <TextBlock Text="ĐỔI MẬT KHẨU ADMIN" FontSize="11" FontWeight="Bold" Foreground="Gray" Margin="0,0,0,4"/>
-                            <PasswordBox Password="******" Padding="10,8" Margin="0,0,0,15" Background="#F9F9F9" BorderBrush="#E0E0E0"/>
+                            <TextBlock Text="XÁC NHẬN MẬT KHẨU MỚI" FontSize="11" FontWeight="Bold"
+           Foreground="Gray" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="txtConfirmPassword" Padding="10,8"
+             Margin="0,0,0,15" Background="#F9F9F9" BorderBrush="#E0E0E0"/>
 
-                            <Button Content="LƯU THAY ĐỔI" Click="btnToggleSettings_Click" Background="#2196F3" Foreground="White" FontWeight="Bold" Height="45" Margin="0,15,0,0">
+                            <!-- Đổi Click từ btnToggleSettings_Click sang btnSaveSettings_Click -->
+                            <Button Content="LƯU THAY ĐỔI" Click="btnSaveSettings_Click"
+                                Background="#2196F3" Foreground="White"
+                                FontWeight="Bold" Height="45" Margin="0,15,0,0">
                                 <Button.Resources>
                                     <Style TargetType="Border">
                                         <Setter Property="CornerRadius" Value="8"/>

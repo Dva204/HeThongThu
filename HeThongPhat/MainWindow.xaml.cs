@@ -300,24 +300,20 @@ namespace HeThongPhat
     {
         try
         {
-            var uri = new Uri($"pack://application:,,,/Resources/{resourcePath}/{pdfFile}");
-            var streamInfo = Application.GetResourceStream(uri);
+            // Tạo đường dẫn tương đối đến file PDF
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string pdfPath = System.IO.Path.Combine(baseDir, resourcePath, pdfFile);
 
-            if (streamInfo == null)
+            // Kiểm tra xem file có tồn tại không
+            if (!System.IO.File.Exists(pdfPath))
             {
-                MessageBox.Show($"Không tìm thấy file {pdfFile}", "Lỗi",
+                MessageBox.Show($"Không tìm thấy file {pdfFile} tại {pdfPath}", "Lỗi",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            string tempPath = System.IO.Path.Combine(System.IO.Path.GetTempPath(), pdfFile);
-
-            using (var fs = System.IO.File.Create(tempPath))
-            {
-                streamInfo.Stream.CopyTo(fs);
-            }
-
-            var viewer = new PdfWindow(tempPath, title)
+            // Mở cửa sổ hiển thị PDF
+            var viewer = new PdfWindow(pdfPath, title)
             {
                 Owner = this,
                 Topmost = false
@@ -344,13 +340,13 @@ namespace HeThongPhat
     // Phương thức mở giáo trình
     private void openGiaoTrinhWindow(string title, string pdfFile)
     {
-        OpenPdfFile(title, pdfFile, "GiaoTrinh");
+        OpenPdfFile(title, pdfFile, "Resources/GiaoTrinh");
     }
 
     // Phương thức mở bài giảng
     private void openBaiGiangWindow(string title, string pdfFile)
     {
-        OpenPdfFile(title, pdfFile, "BaiGiang");
+        OpenPdfFile(title, pdfFile, "Resources/BaiGiang");
     }
 
         private void Process_MouseLeftBaiGiang(object sender, System.Windows.Input.MouseButtonEventArgs e)
