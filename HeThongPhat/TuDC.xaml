@@ -98,7 +98,7 @@
 
             <Image Source="pack://application:,,,/HeThongPhat;component/Assets/Bodieuche.png" Grid.Column="0" Stretch="Fill" Grid.ColumnSpan="2" />
 
-            <Border Grid.Column="1" Background="#1B4332" Padding="10" BorderThickness="1,0,0,0" Grid.ColumnSpan="2" Margin="1351,0,0,0">
+            <Border Grid.Column="2" Background="#1B4332" Padding="10" BorderThickness="1,0,0,0">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -113,11 +113,14 @@
                         </StackPanel>
                     </Viewbox>
 
-                    <Border Grid.Row="1" Background="#050505" BorderBrush="#333333" BorderThickness="2" CornerRadius="12" Padding="5">
+                    <Border Grid.Row="1" Background="#050505" BorderBrush="#333333" 
+                BorderThickness="2" CornerRadius="12" Padding="5">
                         <Grid>
-                            <TextBlock Text="MONITOR" Foreground="#444444" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,5,0,0"/>
+                            <TextBlock Text="MONITOR" Foreground="#444444" FontSize="10" 
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,5,0,0"/>
                             <Viewbox VerticalAlignment="Center" Margin="10">
-                                <TextBlock x:Name="txtTrangThai" Text="READY" Foreground="#00BFFF" FontWeight="Bold" FontFamily="Consolas">
+                                <TextBlock x:Name="txtTrangThai" Text="READY" Foreground="#00BFFF" 
+                               FontWeight="Bold" FontFamily="Consolas">
                                     <TextBlock.Effect>
                                         <DropShadowEffect x:Name="glowTrangThai" Color="#00BFFF" BlurRadius="20" ShadowDepth="0"/>
                                     </TextBlock.Effect>
