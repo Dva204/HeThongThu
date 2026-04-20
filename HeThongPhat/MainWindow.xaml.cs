@@ -172,18 +172,35 @@ namespace HeThongPhat
         // ==========================================
         // SỰ KIỆN BẤM VÀO "Thi TN"TRÊN SIDEBAR
         // ==========================================
-        private void MenuTN_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void MenuTN_Click(object sender, MouseButtonEventArgs e)
         {
-            // 1. Đổi dòng tiêu đề
+            // Đổi dòng tiêu đề
             txtMainTitle.Text = "📝 CÁC CÂU HỎI TRẮC NGHIỆM VỀ HỆ THỐNG";
-            
-            // 2. Xóa sạch các thẻ cũ trên màn hình
+
+            // Xóa sạch các thẻ cũ trên màn hình
             wrpCards.Children.Clear();
 
-            // 3. Khai báo kèm tên cửa sổ
+            // Tạo thẻ Thi Trắc Nghiệm
+            var card = CreateModernDataCard(
+                "Thi Trắc Nghiệm",
+                "Bài thi trắc nghiệm về hệ thống radar",
+                Color.FromRgb(255, 193, 7), // Màu vàng
+                "📝",
+                "ThiTracNghiem"
+            );
 
+            // Gắn sự kiện click cho thẻ để mở cửa sổ Thi Trắc Nghiệm
+            card.MouseLeftButtonDown += (s, args) =>
+            {
+                var thiTracNghiemWindow = new ThiTracNghiemWindow
+                {
+                    Owner = this // Đặt MainWindow làm chủ sở hữu
+                };
+                thiTracNghiemWindow.ShowDialog(); // Hiện thị cửa sổ Thi Trắc Nghiệm
+            };
 
-            // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình            
+            // Thêm thẻ vào giao diện
+            wrpCards.Children.Add(card);
         }
         // ==========================================
         // SỰ KIỆN BẤM VÀO "Video " TRÊN SIDEBAR
