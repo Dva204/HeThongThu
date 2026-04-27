@@ -5,25 +5,25 @@
         WindowState="Maximized"
         WindowStyle="None"
         ResizeMode="NoResize"
-        Background="#0A0E1A"
+        Background="#F0F4F8"
         KeyDown="Window_KeyDown">
 
     <Window.Resources>
         <!-- ═══════════════════════════════════════════ -->
-        <!--              MÀU SẮC CHÍNH                  -->
+        <!--              MÀU SẮC CHÍNH (SÁNG)           -->
         <!-- ═══════════════════════════════════════════ -->
-        <SolidColorBrush x:Key="BgPrimary"     Color="#0A0E1A"/>
-        <SolidColorBrush x:Key="BgCard"        Color="#111827"/>
-        <SolidColorBrush x:Key="BgCardHover"   Color="#1A2438"/>
-        <SolidColorBrush x:Key="AccentGreen"   Color="#00FF88"/>
-        <SolidColorBrush x:Key="AccentBlue"    Color="#00D4FF"/>
-        <SolidColorBrush x:Key="AccentOrange"  Color="#FF6B35"/>
-        <SolidColorBrush x:Key="AccentYellow"  Color="#FFD700"/>
-        <SolidColorBrush x:Key="TextPrimary"   Color="#E8F4FD"/>
-        <SolidColorBrush x:Key="TextSecondary" Color="#8B9BB4"/>
-        <SolidColorBrush x:Key="BorderColor"   Color="#1E2D45"/>
-        <SolidColorBrush x:Key="CorrectColor"  Color="#00C853"/>
-        <SolidColorBrush x:Key="WrongColor"    Color="#FF1744"/>
+        <SolidColorBrush x:Key="BgPrimary"     Color="#F0F4F8"/>
+        <SolidColorBrush x:Key="BgCard"        Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="BgCardHover"   Color="#EEF2F7"/>
+        <SolidColorBrush x:Key="AccentGreen"   Color="#00A86B"/>
+        <SolidColorBrush x:Key="AccentBlue"    Color="#0072B5"/>
+        <SolidColorBrush x:Key="AccentOrange"  Color="#E85D26"/>
+        <SolidColorBrush x:Key="AccentYellow"  Color="#D4A000"/>
+        <SolidColorBrush x:Key="TextPrimary"   Color="#1A2233"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#5A6A85"/>
+        <SolidColorBrush x:Key="BorderColor"   Color="#C8D6E5"/>
+        <SolidColorBrush x:Key="CorrectColor"  Color="#00A86B"/>
+        <SolidColorBrush x:Key="WrongColor"    Color="#D62839"/>
 
         <!-- ═══════════════════════════════════════════ -->
         <!--           STYLE: NÚT BẮT ĐẦU THI            -->
@@ -32,12 +32,12 @@
             <Setter Property="Background">
                 <Setter.Value>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                        <GradientStop Color="#00FF88" Offset="0"/>
-                        <GradientStop Color="#00D4FF" Offset="1"/>
+                        <GradientStop Color="#00A86B" Offset="0"/>
+                        <GradientStop Color="#0072B5" Offset="1"/>
                     </LinearGradientBrush>
                 </Setter.Value>
             </Setter>
-            <Setter Property="Foreground"   Value="#0A0E1A"/>
+            <Setter Property="Foreground"   Value="#FFFFFF"/>
             <Setter Property="FontSize"     Value="16"/>
             <Setter Property="FontWeight"   Value="Bold"/>
             <Setter Property="FontFamily"   Value="Consolas"/>
@@ -56,10 +56,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                                <Setter TargetName="bd" Property="Opacity" Value="0.88"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="bd" Property="Opacity" Value="0.7"/>
+                                <Setter TargetName="bd" Property="Opacity" Value="0.75"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -74,8 +74,8 @@
             <Setter Property="Background">
                 <Setter.Value>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                        <GradientStop Color="#FF6B35" Offset="0"/>
-                        <GradientStop Color="#FF1744" Offset="1"/>
+                        <GradientStop Color="#E85D26" Offset="0"/>
+                        <GradientStop Color="#D62839" Offset="1"/>
                     </LinearGradientBrush>
                 </Setter.Value>
             </Setter>
@@ -97,7 +97,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                                <Setter TargetName="bd" Property="Opacity" Value="0.88"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -114,9 +114,9 @@
             <Setter Property="Margin"          Value="3"/>
             <Setter Property="Cursor"          Value="Hand"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush"     Value="#1E2D45"/>
-            <Setter Property="Background"      Value="#111827"/>
-            <Setter Property="Foreground"      Value="#8B9BB4"/>
+            <Setter Property="BorderBrush"     Value="#C8D6E5"/>
+            <Setter Property="Background"      Value="#FFFFFF"/>
+            <Setter Property="Foreground"      Value="#5A6A85"/>
             <Setter Property="FontSize"        Value="12"/>
             <Setter Property="FontFamily"      Value="Consolas"/>
             <Setter Property="Template">
@@ -132,8 +132,8 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background"    Value="#1A2438"/>
-                                <Setter TargetName="bd" Property="BorderBrush"   Value="#00D4FF"/>
+                                <Setter TargetName="bd" Property="Background"    Value="#EEF2F7"/>
+                                <Setter TargetName="bd" Property="BorderBrush"   Value="#0072B5"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -155,7 +155,7 @@
                                     <RepeatButton Command="Slider.DecreaseLarge">
                                         <RepeatButton.Template>
                                             <ControlTemplate TargetType="RepeatButton">
-                                                <Border Background="#00D4FF" CornerRadius="3" Height="6"/>
+                                                <Border Background="#0072B5" CornerRadius="3" Height="6"/>
                                             </ControlTemplate>
                                         </RepeatButton.Template>
                                     </RepeatButton>
@@ -165,8 +165,8 @@
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
                                                 <Ellipse Width="18" Height="18"
-                                                         Fill="#00D4FF"
-                                                         Stroke="#0A0E1A"
+                                                         Fill="#0072B5"
+                                                         Stroke="#FFFFFF"
                                                          StrokeThickness="2"/>
                                             </ControlTemplate>
                                         </Thumb.Template>
@@ -176,7 +176,7 @@
                                     <RepeatButton Command="Slider.IncreaseLarge">
                                         <RepeatButton.Template>
                                             <ControlTemplate TargetType="RepeatButton">
-                                                <Border Background="#1E2D45" CornerRadius="3" Height="6"/>
+                                                <Border Background="#C8D6E5" CornerRadius="3" Height="6"/>
                                             </ControlTemplate>
                                         </RepeatButton.Template>
                                     </RepeatButton>
@@ -192,9 +192,9 @@
         <!--         STYLE: TEXTBOX HIỆN ĐẠI              -->
         <!-- ═══════════════════════════════════════════ -->
         <Style x:Key="ModernTextBox" TargetType="TextBox">
-            <Setter Property="Background"      Value="#1A2438"/>
-            <Setter Property="Foreground"      Value="#E8F4FD"/>
-            <Setter Property="BorderBrush"     Value="#1E2D45"/>
+            <Setter Property="Background"      Value="#FFFFFF"/>
+            <Setter Property="Foreground"      Value="#1A2233"/>
+            <Setter Property="BorderBrush"     Value="#C8D6E5"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="FontSize"        Value="15"/>
             <Setter Property="FontFamily"      Value="Consolas"/>
@@ -221,7 +221,7 @@
         <!--         STYLE: RADIO BUTTON ĐÁP ÁN           -->
         <!-- ═══════════════════════════════════════════ -->
         <Style x:Key="AnswerRadioStyle" TargetType="RadioButton">
-            <Setter Property="Foreground"      Value="#E8F4FD"/>
+            <Setter Property="Foreground"      Value="#1A2233"/>
             <Setter Property="FontSize"        Value="15"/>
             <Setter Property="Margin"          Value="0,6"/>
             <Setter Property="Cursor"          Value="Hand"/>
@@ -229,8 +229,8 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
                         <Border x:Name="bd"
-                                Background="#111827"
-                                BorderBrush="#1E2D45"
+                                Background="#FFFFFF"
+                                BorderBrush="#C8D6E5"
                                 BorderThickness="1"
                                 CornerRadius="8"
                                 Padding="16,14">
@@ -244,7 +244,7 @@
                                         Grid.Column="0"
                                         Width="32" Height="32"
                                         CornerRadius="16"
-                                        Background="#1E2D45"
+                                        Background="#EEF2F7"
                                         Margin="0,0,14,0">
                                     <ContentPresenter HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"/>
@@ -253,7 +253,7 @@
                                 <TextBlock x:Name="txt"
                                            Grid.Column="1"
                                            Text="{TemplateBinding Tag}"
-                                           Foreground="#E8F4FD"
+                                           Foreground="#1A2233"
                                            FontSize="15"
                                            TextWrapping="Wrap"
                                            VerticalAlignment="Center"/>
@@ -261,21 +261,21 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="bd"     Property="Background"   Value="#0D2137"/>
-                                <Setter TargetName="bd"     Property="BorderBrush"  Value="#00D4FF"/>
+                                <Setter TargetName="bd"     Property="Background"   Value="#E8F4FF"/>
+                                <Setter TargetName="bd"     Property="BorderBrush"  Value="#0072B5"/>
                                 <Setter TargetName="letter" Property="Background">
                                     <Setter.Value>
                                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                            <GradientStop Color="#00D4FF" Offset="0"/>
-                                            <GradientStop Color="#00FF88" Offset="1"/>
+                                            <GradientStop Color="#0072B5" Offset="0"/>
+                                            <GradientStop Color="#00A86B" Offset="1"/>
                                         </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
-                                <Setter TargetName="txt"    Property="Foreground"   Value="White"/>
+                                <Setter TargetName="txt"    Property="Foreground"   Value="#1A2233"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background"  Value="#141F33"/>
-                                <Setter TargetName="bd" Property="BorderBrush" Value="#2A3F5F"/>
+                                <Setter TargetName="bd" Property="Background"  Value="#F5F8FC"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#A0B4CC"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -296,7 +296,7 @@
                                     <Thumb>
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
-                                                <Border Background="#1E2D45" CornerRadius="3"/>
+                                                <Border Background="#B0C4D8" CornerRadius="3"/>
                                             </ControlTemplate>
                                         </Thumb.Template>
                                     </Thumb>
@@ -322,8 +322,8 @@
 
         <!-- ══════════════ HEADER ══════════════ -->
         <Border Grid.Row="0"
-                Background="#060A14"
-                BorderBrush="#1E2D45"
+                Background="#FFFFFF"
+                BorderBrush="#C8D6E5"
                 BorderThickness="0,0,0,1">
             <Grid Margin="24,0">
                 <Grid.ColumnDefinitions>
@@ -338,8 +338,8 @@
                     <Border Width="36" Height="36" CornerRadius="8" Margin="0,0,12,0">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#00D4FF" Offset="0"/>
-                                <GradientStop Color="#00FF88" Offset="1"/>
+                                <GradientStop Color="#0072B5" Offset="0"/>
+                                <GradientStop Color="#00A86B" Offset="1"/>
                             </LinearGradientBrush>
                         </Border.Background>
                         <TextBlock Text="📡" FontSize="18"
@@ -348,12 +348,12 @@
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="THI TRẮC NGHIỆM"
-                                   Foreground="#E8F4FD"
+                                   Foreground="#1A2233"
                                    FontSize="15"
                                    FontWeight="Bold"
                                    FontFamily="Consolas"/>
                         <TextBlock Text="HỆ THỐNG RADAR 36D6M1"
-                                   Foreground="#8B9BB4"
+                                   Foreground="#5A6A85"
                                    FontSize="10"
                                    FontFamily="Consolas"/>
                     </StackPanel>
@@ -367,30 +367,30 @@
                             VerticalAlignment="Center"
                             Visibility="Collapsed">
                     <!-- Tiến độ -->
-                    <Border Background="#111827" BorderBrush="#1E2D45"
+                    <Border Background="#F0F4F8" BorderBrush="#C8D6E5"
                             BorderThickness="1" CornerRadius="6"
                             Padding="16,8" Margin="0,0,12,0">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="CÂU: " Foreground="#8B9BB4"
+                            <TextBlock Text="CÂU: " Foreground="#5A6A85"
                                        FontFamily="Consolas" FontSize="13"/>
                             <TextBlock x:Name="txtProgress"
                                        Text="0/40"
-                                       Foreground="#00D4FF"
+                                       Foreground="#0072B5"
                                        FontFamily="Consolas"
                                        FontSize="13"
                                        FontWeight="Bold"/>
                         </StackPanel>
                     </Border>
                     <!-- Đã trả lời -->
-                    <Border Background="#111827" BorderBrush="#1E2D45"
+                    <Border Background="#F0F4F8" BorderBrush="#C8D6E5"
                             BorderThickness="1" CornerRadius="6"
                             Padding="16,8" Margin="0,0,12,0">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="ĐÃ LÀM: " Foreground="#8B9BB4"
+                            <TextBlock Text="ĐÃ LÀM: " Foreground="#5A6A85"
                                        FontFamily="Consolas" FontSize="13"/>
                             <TextBlock x:Name="txtAnswered"
                                        Text="0"
-                                       Foreground="#00FF88"
+                                       Foreground="#00A86B"
                                        FontFamily="Consolas"
                                        FontSize="13"
                                        FontWeight="Bold"/>
@@ -401,18 +401,18 @@
                 <!-- Đồng hồ đếm ngược -->
                 <Border x:Name="pnlTimer"
                         Grid.Column="2"
-                        Background="#111827"
-                        BorderBrush="#1E2D45"
+                        Background="#FFF8E1"
+                        BorderBrush="#F0C040"
                         BorderThickness="1"
                         CornerRadius="8"
                         Padding="20,0"
                         Margin="0,10,16,10"
                         Visibility="Collapsed">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="⏱ " Foreground="#FFD700" FontSize="16"/>
+                        <TextBlock Text="⏱ " Foreground="#C68A00" FontSize="16"/>
                         <TextBlock x:Name="txtTimer"
                                    Text="60:00"
-                                   Foreground="#FFD700"
+                                   Foreground="#C68A00"
                                    FontSize="20"
                                    FontWeight="Bold"
                                    FontFamily="Consolas"/>
@@ -431,14 +431,14 @@
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="bd" Background="Transparent" CornerRadius="8">
                                 <TextBlock Text="✕"
-                                           Foreground="#8B9BB4"
+                                           Foreground="#5A6A85"
                                            FontSize="18"
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center"/>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="bd" Property="Background" Value="#FF1744"/>
+                                    <Setter TargetName="bd" Property="Background" Value="#D62839"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -451,7 +451,7 @@
         <Grid Grid.Row="1">
 
             <!-- ════ MÀN HÌNH 1: CÀI ĐẶT BÀI THI ════ -->
-            <Grid x:Name="pnlSetup" Background="#0A0E1A">
+            <Grid x:Name="pnlSetup" Background="#F0F4F8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="500"/>
@@ -460,31 +460,31 @@
 
                 <ScrollViewer Grid.Column="1"
                               VerticalScrollBarVisibility="Auto"
+                              MaxWidth="500"
                               HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="0,40,0,40">
 
                         <!-- Tiêu đề -->
-                        <!-- Tiêu đề -->
                         <TextBlock Text="CÀI ĐẶT BÀI THI"
-                                   Foreground="#00D4FF"
+                                   Foreground="#0072B5"
                                    FontSize="13"
                                    FontFamily="Consolas"
                                    FontWeight="Bold"
-                                   />
+                                   Margin="0,0,0,8"/>
                         <TextBlock Text="Tùy chỉnh đề thi của bạn"
-                                   Foreground="#E8F4FD"
+                                   Foreground="#1A2233"
                                    FontSize="30"
                                    FontWeight="Bold"
                                    Margin="0,0,0,6"/>
                         <TextBlock Text="Chọn tỉ lệ câu hỏi theo mức độ khó, tổng số câu và thời gian làm bài."
-                                   Foreground="#8B9BB4"
+                                   Foreground="#5A6A85"
                                    FontSize="14"
                                    TextWrapping="Wrap"
                                    Margin="0,0,0,36"/>
 
                         <!-- ─── Card: Tổng số câu + Thời gian ─── -->
-                        <Border Background="#111827"
-                                BorderBrush="#1E2D45"
+                        <Border Background="#FFFFFF"
+                                BorderBrush="#C8D6E5"
                                 BorderThickness="1"
                                 CornerRadius="12"
                                 Padding="24"
@@ -499,7 +499,7 @@
                                 <!-- Tổng số câu -->
                                 <StackPanel Grid.Column="0">
                                     <TextBlock Text="TỔNG SỐ CÂU"
-                                               Foreground="#8B9BB4"
+                                               Foreground="#5A6A85"
                                                FontSize="11"
                                                FontFamily="Consolas"
                                                FontWeight="Bold"
@@ -509,7 +509,7 @@
                                              Style="{StaticResource ModernTextBox}"
                                              TextChanged="OnSettingChanged"/>
                                     <TextBlock Text="Tối đa 127 câu"
-                                               Foreground="#8B9BB4"
+                                               Foreground="#5A6A85"
                                                FontSize="11"
                                                Margin="0,6,0,0"/>
                                 </StackPanel>
@@ -517,7 +517,7 @@
                                 <!-- Thời gian -->
                                 <StackPanel Grid.Column="2">
                                     <TextBlock Text="THỜI GIAN (PHÚT)"
-                                               Foreground="#8B9BB4"
+                                               Foreground="#5A6A85"
                                                FontSize="11"
                                                FontFamily="Consolas"
                                                FontWeight="Bold"
@@ -526,7 +526,7 @@
                                              Text="60"
                                              Style="{StaticResource ModernTextBox}"/>
                                     <TextBlock Text="Khuyến nghị: 60 phút"
-                                               Foreground="#8B9BB4"
+                                               Foreground="#5A6A85"
                                                FontSize="11"
                                                Margin="0,6,0,0"/>
                                 </StackPanel>
@@ -534,23 +534,23 @@
                         </Border>
 
                         <!-- ─── Card: Tỉ lệ câu hỏi ─── -->
-                        <Border Background="#111827"
-                                BorderBrush="#1E2D45"
+                        <Border Background="#FFFFFF"
+                                BorderBrush="#C8D6E5"
                                 BorderThickness="1"
                                 CornerRadius="12"
                                 Padding="24"
                                 Margin="0,0,0,16">
                             <StackPanel>
                                 <TextBlock Text="TỈ LỆ MỨC ĐỘ CÂU HỎI"
-                                           Foreground="#8B9BB4"
+                                           Foreground="#5A6A85"
                                            FontSize="11"
                                            FontFamily="Consolas"
                                            FontWeight="Bold"
                                            Margin="0,0,0,20"/>
 
                                 <!-- Thanh tổng % -->
-                                <Border Background="#0A0E1A"
-                                        BorderBrush="#1E2D45"
+                                <Border Background="#F0F4F8"
+                                        BorderBrush="#C8D6E5"
                                         BorderThickness="1"
                                         CornerRadius="6"
                                         Padding="16,10"
@@ -561,13 +561,13 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="Tổng tỉ lệ:"
-                                                   Foreground="#8B9BB4"
+                                                   Foreground="#5A6A85"
                                                    FontSize="13"
                                                    VerticalAlignment="Center"/>
                                         <TextBlock x:Name="txtTotalPercent"
                                                    Grid.Column="1"
                                                    Text="100%"
-                                                   Foreground="#00FF88"
+                                                   Foreground="#00A86B"
                                                    FontSize="16"
                                                    FontWeight="Bold"
                                                    FontFamily="Consolas"/>
@@ -588,35 +588,34 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="10" Height="10" CornerRadius="5"
-                                                    Background="#00FF88" Margin="0,0,8,0"
+                                                    Background="#00A86B" Margin="0,0,8,0"
                                                     VerticalAlignment="Center"/>
                                             <TextBlock Text="DỄ"
-                                                       Foreground="#E8F4FD"
+                                                       Foreground="#1A2233"
                                                        FontSize="13"
                                                        FontFamily="Consolas"
                                                        FontWeight="Bold"/>
                                             <TextBlock x:Name="txtEasyCount"
                                                        Text="  (20 câu / 60 có sẵn)"
-                                                       Foreground="#8B9BB4"
+                                                       Foreground="#5A6A85"
                                                        FontSize="12"/>
                                         </StackPanel>
                                         <TextBlock x:Name="lblEasy"
                                                    Grid.Column="1"
                                                    Text="50%"
-                                                   Foreground="#00FF88"
+                                                   Foreground="#00A86B"
                                                    FontSize="18"
                                                    FontWeight="Bold"
                                                    FontFamily="Consolas"/>
                                     </Grid>
                                     <Slider x:Name="sliderEasy"
-										Grid.Row="2"
-										Minimum="0" Maximum="100" Value="50"
-										Height="20"
-										VerticalAlignment="Center"
-										TickFrequency="5"
-										IsSnapToTickEnabled="True"
-										Style="{StaticResource ModernSlider}"
-										ValueChanged="Slider_ValueChanged"/>
+                                            Grid.Row="2"
+                                            Minimum="0" Maximum="100" Value="50"
+                                            Height="20"
+                                            TickFrequency="5"
+                                            IsSnapToTickEnabled="True"
+                                            Style="{StaticResource ModernSlider}"
+                                            ValueChanged="Slider_ValueChanged"/>
                                 </Grid>
 
                                 <!-- Slider TRUNG BÌNH -->
@@ -633,22 +632,22 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="10" Height="10" CornerRadius="5"
-                                                    Background="#FFD700" Margin="0,0,8,0"
+                                                    Background="#D4A000" Margin="0,0,8,0"
                                                     VerticalAlignment="Center"/>
                                             <TextBlock Text="TRUNG BÌNH"
-                                                       Foreground="#E8F4FD"
+                                                       Foreground="#1A2233"
                                                        FontSize="13"
                                                        FontFamily="Consolas"
                                                        FontWeight="Bold"/>
                                             <TextBlock x:Name="txtMediumCount"
                                                        Text="  (12 câu / 52 có sẵn)"
-                                                       Foreground="#8B9BB4"
+                                                       Foreground="#5A6A85"
                                                        FontSize="12"/>
                                         </StackPanel>
                                         <TextBlock x:Name="lblMedium"
                                                    Grid.Column="1"
                                                    Text="30%"
-                                                   Foreground="#FFD700"
+                                                   Foreground="#D4A000"
                                                    FontSize="18"
                                                    FontWeight="Bold"
                                                    FontFamily="Consolas"/>
@@ -657,7 +656,6 @@
                                             Grid.Row="2"
                                             Minimum="0" Maximum="100" Value="30"
                                             Height="20"
-                                            VerticalAlignment="Center"
                                             TickFrequency="5"
                                             IsSnapToTickEnabled="True"
                                             Style="{StaticResource ModernSlider}"
@@ -678,22 +676,22 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="10" Height="10" CornerRadius="5"
-                                                    Background="#FF6B35" Margin="0,0,8,0"
+                                                    Background="#E85D26" Margin="0,0,8,0"
                                                     VerticalAlignment="Center"/>
                                             <TextBlock Text="KHÓ"
-                                                       Foreground="#E8F4FD"
+                                                       Foreground="#1A2233"
                                                        FontSize="13"
                                                        FontFamily="Consolas"
                                                        FontWeight="Bold"/>
                                             <TextBlock x:Name="txtHardCount"
                                                        Text="  (8 câu / 15 có sẵn)"
-                                                       Foreground="#8B9BB4"
+                                                       Foreground="#5A6A85"
                                                        FontSize="12"/>
                                         </StackPanel>
                                         <TextBlock x:Name="lblHard"
                                                    Grid.Column="1"
                                                    Text="20%"
-                                                   Foreground="#FF6B35"
+                                                   Foreground="#E85D26"
                                                    FontSize="18"
                                                    FontWeight="Bold"
                                                    FontFamily="Consolas"/>
@@ -712,17 +710,17 @@
 
                         <!-- Cảnh báo khi tỉ lệ sai -->
                         <Border x:Name="pnlWarning"
-                                Background="#1A0A0A"
-                                BorderBrush="#FF1744"
+                                Background="#FFF5F5"
+                                BorderBrush="#D62839"
                                 BorderThickness="1"
                                 CornerRadius="8"
                                 Padding="16,12"
                                 Margin="0,0,0,16"
                                 Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="⚠  " Foreground="#FF1744" FontSize="14"/>
+                                <TextBlock Text="⚠  " Foreground="#D62839" FontSize="14"/>
                                 <TextBlock x:Name="txtWarning"
-                                           Foreground="#FF6B6B"
+                                           Foreground="#A01020"
                                            FontSize="13"
                                            TextWrapping="Wrap"/>
                             </StackPanel>
@@ -740,7 +738,7 @@
             </Grid>
 
             <!-- ════ MÀN HÌNH 2: ĐỀ THI ════ -->
-            <Grid x:Name="pnlExam" Visibility="Collapsed" Background="#0A0E1A">
+            <Grid x:Name="pnlExam" Visibility="Collapsed" Background="#F0F4F8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <!-- Câu hỏi -->
@@ -762,27 +760,27 @@
                             <!-- Badge mức độ -->
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
                                 <Border x:Name="badgeDifficulty"
-                                        Background="#0D2137"
-                                        BorderBrush="#00D4FF"
+                                        Background="#E8F4FF"
+                                        BorderBrush="#0072B5"
                                         BorderThickness="1"
                                         CornerRadius="4"
                                         Padding="10,4">
                                     <TextBlock x:Name="txtDifficulty"
                                                Text="DỄ"
-                                               Foreground="#00D4FF"
+                                               Foreground="#0072B5"
                                                FontSize="11"
                                                FontFamily="Consolas"
                                                FontWeight="Bold"/>
                                 </Border>
-                                <Border Background="#111827"
-                                        BorderBrush="#1E2D45"
+                                <Border Background="#F0F4F8"
+                                        BorderBrush="#C8D6E5"
                                         BorderThickness="1"
                                         CornerRadius="4"
                                         Padding="10,4"
                                         Margin="8,0,0,0">
                                     <TextBlock x:Name="txtQuestionNumber"
                                                Text="Câu 1 / 40"
-                                               Foreground="#8B9BB4"
+                                               Foreground="#5A6A85"
                                                FontSize="11"
                                                FontFamily="Consolas"/>
                                 </Border>
@@ -791,7 +789,7 @@
                             <!-- Nội dung câu hỏi -->
                             <TextBlock x:Name="txtQuestion"
                                        Text=""
-                                       Foreground="#E8F4FD"
+                                       Foreground="#1A2233"
                                        FontSize="19"
                                        FontWeight="SemiBold"
                                        TextWrapping="Wrap"
@@ -803,7 +801,7 @@
                                          Style="{StaticResource AnswerRadioStyle}"
                                          Checked="Answer_Checked">
                                 <RadioButton.Content>
-                                    <TextBlock FontSize="14" Foreground="White"
+                                    <TextBlock FontSize="14" Foreground="#5A6A85"
                                                FontFamily="Consolas" FontWeight="Bold"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
@@ -814,7 +812,7 @@
                                          Style="{StaticResource AnswerRadioStyle}"
                                          Checked="Answer_Checked">
                                 <RadioButton.Content>
-                                    <TextBlock FontSize="14" Foreground="White"
+                                    <TextBlock FontSize="14" Foreground="#5A6A85"
                                                FontFamily="Consolas" FontWeight="Bold"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
@@ -825,7 +823,7 @@
                                          Style="{StaticResource AnswerRadioStyle}"
                                          Checked="Answer_Checked">
                                 <RadioButton.Content>
-                                    <TextBlock FontSize="14" Foreground="White"
+                                    <TextBlock FontSize="14" Foreground="#5A6A85"
                                                FontFamily="Consolas" FontWeight="Bold"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
@@ -836,7 +834,7 @@
                                          Style="{StaticResource AnswerRadioStyle}"
                                          Checked="Answer_Checked">
                                 <RadioButton.Content>
-                                    <TextBlock FontSize="14" Foreground="White"
+                                    <TextBlock FontSize="14" Foreground="#5A6A85"
                                                FontFamily="Consolas" FontWeight="Bold"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
@@ -849,8 +847,8 @@
 
                     <!-- Thanh điều hướng dưới -->
                     <Border Grid.Row="1"
-                            Background="#060A14"
-                            BorderBrush="#1E2D45"
+                            Background="#FFFFFF"
+                            BorderBrush="#C8D6E5"
                             BorderThickness="0,1,0,0"
                             Padding="40,16">
                         <Grid>
@@ -863,12 +861,12 @@
                                     Grid.Column="0"
                                     Content="← TRƯỚC"
                                     Width="130" Height="42"
-                                    Background="#111827"
-                                    Foreground="#8B9BB4"
+                                    Background="#F0F4F8"
+                                    Foreground="#5A6A85"
                                     FontFamily="Consolas"
                                     FontSize="13"
                                     FontWeight="Bold"
-                                    BorderBrush="#1E2D45"
+                                    BorderBrush="#C8D6E5"
                                     BorderThickness="1"
                                     Cursor="Hand"
                                     Click="btnPrev_Click">
@@ -884,8 +882,8 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="bd" Property="BorderBrush" Value="#00D4FF"/>
-                                                <Setter TargetName="bd" Property="Background"  Value="#141F33"/>
+                                                <Setter TargetName="bd" Property="BorderBrush" Value="#0072B5"/>
+                                                <Setter TargetName="bd" Property="Background"  Value="#E8F4FF"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -899,13 +897,13 @@
                                 <Grid Margin="0,0,0,6">
                                     <TextBlock x:Name="txtProgressBar"
                                                Text="0 / 40 câu đã trả lời"
-                                               Foreground="#8B9BB4"
+                                               Foreground="#5A6A85"
                                                FontSize="12"
                                                FontFamily="Consolas"/>
                                 </Grid>
-                                <Border Background="#1E2D45" CornerRadius="3" Height="4">
+                                <Border Background="#C8D6E5" CornerRadius="3" Height="4">
                                     <Border x:Name="progressFill"
-                                            Background="#00D4FF"
+                                            Background="#0072B5"
                                             CornerRadius="3"
                                             HorizontalAlignment="Left"
                                             Width="0"/>
@@ -924,12 +922,12 @@
                                     Click="btnNext_Click">
                                 <Button.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                        <GradientStop Color="#00D4FF" Offset="0"/>
-                                        <GradientStop Color="#00FF88" Offset="1"/>
+                                        <GradientStop Color="#0072B5" Offset="0"/>
+                                        <GradientStop Color="#00A86B" Offset="1"/>
                                     </LinearGradientBrush>
                                 </Button.Background>
                                 <Button.Foreground>
-                                    <SolidColorBrush Color="#0A0E1A"/>
+                                    <SolidColorBrush Color="#FFFFFF"/>
                                 </Button.Foreground>
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
@@ -941,7 +939,7 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                                                <Setter TargetName="bd" Property="Opacity" Value="0.88"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -953,8 +951,8 @@
 
                 <!-- ─── Panel điều hướng (phải) ─── -->
                 <Border Grid.Column="1"
-                        Background="#060A14"
-                        BorderBrush="#1E2D45"
+                        Background="#FFFFFF"
+                        BorderBrush="#C8D6E5"
                         BorderThickness="1,0,0,0">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -966,11 +964,11 @@
                         <!-- Header panel phải -->
                         <Border Grid.Row="0"
                                 Padding="20,16"
-                                BorderBrush="#1E2D45"
+                                BorderBrush="#C8D6E5"
                                 BorderThickness="0,0,0,1">
                             <StackPanel>
                                 <TextBlock Text="BẢNG CÂU HỎI"
-                                           Foreground="#8B9BB4"
+                                           Foreground="#5A6A85"
                                            FontSize="11"
                                            FontFamily="Consolas"
                                            FontWeight="Bold"
@@ -978,24 +976,24 @@
                                 <!-- Chú thích -->
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                     <Border Width="14" Height="14" CornerRadius="3"
-                                            Background="#0D2137"
-                                            BorderBrush="#00D4FF" BorderThickness="1"
+                                            Background="#E8F4FF"
+                                            BorderBrush="#0072B5" BorderThickness="1"
                                             Margin="0,0,8,0"/>
-                                    <TextBlock Text="Đang xem" Foreground="#8B9BB4" FontSize="11"/>
+                                    <TextBlock Text="Đang xem" Foreground="#5A6A85" FontSize="11"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                     <Border Width="14" Height="14" CornerRadius="3"
-                                            Background="#0D2A1A"
-                                            BorderBrush="#00FF88" BorderThickness="1"
+                                            Background="#E8F8F0"
+                                            BorderBrush="#00A86B" BorderThickness="1"
                                             Margin="0,0,8,0"/>
-                                    <TextBlock Text="Đã trả lời" Foreground="#8B9BB4" FontSize="11"/>
+                                    <TextBlock Text="Đã trả lời" Foreground="#5A6A85" FontSize="11"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Border Width="14" Height="14" CornerRadius="3"
-                                            Background="#111827"
-                                            BorderBrush="#1E2D45" BorderThickness="1"
+                                            Background="#FFFFFF"
+                                            BorderBrush="#C8D6E5" BorderThickness="1"
                                             Margin="0,0,8,0"/>
-                                    <TextBlock Text="Chưa làm" Foreground="#8B9BB4" FontSize="11"/>
+                                    <TextBlock Text="Chưa làm" Foreground="#5A6A85" FontSize="11"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -1011,7 +1009,7 @@
                         <!-- Nút nộp bài -->
                         <Border Grid.Row="2"
                                 Padding="16"
-                                BorderBrush="#1E2D45"
+                                BorderBrush="#C8D6E5"
                                 BorderThickness="0,1,0,0">
                             <Button Content="NỘP BÀI"
                                     Style="{StaticResource BtnSubmitStyle}"
@@ -1022,7 +1020,7 @@
             </Grid>
 
             <!-- ════ MÀN HÌNH 3: KẾT QUẢ ════ -->
-            <Grid x:Name="pnlResult" Visibility="Collapsed" Background="#0A0E1A">
+            <Grid x:Name="pnlResult" Visibility="Collapsed" Background="#F0F4F8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="700"/>
@@ -1035,8 +1033,8 @@
                     <StackPanel>
 
                         <!-- Điểm số lớn -->
-                        <Border Background="#111827"
-                                BorderBrush="#1E2D45"
+                        <Border Background="#FFFFFF"
+                                BorderBrush="#C8D6E5"
                                 BorderThickness="1"
                                 CornerRadius="16"
                                 Padding="40"
@@ -1048,20 +1046,20 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                     <TextBlock Text="KẾT QUẢ BÀI THI"
-                                               Foreground="#8B9BB4"
+                                               Foreground="#5A6A85"
                                                FontSize="12"
                                                FontFamily="Consolas"
                                                FontWeight="Bold"
                                                Margin="0,0,0,8"/>
                                     <TextBlock x:Name="txtResultTitle"
                                                Text="HOÀN THÀNH!"
-                                               Foreground="#00FF88"
+                                               Foreground="#00A86B"
                                                FontSize="36"
                                                FontWeight="Bold"
                                                Margin="0,0,0,8"/>
                                     <TextBlock x:Name="txtResultSub"
                                                Text=""
-                                               Foreground="#8B9BB4"
+                                               Foreground="#5A6A85"
                                                FontSize="14"
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
@@ -1072,21 +1070,21 @@
                                         Margin="20,0,0,0">
                                     <Border.Background>
                                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                            <GradientStop Color="#00D4FF" Offset="0"/>
-                                            <GradientStop Color="#00FF88" Offset="1"/>
+                                            <GradientStop Color="#0072B5" Offset="0"/>
+                                            <GradientStop Color="#00A86B" Offset="1"/>
                                         </LinearGradientBrush>
                                     </Border.Background>
                                     <StackPanel VerticalAlignment="Center"
                                                 HorizontalAlignment="Center">
                                         <TextBlock x:Name="txtScore"
                                                    Text="0"
-                                                   Foreground="#0A0E1A"
+                                                   Foreground="#FFFFFF"
                                                    FontSize="38"
                                                    FontWeight="Bold"
                                                    FontFamily="Consolas"
                                                    HorizontalAlignment="Center"/>
                                         <TextBlock Text="ĐIỂM"
-                                                   Foreground="#0A0E1A"
+                                                   Foreground="#FFFFFF"
                                                    FontSize="11"
                                                    FontFamily="Consolas"
                                                    FontWeight="Bold"
@@ -1106,57 +1104,57 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" Background="#111827"
-                                    BorderBrush="#1E2D45" BorderThickness="1"
+                            <Border Grid.Column="0" Background="#FFFFFF"
+                                    BorderBrush="#C8D6E5" BorderThickness="1"
                                     CornerRadius="10" Padding="20">
                                 <StackPanel HorizontalAlignment="Center">
                                     <TextBlock x:Name="txtCorrectCount"
-                                               Text="0" Foreground="#00FF88"
+                                               Text="0" Foreground="#00A86B"
                                                FontSize="32" FontWeight="Bold"
                                                FontFamily="Consolas"
                                                HorizontalAlignment="Center"/>
-                                    <TextBlock Text="Câu đúng" Foreground="#8B9BB4"
+                                    <TextBlock Text="Câu đúng" Foreground="#5A6A85"
                                                FontSize="12" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Border>
-                            <Border Grid.Column="2" Background="#111827"
-                                    BorderBrush="#1E2D45" BorderThickness="1"
+                            <Border Grid.Column="2" Background="#FFFFFF"
+                                    BorderBrush="#C8D6E5" BorderThickness="1"
                                     CornerRadius="10" Padding="20">
                                 <StackPanel HorizontalAlignment="Center">
                                     <TextBlock x:Name="txtWrongCount"
-                                               Text="0" Foreground="#FF1744"
+                                               Text="0" Foreground="#D62839"
                                                FontSize="32" FontWeight="Bold"
                                                FontFamily="Consolas"
                                                HorizontalAlignment="Center"/>
-                                    <TextBlock Text="Câu sai" Foreground="#8B9BB4"
+                                    <TextBlock Text="Câu sai" Foreground="#5A6A85"
                                                FontSize="12" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Border>
-                            <Border Grid.Column="4" Background="#111827"
-                                    BorderBrush="#1E2D45" BorderThickness="1"
+                            <Border Grid.Column="4" Background="#FFFFFF"
+                                    BorderBrush="#C8D6E5" BorderThickness="1"
                                     CornerRadius="10" Padding="20">
                                 <StackPanel HorizontalAlignment="Center">
                                     <TextBlock x:Name="txtSkipCount"
-                                               Text="0" Foreground="#FFD700"
+                                               Text="0" Foreground="#D4A000"
                                                FontSize="32" FontWeight="Bold"
                                                FontFamily="Consolas"
                                                HorizontalAlignment="Center"/>
-                                    <TextBlock Text="Bỏ qua" Foreground="#8B9BB4"
+                                    <TextBlock Text="Bỏ qua" Foreground="#5A6A85"
                                                FontSize="12" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
 
                         <!-- Chi tiết từng câu -->
-                        <Border Background="#111827"
-                                BorderBrush="#1E2D45"
+                        <Border Background="#FFFFFF"
+                                BorderBrush="#C8D6E5"
                                 BorderThickness="1"
                                 CornerRadius="12"
                                 Padding="24"
                                 Margin="0,0,0,20">
                             <StackPanel>
                                 <TextBlock Text="CHI TIẾT KẾT QUẢ"
-                                           Foreground="#8B9BB4"
+                                           Foreground="#5A6A85"
                                            FontSize="11"
                                            FontFamily="Consolas"
                                            FontWeight="Bold"

@@ -22,6 +22,7 @@
     <None Remove="Assets\TuKDCS.png" />
     <None Remove="Assets\TuKDSB.png" />
     <None Remove="Assets\Tunancaoap.png" />
+    <None Remove="Assets\TUNDCA.png" />
     <None Remove="Assets\Tutaotinhieu.png" />
     <None Remove="Assets\TuTTH.png" />
     <None Remove="Resources\tracnghiem.docx" />
@@ -61,6 +62,7 @@
     <Resource Include="Assets\TuKDCS.png" />
     <Resource Include="Assets\TuKDSB.png" />
     <Resource Include="Assets\Tunancaoap.png" />
+    <Resource Include="Assets\TUNDCA.png" />
     <Resource Include="Assets\Tutaotinhieu.png" />
     <Resource Include="Assets\TuTTH.png" />
     <Content Include="Resources\GiaoTrinh\GiaoTrinh1.pdf">
