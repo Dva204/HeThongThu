@@ -1,17 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace HeThongPhat
@@ -19,127 +10,251 @@ namespace HeThongPhat
     public partial class TuKDCS : UserControl
     {
         public event EventHandler EndButtonClicked;
-        private Storyboard sb;
+        private Storyboard _sb;
+        private bool _isPaused;
 
+        // ═══════════════════════════════════════════════════════
+        //  CONSTRUCTOR
+        // ═══════════════════════════════════════════════════════
         public TuKDCS()
         {
             InitializeComponent();
-
-            // Ẩn nhịp tim
-            nhipTimMau1.Opacity = 0; nhipTimMau2.Opacity = 0;
-            nhipTimMau3.Opacity = 0; nhipTimMau4.Opacity = 0;
-            nhipTimMau5.Opacity = 0; nhipTimMau6.Opacity = 0;
-
-            // Ẩn lớp Text lúc ban đầu
-            txt_diot.Opacity = 0; txt_194bb50.Opacity = 0; txt_denKlistron.Opacity = 0;
-            txt_194bb05.Opacity = 0; txt_194bb08.Opacity = 0; txt_194bb72.Opacity = 0;
-            txt_194tb02m.Opacity = 0; txt_hop.Opacity = 0; txt_194tb02.Opacity = 0;
+            ResetAll();
         }
 
+        // ═══════════════════════════════════════════════════════
+        //  HELPER: đặt màu + text trạng thái
+        // ═══════════════════════════════════════════════════════
+        private void SetStatus(string text, Color color)
+        {
+            txtTrangThai.Text       = text;
+            txtTrangThai.Foreground = new SolidColorBrush(color);
+            glowTrangThai.Color     = color;
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  HELPER: ẩn tất cả layer về 0
+        // ═══════════════════════════════════════════════════════
+        private void ResetAll()
+        {
+            UIElement[] pulses =
+            {
+                nhipTimMau1, nhipTimMau2, nhipTimMau3,
+                nhipTimMau4, nhipTimMau5, nhipTimMau6
+            };
+            UIElement[] lights =
+            {
+                light_diot,     light_194bb50, light_denKlistron,
+                light_194bb05,  light_194bb08, light_194bb72,
+                light_194tb02m, light_hop,     light_194tb02
+            };
+            UIElement[] texts =
+            {
+                txt_diot,     txt_194bb50, txt_denKlistron,
+                txt_194bb05,  txt_194bb08, txt_194bb72,
+                txt_194tb02m, txt_hop,     txt_194tb02
+            };
+
+            foreach (var e in pulses) e.Opacity = 0;
+            foreach (var e in lights) e.Opacity = 0;
+            foreach (var e in texts)  e.Opacity = 0;
+
+            SetStatus("READY", Color.FromRgb(0, 191, 255));
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  HELPER: animation nhịp tim chạy theo đường dẫn
+        // ═══════════════════════════════════════════════════════
+        private void AddPulseAnimation(
+            Storyboard sb,
+            Path       pulse,
+            Path       linePath,
+            double     startTime,
+            double     duration)
+        {
+            var route = PathGeometry.CreateFromGeometry(linePath.Data);
+
+            // Fade-in mượt bằng CubicEase
+            var fadeIn = new DoubleAnimation(0, 1, TimeSpan.FromSeconds(0.25))
+            {
+                BeginTime      = TimeSpan.FromSeconds(startTime),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseIn }
+            };
+            Storyboard.SetTarget(fadeIn, pulse);
+            Storyboard.SetTargetProperty(fadeIn, new PropertyPath("Opacity"));
+            sb.Children.Add(fadeIn);
+
+            // Chuyển động X với AccelerationRatio/DecelerationRatio
+            var animX = new DoubleAnimationUsingPath
+            {
+                PathGeometry      = route,
+                Source            = PathAnimationSource.X,
+                Duration          = TimeSpan.FromSeconds(duration),
+                BeginTime         = TimeSpan.FromSeconds(startTime),
+                AccelerationRatio = 0.2,
+                DecelerationRatio = 0.3
+            };
+            Storyboard.SetTarget(animX, pulse);
+            Storyboard.SetTargetProperty(animX, new PropertyPath(Canvas.LeftProperty));
+            sb.Children.Add(animX);
+
+            // Chuyển động Y
+            var animY = new DoubleAnimationUsingPath
+            {
+                PathGeometry      = route,
+                Source            = PathAnimationSource.Y,
+                Duration          = TimeSpan.FromSeconds(duration),
+                BeginTime         = TimeSpan.FromSeconds(startTime),
+                AccelerationRatio = 0.2,
+                DecelerationRatio = 0.3
+            };
+            Storyboard.SetTarget(animY, pulse);
+            Storyboard.SetTargetProperty(animY, new PropertyPath(Canvas.TopProperty));
+            sb.Children.Add(animY);
+
+            // Fade-out mượt bằng CubicEase
+            var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromSeconds(0.35))
+            {
+                BeginTime      = TimeSpan.FromSeconds(startTime + duration - 0.35),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+            Storyboard.SetTarget(fadeOut, pulse);
+            Storyboard.SetTargetProperty(fadeOut, new PropertyPath("Opacity"));
+            sb.Children.Add(fadeOut);
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  HELPER: bật sáng component
+        // ═══════════════════════════════════════════════════════
+        private void AddLightAnimation(
+            Storyboard sb,
+            double     startTime,
+            UIElement  lightLayer,
+            UIElement  textLayer)
+        {
+            // QuarticEase EaseOut: bật nhanh như đèn huỳnh quang rồi settle
+            var easing = new QuarticEase { EasingMode = EasingMode.EaseOut };
+
+            var bgAnim = new DoubleAnimation(0, 0.7, TimeSpan.FromSeconds(0.4))
+            {
+                BeginTime      = TimeSpan.FromSeconds(startTime),
+                EasingFunction = easing
+            };
+            Storyboard.SetTarget(bgAnim, lightLayer);
+            Storyboard.SetTargetProperty(bgAnim, new PropertyPath("Opacity"));
+            sb.Children.Add(bgAnim);
+
+            // Text xuất hiện sau light 0.1s với SineEase
+            var txtAnim = new DoubleAnimation(0, 1.0, TimeSpan.FromSeconds(0.35))
+            {
+                BeginTime      = TimeSpan.FromSeconds(startTime + 0.1),
+                EasingFunction = new SineEase { EasingMode = EasingMode.EaseOut }
+            };
+            Storyboard.SetTarget(txtAnim, textLayer);
+            Storyboard.SetTargetProperty(txtAnim, new PropertyPath("Opacity"));
+            sb.Children.Add(txtAnim);
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  BUTTON: START
+        // ═══════════════════════════════════════════════════════
         private void btnStart_Click(object sender, RoutedEventArgs e)
         {
-            var greenColor = System.Windows.Media.Color.FromRgb(40, 167, 69);
-            txtTrangThai.Text = "ĐANG PHÁT";
-            txtTrangThai.Foreground = new System.Windows.Media.SolidColorBrush(greenColor);
-            glowTrangThai.Color = greenColor;
-
-            if (sb != null)
+            // Resume nếu đang paused
+            if (_sb != null && _isPaused)
             {
-                sb.Resume(this);
+                _sb.Resume(this);
+                _isPaused = false;
+                SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
                 return;
             }
 
-            sb = new Storyboard();
+            // Không làm gì nếu đang chạy
+            if (_sb != null && !_isPaused) return;
 
-            void ChayNhipTim(double startTime, Path pulse, Path linePath, double duration)
-            {
-                PathGeometry route = PathGeometry.CreateFromGeometry(linePath.Data);
+            // Reset rồi khởi tạo storyboard mới
+            ResetAll();
+            _sb       = new Storyboard();
+            _isPaused = false;
 
-                DoubleAnimation opacIn = new DoubleAnimation(0, 1, TimeSpan.FromSeconds(0.01)) { BeginTime = TimeSpan.FromSeconds(startTime) };
-                Storyboard.SetTarget(opacIn, pulse);
-                Storyboard.SetTargetProperty(opacIn, new PropertyPath("Opacity"));
-                sb.Children.Add(opacIn);
+            // ── GIAI ĐOẠN 1: 0.0s → 12.0s ────────────────────
+            AddPulseAnimation(_sb, nhipTimMau2, day1, 0,    12.0);
+            AddPulseAnimation(_sb, nhipTimMau1, day2, 0,    12.0);
 
-                DoubleAnimationUsingPath animX = new DoubleAnimationUsingPath { PathGeometry = route, Source = PathAnimationSource.X, Duration = TimeSpan.FromSeconds(duration), BeginTime = TimeSpan.FromSeconds(startTime) };
-                Storyboard.SetTarget(animX, pulse);
-                Storyboard.SetTargetProperty(animX, new PropertyPath(System.Windows.Controls.Canvas.LeftProperty));
-                sb.Children.Add(animX);
+            AddLightAnimation(_sb,  5.2,  light_diot,        txt_diot);
+            AddLightAnimation(_sb,  7.6,  light_194bb50,     txt_194bb50);
+            AddLightAnimation(_sb, 12.0,  light_denKlistron, txt_denKlistron);
 
-                DoubleAnimationUsingPath animY = new DoubleAnimationUsingPath { PathGeometry = route, Source = PathAnimationSource.Y, Duration = TimeSpan.FromSeconds(duration), BeginTime = TimeSpan.FromSeconds(startTime) };
-                Storyboard.SetTarget(animY, pulse);
-                Storyboard.SetTargetProperty(animY, new PropertyPath(System.Windows.Controls.Canvas.TopProperty));
-                sb.Children.Add(animY);
+            // ── GIAI ĐOẠN 2: 12.0s → 18.0s ───────────────────
+            AddPulseAnimation(_sb, nhipTimMau3, day3, 12.0, 6.0);
 
-                DoubleAnimation opacOut = new DoubleAnimation(1, 0, TimeSpan.FromSeconds(0.01)) { BeginTime = TimeSpan.FromSeconds(startTime + duration) };
-                Storyboard.SetTarget(opacOut, pulse);
-                Storyboard.SetTargetProperty(opacOut, new PropertyPath("Opacity"));
-                sb.Children.Add(opacOut);
-            }
+            AddLightAnimation(_sb, 14.0, light_194bb05, txt_194bb05);
+            AddLightAnimation(_sb, 18.0, light_194bb08, txt_194bb08);
 
-            void BatSangLopPhu(double startTime, UIElement lightLayer, UIElement textLayer)
-            {
-                DoubleAnimation bgAnim = new DoubleAnimation(0, 0.7, TimeSpan.FromSeconds(0.1)) { BeginTime = TimeSpan.FromSeconds(startTime) };
-                Storyboard.SetTarget(bgAnim, lightLayer);
-                Storyboard.SetTargetProperty(bgAnim, new PropertyPath("Opacity"));
-                sb.Children.Add(bgAnim);
+            // ── GIAI ĐOẠN CUỐI: 18.0s → ───────────────────────
+            AddPulseAnimation(_sb, nhipTimMau4, day4, 18.0,  8.0);
+            AddPulseAnimation(_sb, nhipTimMau5, day5, 18.0,  4.0);
+            AddPulseAnimation(_sb, nhipTimMau6, day6, 18.0, 14.0);
 
-                DoubleAnimation txtAnim = new DoubleAnimation(0, 1.0, TimeSpan.FromSeconds(0.1)) { BeginTime = TimeSpan.FromSeconds(startTime) };
-                Storyboard.SetTarget(txtAnim, textLayer);
-                Storyboard.SetTargetProperty(txtAnim, new PropertyPath("Opacity"));
-                sb.Children.Add(txtAnim);
-            }
+            AddLightAnimation(_sb, 22.0, light_194bb72,   txt_194bb72);
+            AddLightAnimation(_sb, 22.4, light_194tb02m,  txt_194tb02m);
+            AddLightAnimation(_sb, 30.4, light_hop,        txt_hop);
+            AddLightAnimation(_sb, 32.0, light_194tb02,   txt_194tb02);
 
-            // ==========================================================
-            // ĐIỀU CHỈNH TỐC ĐỘ CHẠY
-            // ==========================================================
+            // Tự động xử lý khi animation kết thúc
+            _sb.Completed += OnStoryboardCompleted;
 
-            // --- GIAI ĐOẠN 1: TỪ 0.0s ĐẾN 12.0s ---
-            ChayNhipTim(0, nhipTimMau2, day1, 12.0); // Cũ là 6.0
-            ChayNhipTim(0, nhipTimMau1, day2, 12.0);
-
-            BatSangLopPhu(5.2, light_diot, txt_diot);       // Cũ là 2.6
-            BatSangLopPhu(7.6, light_194bb50, txt_194bb50); // Cũ là 3.8
-            BatSangLopPhu(12.0, light_denKlistron, txt_denKlistron); // Gặp nhau ở giây 12
-
-            // --- GIAI ĐOẠN 2: TỪ 12.0s ĐẾN 18.0s ---
-            ChayNhipTim(12.0, nhipTimMau3, day3, 6.0); // Cũ chạy từ 6.0 mất 3.0s
-
-            BatSangLopPhu(14.0, light_194bb05, txt_194bb05); // Cũ là 7.0
-            BatSangLopPhu(18.0, light_194bb08, txt_194bb08); // Cũ là 9.0
-
-            // --- GIAI ĐOẠN CUỐI: TỪ 18.0s TRỞ ĐI ---
-            ChayNhipTim(18.0, nhipTimMau4, day4, 8.0);  // Cũ chạy từ 9.0 mất 4.0s
-            ChayNhipTim(18.0, nhipTimMau5, day5, 4.0);  // Cũ chạy từ 9.0 mất 2.0s
-            ChayNhipTim(18.0, nhipTimMau6, day6, 14.0); // Cũ chạy từ 9.0 mất 7.0s
-
-            BatSangLopPhu(22.0, light_194bb72, txt_194bb72);   // Cũ là 11.0
-            BatSangLopPhu(22.4, light_194tb02m, txt_194tb02m); // Cũ là 11.2
-            BatSangLopPhu(30.4, light_hop, txt_hop);           // Cũ là 15.2
-            BatSangLopPhu(32.0, light_194tb02, txt_194tb02);   // Cũ là 16.0
-
-            sb.Begin(this, true);
+            SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
+            _sb.Begin(this, true);
         }
 
+        // ═══════════════════════════════════════════════════════
+        //  EVENT: animation kết thúc tự nhiên
+        // ═══════════════════════════════════════════════════════
+        private void OnStoryboardCompleted(object sender, EventArgs e)
+        {
+            SetStatus("HOÀN THÀNH", Color.FromRgb(0, 191, 255));
+            _sb = null;
+            EndButtonClicked?.Invoke(this, EventArgs.Empty);
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  BUTTON: PAUSE / RESUME
+        // ═══════════════════════════════════════════════════════
         private void btnPause_Click(object sender, RoutedEventArgs e)
         {
-            var orangeColor = System.Windows.Media.Color.FromRgb(253, 126, 20);
-            txtTrangThai.Text = "TẠM DỪNG";
-            txtTrangThai.Foreground = new System.Windows.Media.SolidColorBrush(orangeColor);
-            glowTrangThai.Color = orangeColor;
+            if (_sb == null) return;
 
-            if (sb != null)
+            if (!_isPaused)
             {
-                sb.Pause(this);
+                _sb.Pause(this);
+                _isPaused = true;
+                SetStatus("TẠM DỪNG", Color.FromRgb(253, 126, 20));
+            }
+            else
+            {
+                _sb.Resume(this);
+                _isPaused = false;
+                SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
             }
         }
 
+        // ═══════════════════════════════════════════════════════
+        //  BUTTON: STOP
+        // ═══════════════════════════════════════════════════════
         private void btnStop_Click(object sender, RoutedEventArgs e)
         {
-            Window parentWindow = Window.GetWindow(this);
-            if (parentWindow != null)
+            if (_sb != null)
             {
-                parentWindow.Close();
+                _sb.Completed -= OnStoryboardCompleted; // tránh fire event khi stop thủ công
+                _sb.Stop(this);
+                _sb = null;
             }
+
+            _isPaused = false;
+            ResetAll();
+
+            Window.GetWindow(this)?.Close();
         }
     }
 }

@@ -131,52 +131,92 @@
                         </Path.Data>
                     </Path>
 
-                    <Path x:Name="nhipTimMau1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="2" Opacity="0">
-                        <Path.RenderTransform>
-                            <TransformGroup>
-                                <TranslateTransform x:Name="trans1"/>
-                            </TransformGroup>
-                        </Path.RenderTransform>
+                    <Path x:Name="nhipTimMau1"
+                          Data="{StaticResource PulseShape}"
+                          Stroke="#00FFAA"
+                          StrokeThickness="5"
+                          Opacity="0"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round">
+
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00FFAA"
+                          BlurRadius="20"
+                          ShadowDepth="0"
+                          Opacity="1"/>
+                        </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTimMau2" Data="M -12,0 L -6,0 L -6,12 L 6,12 L 6,0 L 12,0" Stroke="DarkBlue" StrokeThickness="2" Opacity="0" StrokeLineJoin="Miter">
-                        <Path.RenderTransform>
-                            <TransformGroup>
-                                <RotateTransform Angle="0"/>
-                                <TranslateTransform x:Name="trans2"/>
-                            </TransformGroup>
-                        </Path.RenderTransform>
+                    <Path x:Name="nhipTimMau2"
+                          Data="M -20,0 L -10,0 L -10,20 L 10,20 L 10,0 L 20,0"
+                          Stroke="#00E5FF"
+                          StrokeThickness="6"
+                          Opacity="0"
+                          StrokeLineJoin="Round"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round">
+
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00E5FF"
+                          BlurRadius="20"
+                          ShadowDepth="0"
+                          Opacity="1"/>
+                        </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTimMau3" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="2" Opacity="0">
-                        <Path.RenderTransform>
-                            <TransformGroup>
-                                <RotateTransform Angle="-37.079"/>
-                                <TranslateTransform x:Name="trans3"/>
-                            </TransformGroup>
-                        </Path.RenderTransform>
+                    <Path x:Name="nhipTimMau3"   Data="{StaticResource PulseShape}"
+                          Stroke="#00FFAA"
+                          StrokeThickness="5"
+                          Opacity="0"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round">
+
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00FFAA"
+                              BlurRadius="20"
+                              ShadowDepth="0"
+                              Opacity="1"/>
+                        </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTimMau4" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="2" Opacity="0">
-                        <Path.RenderTransform>
-                            <TransformGroup>
-                                <RotateTransform Angle="-37.079"/>
-                                <TranslateTransform x:Name="trans4"/>
-                            </TransformGroup>
-                        </Path.RenderTransform>
+                    <Path x:Name="nhipTimMau4"  Data="{StaticResource PulseShape}"
+                          Stroke="#00FFAA"
+                          StrokeThickness="5"
+                          Opacity="0"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round">
+
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00FFAA"
+                              BlurRadius="20"
+                              ShadowDepth="0"
+                              Opacity="1"/>
+                        </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTimMau5" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="2" Opacity="0">
-                        <Path.RenderTransform>
-                            <TransformGroup>
-                                <RotateTransform Angle="-125.808"/>
-                                <TranslateTransform x:Name="trans5"/>
-                            </TransformGroup>
-                        </Path.RenderTransform>
+                    <Path x:Name="nhipTimMau5"   Data="{StaticResource PulseShape}"
+                          Stroke="#00FFAA"
+                          StrokeThickness="5"
+                          Opacity="0"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round">
+
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00FFAA"
+                          BlurRadius="20"
+                          ShadowDepth="0"
+                          Opacity="1"/>
+                        </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTimMau6" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="2" Opacity="0">
-                        <Path.RenderTransform>
-                            <TransformGroup>
-                                <RotateTransform Angle="-121.918"/>
-                                <TranslateTransform x:Name="trans6"/>
-                            </TransformGroup>
-                        </Path.RenderTransform>
+                    <Path x:Name="nhipTimMau6"   Data="{StaticResource PulseShape}"
+                          Stroke="#00FFAA"
+                          StrokeThickness="5"
+                          Opacity="0"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round">
+
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00FFAA"
+                                  BlurRadius="20"
+                                  ShadowDepth="0"
+                                  Opacity="1"/>
+                        </Path.Effect>
                     </Path>
 
                     <Path x:Name="diot" Fill="Transparent" Height="61" Canvas.Left="249.68" Stroke="Transparent" Stretch="Fill" Canvas.Top="203.056" Width="50">
@@ -295,7 +335,7 @@
                         </Path.Effect>
                     </Path>
                     <Grid x:Name="txt_diot" Canvas.Left="249.68" Canvas.Top="203.056" Width="50" Height="61" Opacity="0">
-                        <TextBlock Text="ĐI ỐT BD" FontWeight="Bold" Foreground="White" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center">
+                        <TextBlock Text="ĐI ỐT BD" FontWeight="Bold" Foreground="White" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Bottom" TextAlignment="Center" Margin="0,0,0,15">
                             <TextBlock.Effect>
                                 <DropShadowEffect Color="Black" BlurRadius="3" ShadowDepth="2" Opacity="1"/>
                             </TextBlock.Effect>
@@ -303,7 +343,7 @@
                     </Grid>
 
                     <Grid x:Name="txt_194bb50" Canvas.Left="357.498" Canvas.Top="203.916" Width="71" Height="59" Opacity="0">
-                        <TextBlock Text="194BB50" FontWeight="Bold" Foreground="White" FontSize="14" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center">
+                        <TextBlock Text="194BB50" FontWeight="Bold" Foreground="White" FontSize="14" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Bottom" TextAlignment="Center" Margin="0,0,0,20">
                             <TextBlock.Effect>
                                 <DropShadowEffect Color="Black" BlurRadius="3" ShadowDepth="2" Opacity="1"/>
                             </TextBlock.Effect>
@@ -365,6 +405,7 @@
                             </TextBlock.Effect>
                         </TextBlock>
                     </Grid>
+                    <StackPanel Height="800" Width="1200"/>
 
                 </Canvas>
             </Viewbox>
