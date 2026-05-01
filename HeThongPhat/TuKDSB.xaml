@@ -116,17 +116,18 @@
                     <Path x:Name="path_DC_1" Stroke="Transparent" Data="M 139,850 L 139,713"/>
                     <Path x:Name="path_DC_2" Stroke="Transparent" Data="M 230,700 L 230,554"/>
                     <Path x:Name="path_DC_3" Stroke="Transparent" Data="M 198,467 L 198,412"/>
-                    <Path x:Name="path_DC_4" Stroke="Transparent" Data="M 120,412 L 100,412 L 100,294"/>
+                    <Path x:Name="path_DC_4" Stroke="Transparent" Data="M 115,380 L 100,380 L 100,294"/>
                     <Path x:Name="path_DC_5" Stroke="Transparent" Data="M 296,535 L 471,535"/>
                     <!-- A8 -> A1 -->
                     <Path x:Name="path_DC_Junction_A6" Stroke="Transparent" Data="M 370,535 L 370,445 L 535,445 L 535,420"/> <!-- Junction to A6 -->
                     <Path x:Name="path_DC_A6_Tao12V" Stroke="Transparent" Data="M 482,314 L 404,314"/> <!-- A6 Left -> Tao12V Right -->
                     <Path x:Name="path_DC_Tao12V_A11" Stroke="Transparent" Data="M 335,275 L 335,182 L 265,182 L 265,140"/> <!-- Tao12V Top -> A11 -->
                     
-                    <Path x:Name="path_DC_A1_A7" Stroke="Transparent" Data="M 543,475 L 543,430 L 610,430 L 610,246"/> <!-- A1 to A7 -->
-                    <Path x:Name="path_DC_A1_A9" Stroke="Transparent" Data="M 615,514 L 815,514 L 815,497"/> <!-- A1 to A9 -->
-                    <Path x:Name="path_DC_A1_A13" Stroke="Transparent" Data="M 550,551 L 550,591"/> <!-- A1 to A13_1 -->
-                    <Path x:Name="path_DC_A1_A13_2" Stroke="Transparent" Data="M 750,514 L 750,590 L 815,590"/> <!-- A1 junction to A13_2 -->
+                    <Path x:Name="path_DC_A1_A7" Stroke="Transparent" Data="M 679,526 L 679,205 L 630,205 "/> <!-- A1 to A7 -->
+                    <Path x:Name="path_DC_A1_A9" Stroke="Transparent" Data="M 615,530 L 875,530 L 875,497"/> <!-- A1 to A9 -->
+                    <Path x:Name="path_DC_A2_A13_1" Stroke="Transparent" Data="M 230,660 L 558,660"/> <!-- A2 to A13_1 -->
+                    <Path x:Name="path_DC_A2_A13_2" Stroke="Transparent" Data="M 200,750 L 905,750 L 905,680"/> <!-- A2 to A13_2 -->
+
 
 
                     <!-- Animation Pulses -->

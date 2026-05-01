@@ -114,6 +114,14 @@ namespace HeThongPhat
             // 1. 220V -> A2 -> A8
             AddPulseAnimation(_sb, pulse_DC, path_DC_1, 0, 1.0);
             AddLightAnimation(_sb, 1.0, light_A2);
+
+            // Distribution from A2 to A13 Modules (Parallel)
+            AddPulseAnimation(_sb, pulse_DC_4, path_DC_A2_A13_1, 1.0, 1.5);
+            AddLightAnimation(_sb, 2.5, light_A13_1);
+
+            AddPulseAnimation(_sb, pulse_DC_5, path_DC_A2_A13_2, 1.0, 2.0);
+            AddLightAnimation(_sb, 3.0, light_A13_2);
+
             AddPulseAnimation(_sb, pulse_DC, path_DC_2, 1.0, 1.5);
             AddLightAnimation(_sb, 2.5, light_A8);
 
@@ -136,19 +144,12 @@ namespace HeThongPhat
             AddPulseAnimation(_sb, pulse_DC_3, path_DC_Tao12V_A11, 5.0, 1.5);
             AddLightAnimation(_sb, 6.5, light_A11, txt_A11);
 
-            // 3. Distribution from A1 (Using pulse_DC_2, pulse_DC_4, pulse_DC_5)
+            // 3. Distribution from A1 (Using pulse_DC_2, pulse_DC_4)
             AddPulseAnimation(_sb, pulse_DC_2, path_DC_A1_A7, 4.0, 1.5);
             AddLightAnimation(_sb, 5.5, light_A7);
             
             AddPulseAnimation(_sb, pulse_DC_4, path_DC_A1_A9, 4.0, 2.0);
             AddLightAnimation(_sb, 6.0, light_A9);
-            
-            AddPulseAnimation(_sb, pulse_DC_5, path_DC_A1_A13, 4.0, 1.0);
-            AddLightAnimation(_sb, 5.0, light_A13_1);
-
-            AddPulseAnimation(_sb, pulse_DC_2, path_DC_A1_A13_2, 5.5, 1.5); // Reuse pulse_DC_2 after A7
-            AddLightAnimation(_sb, 7.0, light_A13_2);
-
 
             // ==========================================
             // LUỒNG TÍN HIỆU (RF - Blue flow)
