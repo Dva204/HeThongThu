@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="HeThongPhat.TunanDCA"
+<UserControl x:Class="HeThongPhat.TunanDCA"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -9,6 +9,8 @@
              >
 
     <UserControl.Resources>
+        <Geometry x:Key="PulseShape">M -10,0 L -5,0 L 0,-15 L 5,15 L 10,0 L 15,0</Geometry>
+
         <Style x:Key="ModernButton" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -37,6 +39,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- Header Banner -->
         <Border Grid.Row="0" CornerRadius="0,0,10,10" ClipToBounds="True">
             <Border.Background>
                 <ImageBrush ImageSource="pack://application:,,,/HeThongPhat;component/Assets/Banner.png" Stretch="UniformToFill" AlignmentY="Top"/>
@@ -65,6 +68,7 @@
             </Grid>
         </Border>
 
+        <!-- Marquee Title -->
         <Border Grid.Row="1" Background="#CC1A233A" ClipToBounds="True" Margin="0,5,0,0">
             <Canvas>
                 <TextBlock Text="SƠ ĐỒ KHỐI CHỨC NĂNG TỦ NẮN DÒNG CAO ÁP - HỆ THỐNG RADAR 36D6 M1-1" 
@@ -89,14 +93,57 @@
             </Canvas>
         </Border>
 
+        <!-- Main Simulation Content -->
         <Grid Grid.Row="2" Margin="0,5,0,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="8.7*"/>
-                <ColumnDefinition Width="1.3*"/>
+                <ColumnDefinition Width="8.5*"/>
+                <ColumnDefinition Width="1.5*"/>
             </Grid.ColumnDefinitions>
 
-            <Image Source="pack://application:,,,/HeThongPhat;component/Assets/TUNDCA.png" Grid.Column="0" Stretch="Fill" />
+            <!-- Simulation Area -->
+            <Viewbox Grid.Column="0" Stretch="Fill">
+                <Canvas x:Name="SimulationCanvas" Width="1200" Height="800">
+                    <Image Source="pack://application:,,,/HeThongPhat;component/Assets/TUNDCA.png" Width="1200" Height="800" Stretch="Fill" />
 
+                    <!-- Các khối chức năng theo sơ đồ -->
+                    <Rectangle x:Name="light_Tu_365BP02" Canvas.Left="30" Canvas.Top="241.833" Width="105" Height="113" Fill="#4000E5FF" Opacity="0"/>
+                    <Rectangle x:Name="light_Bo_Dieu_Chinh_Tu" Canvas.Left="135.5" Canvas.Top="81" Width="146" Height="96" Fill="#4000E5FF" Opacity="0"/>
+                    <Rectangle x:Name="light_Bo_Nan_Phu" Canvas.Left="198" Canvas.Top="242" Width="158" Height="94" Fill="#4032CD32" Opacity="0"/>
+                    <Rectangle x:Name="light_Bo_Nan_Chinh" Canvas.Left="421.5" Canvas.Top="74.966" Width="137" Height="103" Fill="#4032CD32" Opacity="0"/>
+                    <Rectangle x:Name="light_Bo_Cam_Bien_Chap_Mach" Canvas.Left="445.5" Canvas.Top="247.401" Width="144" Height="93" Fill="#40FFFF00" Opacity="0"/>
+                    <Rectangle x:Name="light_Bo_Loc" Canvas.Left="703" Canvas.Top="82.5" Width="145" Height="94" Fill="#4032CD32" Opacity="0"/>
+                    <Rectangle x:Name="light_Bo_Cam_Bien_Dong" Canvas.Left="661.5" Canvas.Top="237.5" Width="147" Height="100" Fill="#40FFFF00" Opacity="0"/>
+                    <Rectangle x:Name="light_Thiet_Bi_Phong_Dien" Canvas.Left="927.5" Canvas.Top="34" Width="170" Height="106" Fill="#40FF00FF" Opacity="0"/>
+                    <Rectangle x:Name="light_Bo_Chia_Dien_Ap" Canvas.Left="939" Canvas.Top="243.5" Width="158" Height="89" Fill="#40FF00FF" Opacity="0"/>
+                    <Rectangle x:Name="light_Tu_195GM03U" Canvas.Left="1027" Canvas.Top="150" Width="145" Height="77" Fill="#40FF00FF" Opacity="0"/>
+                    <Rectangle x:Name="light_SUZnK" Canvas.Left="771" Canvas.Top="667" Width="100" Height="50" Fill="#40FF0000" Opacity="0"/>
+
+                    <!-- 7 Khối chính: Tu_365BP02 -> BMG-03M -> Nan Chinh -> Loc -> Phong Dien -> 195GM03U -> Ra Tai -->
+                    <Path x:Name="track_1_Tu365_to_BMG" Stroke="Transparent" Data="M 95,240 L 95,125 L 135,125"/>
+                    <Path x:Name="track_2_BMG_to_NanChinh" Stroke="Transparent" Data="M 350,123 L 421,123"/>
+                    <Path x:Name="track_3_NanChinh_to_Loc" Stroke="Transparent" Data="M 558,123 L 703,123"/>
+                    <Path x:Name="track_4_Loc_to_PhongDien" Stroke="Transparent" Data="M 848,125 L 910,125 L 910,185 L 966,185 L 966,167 L 1010,167 L 1010,140"/>
+                    <Path x:Name="track_5_PhongDien_to_Tu195" Stroke="Transparent" Data="M 960,185 L 1020,185"/>
+                    <Path x:Name="track_6_Tu195_to_ChiaAp" Stroke="Transparent" Data="M 965,185 L 965,240"/>
+                    <Path x:Name="track_Safety" Stroke="Transparent" Data="M 500,247 L 771,667"/>
+                    
+                    <!-- Xung điện theo chuẩn màu sơ đồ -->
+                    <Path x:Name="pulse_AC" Data="{StaticResource PulseShape}" Stroke="#0078D4" StrokeThickness="5" Opacity="0">
+                        <Path.Effect><DropShadowEffect Color="#0078D4" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                    </Path>
+                    <Path x:Name="pulse_DC" Data="{StaticResource PulseShape}" Stroke="#28A745" StrokeThickness="5" Opacity="0">
+                        <Path.Effect><DropShadowEffect Color="#28A745" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                    </Path>
+                    <Path x:Name="pulse_HV" Data="{StaticResource PulseShape}" Stroke="#DC3545" StrokeThickness="8" Opacity="0">
+                        <Path.Effect><DropShadowEffect Color="#DC3545" BlurRadius="25" ShadowDepth="0"/></Path.Effect>
+                    </Path>
+                    <Path x:Name="pulse_Control" Data="{StaticResource PulseShape}" Stroke="#FFD700" StrokeThickness="4" Opacity="0">
+                        <Path.Effect><DropShadowEffect Color="#FFD700" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                    </Path>
+                </Canvas>
+            </Viewbox>
+
+            <!-- Control Panel -->
             <Border Grid.Column="1" Background="#1B4332" Padding="10" BorderThickness="1,0,0,0">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -114,7 +161,7 @@
 
                     <Border Grid.Row="1" Background="#050505" BorderBrush="#333333" BorderThickness="2" CornerRadius="12" Padding="5">
                         <Grid>
-                            <TextBlock Text="MONITOR" Foreground="#444444" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,5,0,0"/>
+                            <TextBlock Text="SYSTEM MONITOR" Foreground="#444444" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,5,0,0"/>
                             <Viewbox VerticalAlignment="Center" Margin="10">
                                 <TextBlock x:Name="txtTrangThai" Text="READY" Foreground="#00BFFF" FontWeight="Bold" FontFamily="Consolas">
                                     <TextBlock.Effect>
