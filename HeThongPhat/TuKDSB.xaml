@@ -9,7 +9,7 @@
              >
 
     <UserControl.Resources>
-        <Geometry x:Key="PulseShape">M -10,0 L -5,0 L 0,-15 L 5,15 L 10,0 L 15,0</Geometry>
+        
 
         <Style x:Key="ModernButton" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
@@ -102,65 +102,38 @@
                     <Image Source="pack://application:,,,/HeThongPhat;component/Assets/TuKDSB.png" Width="1200" Height="800" Stretch="Fill"/>
 
                     <!-- Signal Paths (RF - Blue flow) -->
-                    <Path x:Name="path_RF_1" Stroke="Transparent" Data="M 15,88 L 174,88"/>
-                    <Path x:Name="path_RF_2" Stroke="Transparent" Data="M 276,86.5 L 324,86.5"/>
-                    <Path x:Name="path_RF_3" Stroke="Transparent" Data="M 429,86.5 L 484,86.5"/>
-                    <Path x:Name="path_RF_4" Stroke="Transparent" Data="M 595,85 L 661,85"/>
-                    <Path x:Name="path_RF_5" Stroke="Transparent" Data="M 819,85 L 861,85"/>
-                    <Path x:Name="path_RF_6" Stroke="Transparent" Data="M 983,83.5 L 1180,83.5"/>
-                    <Path x:Name="path_RF_7" Stroke="Transparent" Data="M 899,117 L 899,189 L 821,189 L 821,232"/>
-                    <Path x:Name="path_RF_8" Stroke="Transparent" Data="M 949,126.5 L 949,243.5"/>
-                    <Path x:Name="path_RF_9" Stroke="Transparent" Data="M 1035,282 L 1069,282"/>
+                    <Path x:Name="path_132" Stroke="#333333" StrokeThickness="3" Data="M 15,88 L 174,88"/>
+                    <Path x:Name="path_A11_A12" Stroke="#333333" StrokeThickness="3" Data="M 276,87 L 324,87"/>
+                    <Path x:Name="path_A12_W1" Stroke="#333333" StrokeThickness="3" Data="M 429,86.5 L 484,86.5"/>
+                    <Path x:Name="path_W1_W2" Stroke="#333333" StrokeThickness="3" Data="M 595,85 L 661,85"/>
+                    <Path x:Name="path_W2_W4" Stroke="#333333" StrokeThickness="3" Data="M 819,85 L 861,85"/>
+                    <Path x:Name="path_130" Stroke="#333333" StrokeThickness="3" Data="M 983,82 L 1153,80"/>
+                    <Path x:Name="path_W4_W3" Stroke="#333333" StrokeThickness="3" Data="M 899,125 L 899,187 L 818,187 L 818,242"/>
+                    <Path x:Name="path_W4_194AB02" Stroke="#333333" StrokeThickness="3" Data="M 949,126.5 L 950,243.5"/>
+                    <Path x:Name="path_188" Stroke="#333333" StrokeThickness="3" Data="M 1035,284 L 1070,284"/>
 
                     <!-- Power Paths (DC - Green flow) -->
-                    <Path x:Name="path_DC_1" Stroke="Transparent" Data="M 139,850 L 139,713"/>
-                    <Path x:Name="path_DC_2" Stroke="Transparent" Data="M 230,700 L 230,554"/>
-                    <Path x:Name="path_DC_3" Stroke="Transparent" Data="M 198,467 L 198,412"/>
-                    <Path x:Name="path_DC_4" Stroke="Transparent" Data="M 115,380 L 100,380 L 100,294"/>
-                    <Path x:Name="path_DC_5" Stroke="Transparent" Data="M 296,535 L 471,535"/>
-                    <!-- A8 -> A1 -->
-                    <Path x:Name="path_DC_Junction_A6" Stroke="Transparent" Data="M 370,535 L 370,445 L 535,445 L 535,420"/> <!-- Junction to A6 -->
-                    <Path x:Name="path_DC_A6_Tao12V" Stroke="Transparent" Data="M 482,314 L 404,314"/> <!-- A6 Left -> Tao12V Right -->
-                    <Path x:Name="path_DC_Tao12V_A11" Stroke="Transparent" Data="M 335,275 L 335,182 L 265,182 L 265,140"/> <!-- Tao12V Top -> A11 -->
-                    
-                    <Path x:Name="path_DC_A1_A7" Stroke="Transparent" Data="M 679,526 L 679,205 L 630,205 "/> <!-- A1 to A7 -->
-                    <Path x:Name="path_DC_A1_A9" Stroke="Transparent" Data="M 615,530 L 875,530 L 875,497"/> <!-- A1 to A9 -->
-                    <Path x:Name="path_DC_A2_A13_1" Stroke="Transparent" Data="M 230,660 L 558,660"/> <!-- A2 to A13_1 -->
-                    <Path x:Name="path_DC_A2_A13_2" Stroke="Transparent" Data="M 200,750 L 905,750 L 905,680"/> <!-- A2 to A13_2 -->
+                    <Path x:Name="path_to_A2" Stroke="#333333" StrokeThickness="3" Data="M 141,850 L 141,713"/>
+                    <Path x:Name="path_to_A8" Stroke="#333333" StrokeThickness="3" Data="M 230,720 L 230,554"/>
+                    <Path x:Name="path_to_A8_27V" Stroke="#333333" StrokeThickness="3" Data="M 275,630 L 275,554"/>
+                    <Path x:Name="path_A8_K3" Stroke="#333333" StrokeThickness="3" Data="M 198,467 L 198,412"/>
+                    <Path x:Name="path_K3_A11" Stroke="#333333" StrokeThickness="3" Data="M 216, 350 L 217,142"/>
+                    <Path x:Name="path_K3_M11" Stroke="#333333" StrokeThickness="3" Data="M 115,378 L 98,378 L 98,291"/>
+                    <Path x:Name="path_A2_K3" Stroke="#333333" StrokeThickness="3" Data="M 98,632 L 98,396 L 113,396"/>
+                    <Path x:Name="path_M11_A11" Stroke="#333333" StrokeThickness="3" Data="M 156,241 L 188,241 L 188,143 "/>
+                    <Path x:Name="path_A8_A1" Stroke="#333333" StrokeThickness="3" Data="M 296,535 L 471,535"/>
+                    <Path x:Name="path_A8_Junction_A6" Stroke="#333333" StrokeThickness="3" Data="M 370,535 L 370,445 L 535,445 L 535,410"/>
+                    <Path x:Name="path_A6_Tao12V" Stroke="#333333" StrokeThickness="3" Data="M 482,314 L 404,314"/>
+                    <Path x:Name="path_Tao12V_A11" Stroke="#333333" StrokeThickness="3" Data="M 335,275 L 335,182 L 264,182 L 264,140"/>
+                    <Path x:Name="path_A6_48V" Stroke="#333333" StrokeThickness="3" Data="M 625,389 L 1165,389 "/>
+                    <Path x:Name="path_A1_150V" Stroke="#333333" StrokeThickness="3" Data="M 618,528 L 1163,530 "/> 
+                    <!-- A1 to A9 -->
+                    <!-- A2 to A13_1 -->
+                    <!-- A2 to A13_2 -->
 
 
 
-                    <!-- Animation Pulses -->
-                    <Path x:Name="pulse_RF" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="20" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_RF_2" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="20" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_RF_3" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="20" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_DC" Data="{StaticResource PulseShape}" Stroke="#32CD32" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#32CD32" BlurRadius="20" ShadowDepth="0"/></Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_DC_2" Data="{StaticResource PulseShape}" Stroke="#32CD32" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#32CD32" BlurRadius="20" ShadowDepth="0"/></Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_DC_3" Data="{StaticResource PulseShape}" Stroke="#32CD32" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#32CD32" BlurRadius="20" ShadowDepth="0"/></Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_DC_4" Data="{StaticResource PulseShape}" Stroke="#32CD32" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#32CD32" BlurRadius="20" ShadowDepth="0"/></Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_DC_5" Data="{StaticResource PulseShape}" Stroke="#32CD32" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#32CD32" BlurRadius="20" ShadowDepth="0"/></Path.Effect>
-                    </Path>
+
 
                     <!-- Light Indicators -->
                     <Rectangle x:Name="light_A11" Canvas.Left="174" Canvas.Top="38"  Width="102" Height="103" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
@@ -180,17 +153,7 @@
                     <Rectangle x:Name="light_A1"  Canvas.Left="471" Canvas.Top="475" Width="144" Height="76" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
                     <Rectangle x:Name="light_A6"  Canvas.Left="482" Canvas.Top="298" Width="145" Height="110" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
-                    <Rectangle x:Name="light_A7"  Canvas.Left="457.5" Canvas.Top="164.5" Width="175" Height="82" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_A9"  Canvas.Left="815" Canvas.Top="416" Width="162" Height="81" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_A13_1" Canvas.Left="558.5" Canvas.Top="591" Width="164" Height="88"  Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_A13_2" Canvas.Left="815" Canvas.Top="590" Width="162" Height="82"  Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-
                     <!-- Labels -->
-                    <TextBlock x:Name="txt_A11" Text="" Canvas.Left="196.5" Canvas.Top="78" Foreground="White" FontWeight="Bold" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="txt_A12" Text="" Canvas.Left="300" Canvas.Top="60" Foreground="White" FontWeight="Bold" Opacity="0"/>
-                    <TextBlock x:Name="txt_W1"  Text=""  Canvas.Left="420" Canvas.Top="60" Foreground="White" FontWeight="Bold" Opacity="0"/>
-                    <TextBlock x:Name="txt_W2"  Text=""  Canvas.Left="600" Canvas.Top="60" Foreground="White" FontWeight="Bold" Opacity="0"/>
-                    <TextBlock x:Name="txt_W4"  Text=""  Canvas.Left="810" Canvas.Top="60" Foreground="White" FontWeight="Bold" Opacity="0"/>
                 </Canvas>
             </Viewbox>
 
