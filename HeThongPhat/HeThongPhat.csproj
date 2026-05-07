@@ -25,6 +25,9 @@
     <None Remove="Assets\TUNDCA.png" />
     <None Remove="Assets\Tutaotinhieu.png" />
     <None Remove="Assets\TuTTH.png" />
+    <None Remove="Resources\BaiGiang\BaiGiang1.pdf" />
+    <None Remove="Resources\BaiGiang\BaiGiang2.pdf" />
+    <None Remove="Resources\GiaoTrinh\GiaoTrinh1.pdf" />
     <None Remove="Resources\tracnghiem.docx" />
     <None Remove="Resources\Video\Video1.mp4" />
     <None Remove="Resources\Video\Video2.mp4" />
@@ -36,6 +39,12 @@
 
   <ItemGroup>
     <Content Include="Resources\BaiGiang\BaiGiang1.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\BaiGiang\BaiGiang2.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\GiaoTrinh\GiaoTrinh1.pdf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\tracnghiem.docx">
@@ -65,9 +74,6 @@
     <Resource Include="Assets\TUNDCA.png" />
     <Resource Include="Assets\Tutaotinhieu.png" />
     <Resource Include="Assets\TuTTH.png" />
-    <Content Include="Resources\GiaoTrinh\GiaoTrinh1.pdf">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <Content Include="Resources\Video\Video1.mp4">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

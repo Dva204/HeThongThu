@@ -33,24 +33,33 @@ namespace HeThongPhat
                 nhipTim_DongBo,
                 nhipTim_DaoDongCoSo,
                 nhipTim_PhanKenh1, nhipTim_PhanKenh2, nhipTim_PhanKenh3, nhipTim_PhanKenh4,
-                nhipTim_TongHopRaKhoKuechDai, nhipTim_TongHopRaNgoaiSai
+                nhipTim_TongHopRaKhoKuechDai, nhipTim_TongHopRaNgoaiSai,
+                nhipTim_Sync_Dist, nhipTim_Recv_Dist, nhipTim_fr_Dist, 
+                nhipTim_Out_fr1, nhipTim_Out_fn1, nhipTim_Out_fr3, nhipTim_Out_fn3,
+                nhipTim_Out_fr5, nhipTim_Out_fn5, nhipTim_Out_fr7, nhipTim_Out_fn7,
+                nhipTim_K1_Internal, nhipTim_K1_Internal_2
             };
             UIElement[] lights =
             {
-                light_KhoiTao_DaoDong, light_Khoi_BienDoi354,
+                light_B28, light_fx32, light_Y01, light_Khoi_BienDoi354, 
                 light_Kenh1, light_Kenh2, light_Kenh3, light_Kenh4,
+                light_K2_354BB11M, light_K2_354BB03M, 
+                light_K3_354BB13M, light_K3_354BB05M, 
+                light_K4_354BB15M, light_K3_354BB07M,
+                light_K1_354BB09M, light_Y01_K1, light_K1_chia, 
+                light_K1_Triangle, light_K1_Mixer, light_K1_354BB01M,
                 light_BoCong_IZBB07
             };
-            UIElement[] texts =
-            {
-                txt_KhoiTao_DaoDong, txt_Khoi_BienDoi354,
-                txt_Kenh1, txt_Kenh2, txt_Kenh3, txt_Kenh4,
-                txt_BoCong_IZBB07
-            };
+            //UIElement[] texts =
+            //{
+            //    txt_KhoiTao_DaoDong, txt_Khoi_BienDoi354,
+            //    txt_Kenh1, txt_Kenh2, txt_Kenh3, txt_Kenh4,
+            //    txt_BoCong_IZBB07
+            //};
 
             foreach (var e in pulses) e.Opacity = 0;
             foreach (var e in lights) e.Opacity = 0;
-            foreach (var e in texts)  e.Opacity = 0;
+           // foreach (var e in texts)  e.Opacity = 0;
 
             SetStatus("READY", Color.FromRgb(0, 191, 255));
         }
@@ -133,7 +142,6 @@ namespace HeThongPhat
 
         private void btnStart_Click(object sender, RoutedEventArgs e)
         {
-            // Resume if paused
             if (_sb != null && _isPaused)
             {
                 _sb.Resume(this);
@@ -142,74 +150,125 @@ namespace HeThongPhat
                 return;
             }
 
-            // Already running → ignore
             if (_sb != null && !_isPaused) return;
 
             ResetAll();
             _sb       = new Storyboard();
             _isPaused = false;
+            double time = 0;
 
-            // ════════════════════════════════════════════════════════════════
-            // PHASE 1 (0 – 3s)
-            //   Nguồn tạo dao động cơ sở kích hoạt:
-            //     • ИЗГБ28 → ИЗГБ01  (đường đồng bộ - màu đỏ đứt nét)   : 0.0 → 2.5s
-            //     • ИЗГУ01 → Bộ biến đổi 354ГБ01 (dao động cơ sở)        : 0.0 → 2.5s
-            //   Đèn sáng SAU KHI pulse đến đích:
-            //     • ИЗГБ01  sáng lúc 2.5s  (pulse DongBo kết thúc)
-            //     • 354ГБ01 sáng lúc 2.5s  (pulse DaoDongCoSo kết thúc)
-            // ════════════════════════════════════════════════════════════════
-            const double phase1PulseStart = 0.0;
-            const double phase1PulseDuration = 2.5;
-            double phase1PulseEnd = phase1PulseStart + phase1PulseDuration; // 2.5s
+            //double time = 0;
 
-            AddPulseAnimation(_sb, nhipTim_DongBo, day_DongBo, phase1PulseStart + phase1PulseDuration, phase1PulseDuration);
-            AddPulseAnimation(_sb, nhipTim_DaoDongCoSo, day_DaoDongCoSo, phase1PulseStart, phase1PulseDuration);
-
-            // Đèn bật SAU KHI pulse chạy xong đến đích
-            AddLightAnimation(_sb, phase1PulseEnd, light_KhoiTao_DaoDong, txt_KhoiTao_DaoDong);
-            AddLightAnimation(_sb, phase1PulseEnd + 2, light_Khoi_BienDoi354, txt_Khoi_BienDoi354);
-            // ════════════════════════════════════════════════════════════════
-            // PHASE 2 (3 – 7s)
-            //   Tín hiệu đi vào 4 phân kênh song song.
-            // ════════════════════════════════════════════════════════════════
+            // =========================
+            // PHASE 1 — KHỞI TẠO NGUỒN ĐỒNG BỘ
+            // =========================
             
-            // LƯU Ý: Thời điểm khối sáng được tính tuyệt đối chính xác dựa trên Động năng tuyến tính:
-            // Phương trình s = v*t có tính tỉ số gia tốc AccelerationRatio = 0.2 trong hàm AddPulse...
+            // Branch 1: path_28_to_01 starts
+            AddLightAnimation(_sb, time, light_B28, new Grid());
+            AddPulseAnimation(_sb, nhipTim_DaoDongCoSo, path_28_to_01, time, 2.5);
+            
+            // Branch 2: path_maythu starts simultaneously
+            AddPulseAnimation(_sb, nhipTim_Recv_Dist, path_maythu, time, 10.0);
 
-            double phase2Start = phase1PulseEnd + 2; // Thời điểm pulse bắt đầu đi vào phân kênh 1
+            // Staggered starts for branches: triggered as the path_maythu pulse passes junctions
+            AddPulseAnimation(_sb, nhipTim_Out_fn7, path_maythu_to_pk4, time + 3.2, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fn5, path_maythu_to_pk3, time + 5.7, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fn3, path_maythu_to_pk2, time + 7.9, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Recv_Dist, path_maythu_to_pk1, time + 10.0, 4.0);
 
-            // Kênh 1 (trên cùng) – độ giãn thời gian rơi vào 0.71s
-            AddPulseAnimation(_sb, nhipTim_PhanKenh1, day_PhanKenh1, phase2Start, 3.5);
-            AddLightAnimation(_sb, phase2Start + 0.71, light_Kenh1, txt_Kenh1);
-            // Kênh 2 – khoảng cách dời 167px - độ trễ 0.81s
-            AddPulseAnimation(_sb, nhipTim_PhanKenh2, day_PhanKenh2, phase2Start + 0.3, 3.5);
-            AddLightAnimation(_sb, phase2Start + 0.3 + 0.81, light_Kenh2, txt_Kenh2);
+            time += 2.5; // Signal reach light_fx32
+            AddLightAnimation(_sb, time, light_fx32, new Grid());
+            AddPulseAnimation(_sb, nhipTim_DongBo, path_fx32_to_y01, time, 5.0);
 
-            // Kênh 3 – khoảng cách 326px - độ trễ 1.05s
-            AddPulseAnimation(_sb, nhipTim_PhanKenh3, day_PhanKenh3, phase2Start + 0.6, 3.5);
-            AddLightAnimation(_sb, phase2Start + 0.6 + 1.05, light_Kenh3, txt_Kenh3);
-            // Kênh 4 (dưới cùng) – khoảng cách xa nhất 487px - độ trễ 1.19s
-            AddPulseAnimation(_sb, nhipTim_PhanKenh4, day_PhanKenh4, phase2Start + 0.9, 3.5);
-            AddLightAnimation(_sb, phase2Start + 0.9 + 1.19, light_Kenh4, txt_Kenh4);
+            time += 5.0; // Signal reach light_Y01 (Total: 7.5s)
+            AddLightAnimation(_sb, time, light_Y01, new Grid());
+            time += 0.8;
+            AddLightAnimation(_sb, time, light_Khoi_BienDoi354, new Grid());
 
-            // ════════════════════════════════════════════════════════════════
-            // PHASE 3 (7 – 9.5s)
-            //   Bộ cộng tần số... sáng lên ĐÚNG LÚC Kênh 1 chạm đầu nối (3.0s + 3.5s hành trình = 6.5s)
-            // ════════════════════════════════════════════════════════════════
-            AddLightAnimation(_sb, 8, light_BoCong_IZBB07, txt_BoCong_IZBB07,
-                lightTargetOpacity: 0.85, fadeDuration: 0.6);
+            double splitTime = time + 1.0; // 4 fr paths and 4 canal signal paths start (Total: 9.3s)
+            
+            // Simultaneous fr distribution (using dedicated pulse objects for each path)
+            AddPulseAnimation(_sb, nhipTim_Out_fr1, path_fr1, splitTime, 3.5);
+            AddPulseAnimation(_sb, nhipTim_Out_fr3, path_fr3, splitTime, 3.5);
+            AddPulseAnimation(_sb, nhipTim_Out_fr5, path_fr5, splitTime, 3.5);
+            AddPulseAnimation(_sb, nhipTim_fr_Dist, path_fr7, splitTime, 3.5);
 
-            // ════════════════════════════════════════════════════════════════
-            // PHASE 4 (9.5 – 14s)
-            //   Tín hiệu xuất ra 2 hướng (màu hồng - tím):
-            //     • Đến bộ khuếch đại sơ bộ (TУ 365ГУ01) – phía trên/phải
-            //     • Đến bộ chia tín hiệu dao động ngoại sai hệ thống thu – phía dưới
-            // ════════════════════════════════════════════════════════════════
-            AddPulseAnimation(_sb, nhipTim_TongHopRaKhoKuechDai, day_TongHopRaKhoKuechDai, 9.5, 4.0);
-            //AddPulseAnimation(_sb, nhipTim_TongHopRaNgoaiSai,    day_TongHopRaNgoaiSai,    9.5, 4.0);
+            // Simultaneous Sync distribution (using dedicated pulse objects for each path)
+            AddPulseAnimation(_sb, nhipTim_PhanKenh1, path_365yy02_to_pk1, splitTime, 3.5);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh2, path_365yy02_to_pk2, splitTime, 3.5);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh3, path_365yy02_to_pk3, splitTime, 3.5);
+            AddPulseAnimation(_sb, nhipTim_Sync_Dist, path_365yy02_to_pk4, splitTime, 3.5);
+
+            time = splitTime + 3.5; // Signals arrive at channels (Total: 12.8s)
+
+            // =========================
+            // PHASE 2 — KÍCH HOẠT CÁC PHÂN KÊNH
+            // =========================
+            AddLightAnimation(_sb, time, light_Kenh1, new Grid());
+            AddLightAnimation(_sb, time, light_Kenh2, new Grid());
+            AddLightAnimation(_sb, time, light_Kenh3, new Grid());
+            AddLightAnimation(_sb, time, light_Kenh4, new Grid());
+
+            double subUnitsTime = time + 1.0;
+            // PK2 sub units
+            AddLightAnimation(_sb, subUnitsTime, light_K2_354BB11M, new Grid());
+            AddLightAnimation(_sb, subUnitsTime, light_K2_354BB03M, new Grid());
+            // PK3 sub units
+            AddLightAnimation(_sb, subUnitsTime, light_K3_354BB13M, new Grid());
+            AddLightAnimation(_sb, subUnitsTime, light_K3_354BB05M, new Grid());
+            // PK4 sub units
+            AddLightAnimation(_sb, subUnitsTime, light_K4_354BB15M, new Grid());
+            AddLightAnimation(_sb, subUnitsTime, light_K3_354BB07M, new Grid());
+
+            // =========================
+            // PHASE 3 — XỬ LÝ CHI TIẾT PHÂN KÊNH 1
+            // =========================
+            double k1StartTime = time + 1.2;
+            double mixerArriveTime = k1StartTime + 6.0; // Slower convergence target
+
+            // Nhánh A — TỪ light_K1_354BB09M
+            AddLightAnimation(_sb, k1StartTime, light_K1_354BB09M, new Grid());
+            AddPulseAnimation(_sb, nhipTim_K1_Internal, path_K1_LocToChia, k1StartTime + 0.8, 1.8);
+            AddLightAnimation(_sb, k1StartTime + 2.6, light_Y01_K1, new Grid());
+            AddLightAnimation(_sb, k1StartTime + 3.5, light_K1_chia, new Grid());
+            AddPulseAnimation(_sb, nhipTim_K1_Internal, path_K1_ChiaToMixer, mixerArriveTime - 2.5, 2.5);
+
+            // Nhánh B — TỪ light_K1_Triangle
+            AddLightAnimation(_sb, k1StartTime, light_K1_Triangle, new Grid());
+            // Branch B arrive at mixerArriveTime
+            AddPulseAnimation(_sb, nhipTim_K1_Internal_2, path_K1_Y031ToMixer, mixerArriveTime - 2.0, 2.0);
+
+            time = mixerArriveTime;
+            AddLightAnimation(_sb, time, light_K1_Mixer, new Grid());
+            time += 0.8;
+            AddPulseAnimation(_sb, nhipTim_K1_Internal, path_K1_MixerToLoc, time, 1.8);
+            time += 1.8;
+            AddLightAnimation(_sb, time, light_K1_354BB01M, new Grid());
+
+            // =========================
+            // PHASE 4 — OUTPUT TÍN HIỆU
+            // =========================
+            time += 1.5;
+            // OUTPUT fr
+            AddPulseAnimation(_sb, nhipTim_Out_fr1, path_fr1_out, time, 4.5);
+            AddPulseAnimation(_sb, nhipTim_Out_fr3, path_fr3_out, time + 0.5, 4.5);
+            AddPulseAnimation(_sb, nhipTim_Out_fr5, path_fr5_out, time + 1.0, 4.5);
+            AddPulseAnimation(_sb, nhipTim_Out_fr7, path_fr7_out, time + 1.5, 4.5);
+
+            // OUTPUT fn
+            AddPulseAnimation(_sb, nhipTim_Out_fn1, path_fn1_out, time, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fn3, path_fn3_out, time + 0.5, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fn5, path_fn5_out, time + 1.0, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fn7, path_fn7_out, time + 1.5, 4.0);
+
+            // =========================
+            // PHASE 5 — BỘ CỘNG NGOẠI SAI
+            // =========================
+            time += 5.5; // fn signals arrive at light_BoCong_IZBB07 (4.0s duration + 1.5s delay)
+            AddLightAnimation(_sb, time, light_BoCong_IZBB07, txt_BoCong_IZBB07);
+            time += 2.0;
 
             _sb.Completed += OnStoryboardCompleted;
-
             SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
             _sb.Begin(this, true);
         }
