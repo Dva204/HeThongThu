@@ -103,42 +103,66 @@
             <!-- Simulation Area -->
             <Viewbox Grid.Column="0" Stretch="Fill">
                 <Canvas x:Name="SimulationCanvas" Width="1200" Height="800">
-                    <Image Source="pack://application:,,,/HeThongPhat;component/Assets/TUNDCA.png" Width="1200" Height="800" Stretch="Fill" />
+                    <Image Source="pack://application:,,,/HeThongPhat;component/Assets/TuNDCA.png" Width="1200" Height="800" Stretch="Fill" />
 
                     <!-- Các khối chức năng theo sơ đồ -->
-                    <Rectangle x:Name="light_Tu_365BP02" Canvas.Left="30" Canvas.Top="241.833" Width="105" Height="113" Fill="#4000E5FF" Opacity="0"/>
-                    <Rectangle x:Name="light_Bo_Dieu_Chinh_Tu" Canvas.Left="135.5" Canvas.Top="81" Width="146" Height="96" Fill="#4000E5FF" Opacity="0"/>
-                    <Rectangle x:Name="light_Bo_Nan_Phu" Canvas.Left="198" Canvas.Top="242" Width="158" Height="94" Fill="#4032CD32" Opacity="0"/>
-                    <Rectangle x:Name="light_Bo_Nan_Chinh" Canvas.Left="421.5" Canvas.Top="74.966" Width="137" Height="103" Fill="#4032CD32" Opacity="0"/>
-                    <Rectangle x:Name="light_Bo_Cam_Bien_Chap_Mach" Canvas.Left="445.5" Canvas.Top="247.401" Width="144" Height="93" Fill="#40FFFF00" Opacity="0"/>
-                    <Rectangle x:Name="light_Bo_Loc" Canvas.Left="703" Canvas.Top="82.5" Width="145" Height="94" Fill="#4032CD32" Opacity="0"/>
-                    <Rectangle x:Name="light_Bo_Cam_Bien_Dong" Canvas.Left="661.5" Canvas.Top="237.5" Width="147" Height="100" Fill="#40FFFF00" Opacity="0"/>
-                    <Rectangle x:Name="light_Thiet_Bi_Phong_Dien" Canvas.Left="927.5" Canvas.Top="34" Width="170" Height="106" Fill="#40FF00FF" Opacity="0"/>
-                    <Rectangle x:Name="light_Bo_Chia_Dien_Ap" Canvas.Left="939" Canvas.Top="243.5" Width="158" Height="89" Fill="#40FF00FF" Opacity="0"/>
-                    <Rectangle x:Name="light_Tu_195GM03U" Canvas.Left="1027" Canvas.Top="150" Width="145" Height="77" Fill="#40FF00FF" Opacity="0"/>
-                    <Rectangle x:Name="light_SUZnK" Canvas.Left="771" Canvas.Top="667" Width="100" Height="50" Fill="#40FF0000" Opacity="0"/>
+                    <Rectangle x:Name="light_365" Canvas.Left="36" Canvas.Top="228.833" Width="105" Height="121" Fill="#4000E5FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_y1_y3" Canvas.Left="139.5" Canvas.Top="65" Width="145" Height="99" Fill="#4000E5FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_tp2" Canvas.Left="201" Canvas.Top="230" Width="156" Height="98" Fill="#4032CD32" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_tp1" Canvas.Left="421.5" Canvas.Top="58.365" Width="139" Height="106" Fill="#4032CD32" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_tp3_tp5" Canvas.Left="262.5" Canvas.Top="635.901" Width="144" Height="98" Fill="#40FFFF00" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_c1_c24" Canvas.Left="703" Canvas.Top="65.5" Width="143" Height="98" Fill="#4032CD32" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_y5" Canvas.Left="343.5" Canvas.Top="443.5" Width="145" Height="105" Fill="#40FFFF00" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_pp1_pp2_pp3" Canvas.Left="922.5" Canvas.Top="14" Width="166" Height="110" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_r49_r79" Canvas.Left="933" Canvas.Top="230.5" Width="156" Height="94" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_195" Canvas.Left="1020" Canvas.Top="137" Width="145" Height="77" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
 
                     <!-- 7 Khối chính: Tu_365BP02 -> BMG-03M -> Nan Chinh -> Loc -> Phong Dien -> 195GM03U -> Ra Tai -->
-                    <Path x:Name="track_1_Tu365_to_BMG" Stroke="Transparent" Data="M 95,240 L 95,125 L 135,125"/>
-                    <Path x:Name="track_2_BMG_to_NanChinh" Stroke="Transparent" Data="M 350,123 L 421,123"/>
-                    <Path x:Name="track_3_NanChinh_to_Loc" Stroke="Transparent" Data="M 558,123 L 703,123"/>
-                    <Path x:Name="track_4_Loc_to_PhongDien" Stroke="Transparent" Data="M 848,125 L 910,125 L 910,185 L 966,185 L 966,167 L 1010,167 L 1010,140"/>
-                    <Path x:Name="track_5_PhongDien_to_Tu195" Stroke="Transparent" Data="M 960,185 L 1020,185"/>
-                    <Path x:Name="track_6_Tu195_to_ChiaAp" Stroke="Transparent" Data="M 965,185 L 965,240"/>
-                    <Path x:Name="track_Safety" Stroke="Transparent" Data="M 500,247 L 771,667"/>
+                    <Path x:Name="path_365_y1_y3" Stroke="#333333" StrokeThickness="3" Data="M 96,228 L 96,110 L 130,110"/>
+                    <Path x:Name="path_365_tp2" Stroke="#333333" StrokeThickness="3" Data="M 142,278.5 L 194,278.5 "/>
                     
+                    <Path x:Name="path_y1_y3_tp1" Stroke="#333333" StrokeThickness="3" Data="M 285,107 L 412,107"/>
+                    <Path x:Name="path_tp2_tp1" Stroke="#333333" StrokeThickness="3" Data="M 305,229 L 305,131 L 412,131"/>
+                    
+                    <Path x:Name="path_tp1_c1_c24" Stroke="#333333" StrokeThickness="3" Data="M 558,107 L 692,107"/>
+                    
+                    <Path x:Name="path_c1_c24_pp1_pp2_pp3" Stroke="#333333" StrokeThickness="3" Data="M 846.5,106 L 905,106 L 905,170 L 963,170 L 963,155 L 1003,155 L 1003,135"/>
+                    <Path x:Name="path_c1_c24_195" Stroke="#333333" StrokeThickness="3" Data="M 964.5,170 L 1012,170"/>
+                    <Path x:Name="path_c1_c24_r49_r79" Stroke="#333333" StrokeThickness="3" Data="M 962.5,171.5 L 965,222"/>
+                    
+                    <Path x:Name="path_to_tp3_tp5" Stroke="#333333" StrokeThickness="3" Data="M 80,673 L 251.5,673"/>
+                    <Path x:Name="path_tp3_tp5_195" Stroke="#333333" StrokeThickness="3" Data="M 409,672 L 447,672 L 447,742.9"/>
+                    <Path x:Name="path_tp3_tp5_y5" Stroke="#333333" StrokeThickness="3" Data="M 447,670.5 L 447,554 "/>
+
+                    <Path x:Name="path_195_y5" Stroke="#333333" StrokeThickness="3" Data="M 80,603 L 390,603 L 390,554 "/>
+
+                    <Path x:Name="path_y5_365" Stroke="#333333" StrokeThickness="3" Data="M 340,455 L 86,455 L 86,360 "/>
+
+                    <!--Path để che dây sai - Không sử dụng-->
+                    <Path x:Name="che1" Stroke="White" StrokeThickness="6" Data="M 160,280.19 L 160,453.5 "/>
+                    <Path x:Name="che2" Stroke="White" StrokeThickness="6" Data="M 160,277 L 160,165.4 "/>
+                    <Path x:Name="che3" Stroke="White" StrokeThickness="6" Data="M 150,169 L 170,169 "/>
+
                     <!-- Xung điện theo chuẩn màu sơ đồ -->
                     <Path x:Name="pulse_AC" Data="{StaticResource PulseShape}" Stroke="#0078D4" StrokeThickness="5" Opacity="0">
-                        <Path.Effect><DropShadowEffect Color="#0078D4" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                        <Path.Effect>
+                            <DropShadowEffect Color="#0078D4" BlurRadius="15" ShadowDepth="0"/>
+                        </Path.Effect>
                     </Path>
                     <Path x:Name="pulse_DC" Data="{StaticResource PulseShape}" Stroke="#28A745" StrokeThickness="5" Opacity="0">
-                        <Path.Effect><DropShadowEffect Color="#28A745" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                        <Path.Effect>
+                            <DropShadowEffect Color="#28A745" BlurRadius="15" ShadowDepth="0"/>
+                        </Path.Effect>
                     </Path>
                     <Path x:Name="pulse_HV" Data="{StaticResource PulseShape}" Stroke="#DC3545" StrokeThickness="8" Opacity="0">
-                        <Path.Effect><DropShadowEffect Color="#DC3545" BlurRadius="25" ShadowDepth="0"/></Path.Effect>
+                        <Path.Effect>
+                            <DropShadowEffect Color="#DC3545" BlurRadius="25" ShadowDepth="0"/>
+                        </Path.Effect>
                     </Path>
                     <Path x:Name="pulse_Control" Data="{StaticResource PulseShape}" Stroke="#FFD700" StrokeThickness="4" Opacity="0">
-                        <Path.Effect><DropShadowEffect Color="#FFD700" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                        <Path.Effect>
+                            <DropShadowEffect Color="#FFD700" BlurRadius="15" ShadowDepth="0"/>
+                        </Path.Effect>
                     </Path>
                 </Canvas>
             </Viewbox>

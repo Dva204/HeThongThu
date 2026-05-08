@@ -99,31 +99,29 @@
 
             <Viewbox Grid.Column="0" Stretch="Fill">
                 <Canvas x:Name="SimulationCanvas" Width="1200" Height="800">
-                    <Image Source="pack://application:,,,/HeThongPhat;component/Assets/Bodieuche.png" Width="1200" Height="800" Stretch="Fill"/>
+                    <Image Source="pack://application:,,,/HeThongPhat;component/Assets/TuDC.png" Width="1200" Height="800" Stretch="Fill"/>
 
-                    <!-- Animation Paths -->
-                    <!-- Step 1: Power -->
-                    <Path x:Name="path_3_5kV" Stroke="Transparent" Data="M 10,108 L 99,108"/>
-                    <Path x:Name="path_DP1_DP2" Stroke="Transparent" Data="M 205,108 L 282,108"/>
-                    <Path x:Name="path_DP2_Junction" Stroke="Transparent" Data="M 386,109 L 405,109 L 405,157 L 470,157 L 470,115 L 525,115" />
-                    <Path x:Name="path_BB20P9" Stroke="Transparent" Data="M 450,113 L 450,234 L 205,234"/>
-                    <Path x:Name="path_27V_Y2" Stroke="Transparent" Data="M 1180,600 L 1100,600 L 1100,540 L 312,540"/>
-                    <Path x:Name="path_27V_Y1" Stroke="Transparent" Data="M 1135,285 L 1135,500 "/>
+                    <Path x:Name="path_3_5kV" Stroke="#333333" StrokeThickness="3" Data="M 40,124 L 112,124"/>
+                    <Path x:Name="path_DP1_DP2" Stroke="#333333" StrokeThickness="3" Data="M 230,124 L 298,124"/>
+                    <Path x:Name="path_DP2_Diot" Stroke="#333333" StrokeThickness="3" Data="M 409,127 L 421,127 L 421,176 L 485,176 L 485,130 L 525,130" />
+                    <Path x:Name="path_24_45" Stroke="#333333" StrokeThickness="3" Data="M 65,541.5 L 215,541.5"/>
 
-                    <!-- Step 2: Charging -->
-                    <Path x:Name="path_Charging" Stroke="Transparent" Data="M 690,113 L 720,113 L 720,145 L 800,145 "/>
+                    <Path x:Name="path_1_4_1" Stroke="#333333" StrokeThickness="3" Data="M 700,90 L 915,90"/>
+                    <Path x:Name="path_1_4_2" Stroke="#333333" StrokeThickness="3" Data="M 65,412.5 L 215,412.5"/>
 
-                    <!-- Step 3: Control -->
-                    <Path x:Name="path_Y2_K2" Stroke="Transparent" Data="M 312,640 L 443,640"/>
-                    <Path x:Name="path_Y2_K3" Stroke="Transparent" Data="M 312,691 L 615,691 L 615,620 L 650,620"/>
-                    <Path x:Name="path_Y2_K4" Stroke="Transparent" Data="M 312,735 L 823,735 L 823,623 L 850,623"/>
-                    <Path x:Name="path_Y2_Tir" Stroke="Transparent" Data="M 312,415 L 350,415 L 350,293 L 549,293"/>
 
-                    <!-- Step 4-5-6: Trigger, Discharge, Output -->
-                    <Path x:Name="path_Storage_BB20" Stroke="Transparent" Data="M 858,207 L 858,255"/>
-                    <Path x:Name="path_Output" Stroke="Transparent" Data="M 934,140 L 1180,140"/>
+                    <Path x:Name="path_Diot_TruNang" Stroke="#333333" StrokeThickness="3" Data="M 701,130 L 730,130 L 730,172 L 794,172 "/>
+                    <Path x:Name="path_Diot_Tiratron" Stroke="#333333" StrokeThickness="3" Data="M 730,173.5 L 730,215 L 707,215  "/>
 
-                    <!-- Animation Pulses -->
+                    <Path x:Name="path_Y2_Tiratron" Stroke="#333333" StrokeThickness="3" Data="M 334,422 L 365,422 L 365,303 L 532,303"/>
+
+                    <Path x:Name="path_25_3" Stroke="#333333" StrokeThickness="3" Data="M 934,152 L 1153,152"/>
+
+                    <Path x:Name="path_BH" Stroke="red" StrokeThickness="3" Data="M 692,316.5 L 724,316.5 L 724,367 L 1040,367  L 1040,780 L 42,780 L 42,469 L 213,469 "/>
+                    <Path x:Name="path_BH_to_k4" Stroke="red" StrokeThickness="3" Data="M 1040,677 L 1002,677 L 1002,603 L 985,603"/>
+                    <Path x:Name="path_to_k3" Stroke="red" StrokeThickness="3" Data="M 1000.5,677 L 802,677 L 802,605 L 785,605"/>
+                    <Path x:Name="path_to_k2" Stroke="red" StrokeThickness="3" Data="M 800.5,677 L 608,677 L 608,610 L 589,610"/>
+
                     <Path x:Name="pulse_Power" Data="{StaticResource PulseShape}" Stroke="#FFD700" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
                             <DropShadowEffect Color="#FFD700" BlurRadius="15" ShadowDepth="0"/>
@@ -135,19 +133,29 @@
                         </Path.Effect>
                     </Path>
                     <Path x:Name="pulse_K2" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
+                        </Path.Effect>
                     </Path>
                     <Path x:Name="pulse_K3" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
+                        </Path.Effect>
                     </Path>
                     <Path x:Name="pulse_K4" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
+                        </Path.Effect>
                     </Path>
                     <Path x:Name="pulse_Tir" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
+                        </Path.Effect>
                     </Path>
                     <Path x:Name="pulse_FB" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect><DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/></Path.Effect>
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
+                        </Path.Effect>
                     </Path>
                     <Path x:Name="pulse_HighVolt" Data="{StaticResource PulseShape}" Stroke="#FF4500" StrokeThickness="10" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
@@ -156,18 +164,15 @@
                     </Path>
 
                     <!-- Indicators -->
-                    <Rectangle x:Name="light_DP1" Canvas.Left="99" Canvas.Top="80" Width="106" Height="66" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_DP2" Canvas.Left="282" Canvas.Top="80" Width="104" Height="66" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <Rectangle x:Name="light_BB20P9" Canvas.Left="96" Canvas.Top="198" Width="109" Height="72" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_Diode" Canvas.Left="525" Canvas.Top="55.201" Width="163" Height="77" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_Tir" Canvas.Left="549.488" Canvas.Top="168.375" Width="132" Height="152" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_Storage" Canvas.Left="802" Canvas.Top="116" Width="132" Height="91" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_BB20P1" Canvas.Left="804" Canvas.Top="255.5" Width="130" Height="62" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_Y2" Canvas.Left="182.5" Canvas.Top="332" Width="130" Height="416" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <Rectangle x:Name="light_Y1" Canvas.Left="1062" Canvas.Top="516" Width="110" Height="130" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_K2" Canvas.Left="446" Canvas.Top="444" Width="129" Height="215" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_K3" Canvas.Left="651.76" Canvas.Top="446.686" Width="130" Height="215" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_K4" Canvas.Left="851.5" Canvas.Top="444.872" Width="130" Height="213" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_DP1" Canvas.Left="123.462" Canvas.Top="70.665" Width="105" Height="66" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_DP2" Canvas.Left="303.344" Canvas.Top="71.329" Width="104" Height="66" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_Diot" Canvas.Left="540" Canvas.Top="72.75" Width="160" Height="66" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_Tiratron" Canvas.Left="539.512" Canvas.Top="208.375" Width="156" Height="146" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_TruNang" Canvas.Left="808" Canvas.Top="133.333" Width="126" Height="88" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_Y2" Canvas.Left="228.5" Canvas.Top="342" Width="106" Height="387" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_K2" Canvas.Left="460" Canvas.Top="450" Width="127" Height="180" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_K3" Canvas.Left="657.76" Canvas.Top="452.686" Width="126" Height="179" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_K4" Canvas.Left="855.502" Canvas.Top="448.231" Width="128" Height="180" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
                 </Canvas>
             </Viewbox>
 

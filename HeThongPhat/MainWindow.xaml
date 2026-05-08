@@ -5,10 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HeThongPhat"
         mc:Ignorable="d"
-        Title="Hệ thống Quản lý - Khoa Quân RaDa" Height="750" Width="1300"
+        Title="Hệ thống Quản lý - Khoa RaĐa" Height="750" Width="1300"
         Icon="/Assets/logo.ico"
         WindowStartupLocation="CenterScreen" WindowState="Maximized"
-        ResizeMode="NoResize">
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="CanResize">
     <Window.Background>
         <ImageBrush ImageSource="pack://application:,,,/HeThongPhat;component/Assets/Background2.webp"
                 Stretch="Fill"
