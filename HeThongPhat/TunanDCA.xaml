@@ -116,6 +116,7 @@
                     <Rectangle x:Name="light_pp1_pp2_pp3" Canvas.Left="922.5" Canvas.Top="14" Width="166" Height="110" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                     <Rectangle x:Name="light_r49_r79" Canvas.Left="933" Canvas.Top="230.5" Width="156" Height="94" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
                     <Rectangle x:Name="light_195" Canvas.Left="1020" Canvas.Top="137" Width="145" Height="77" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_SUZnK" Canvas.Left="500" Canvas.Top="350" Width="200" Height="100" Fill="#40FF0000" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
                     <!-- 7 Khối chính: Tu_365BP02 -> BMG-03M -> Nan Chinh -> Loc -> Phong Dien -> 195GM03U -> Ra Tai -->
                     <Path x:Name="path_365_y1_y3" Stroke="#333333" StrokeThickness="3" Data="M 96,228 L 96,110 L 130,110"/>
@@ -131,7 +132,7 @@
                     <Path x:Name="path_c1_c24_r49_r79" Stroke="#333333" StrokeThickness="3" Data="M 962.5,171.5 L 965,222"/>
                     
                     <Path x:Name="path_to_tp3_tp5" Stroke="#333333" StrokeThickness="3" Data="M 80,673 L 251.5,673"/>
-                    <Path x:Name="path_tp3_tp5_195" Stroke="#333333" StrokeThickness="3" Data="M 409,672 L 447,672 L 447,742.9"/>
+                    <Path x:Name="path_tp3_tp5_195" Stroke="#333333" StrokeThickness="3" Data="M 409,672 L 447,672 L 447,745"/>
                     <Path x:Name="path_tp3_tp5_y5" Stroke="#333333" StrokeThickness="3" Data="M 447,670.5 L 447,554 "/>
 
                     <Path x:Name="path_195_y5" Stroke="#333333" StrokeThickness="3" Data="M 80,603 L 390,603 L 390,554 "/>
@@ -143,27 +144,6 @@
                     <Path x:Name="che2" Stroke="White" StrokeThickness="6" Data="M 160,277 L 160,165.4 "/>
                     <Path x:Name="che3" Stroke="White" StrokeThickness="6" Data="M 150,169 L 170,169 "/>
 
-                    <!-- Xung điện theo chuẩn màu sơ đồ -->
-                    <Path x:Name="pulse_AC" Data="{StaticResource PulseShape}" Stroke="#0078D4" StrokeThickness="5" Opacity="0">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#0078D4" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_DC" Data="{StaticResource PulseShape}" Stroke="#28A745" StrokeThickness="5" Opacity="0">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#28A745" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_HV" Data="{StaticResource PulseShape}" Stroke="#DC3545" StrokeThickness="8" Opacity="0">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#DC3545" BlurRadius="25" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_Control" Data="{StaticResource PulseShape}" Stroke="#FFD700" StrokeThickness="4" Opacity="0">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#FFD700" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
                 </Canvas>
             </Viewbox>
 

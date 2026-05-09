@@ -101,67 +101,27 @@
                 <Canvas x:Name="SimulationCanvas" Width="1200" Height="800">
                     <Image Source="pack://application:,,,/HeThongPhat;component/Assets/TuDC.png" Width="1200" Height="800" Stretch="Fill"/>
 
-                    <Path x:Name="path_3_5kV" Stroke="#333333" StrokeThickness="3" Data="M 40,124 L 112,124"/>
+                    <Path x:Name="path_3_5kV" Stroke="#333333" StrokeThickness="3" Data="M 40,124 L 123,124"/>
                     <Path x:Name="path_DP1_DP2" Stroke="#333333" StrokeThickness="3" Data="M 230,124 L 298,124"/>
-                    <Path x:Name="path_DP2_Diot" Stroke="#333333" StrokeThickness="3" Data="M 409,127 L 421,127 L 421,176 L 485,176 L 485,130 L 525,130" />
-                    <Path x:Name="path_24_45" Stroke="#333333" StrokeThickness="3" Data="M 65,541.5 L 215,541.5"/>
+                    <Path x:Name="path_DP2_Diot" Stroke="#333333" StrokeThickness="3" Data="M 409,127 L 421,127 L 421,176 L 485,176 L 485,130 L 530,130" />
+                    <Path x:Name="path_24_45" Stroke="#333333" StrokeThickness="3" Data="M 65,541.5 L 220,541.5"/>
 
-                    <Path x:Name="path_1_4_1" Stroke="#333333" StrokeThickness="3" Data="M 700,90 L 915,90"/>
-                    <Path x:Name="path_1_4_2" Stroke="#333333" StrokeThickness="3" Data="M 65,412.5 L 215,412.5"/>
+                    <Path x:Name="path_1_4_1" Stroke="#333333" StrokeThickness="3" Data="M 700,90 L 922,90"/>
+                    <Path x:Name="path_1_4_2" Stroke="#333333" StrokeThickness="3" Data="M 65,412.5 L 220,412.5"/>
 
 
-                    <Path x:Name="path_Diot_TruNang" Stroke="#333333" StrokeThickness="3" Data="M 701,130 L 730,130 L 730,172 L 794,172 "/>
-                    <Path x:Name="path_Diot_Tiratron" Stroke="#333333" StrokeThickness="3" Data="M 730,173.5 L 730,215 L 707,215  "/>
+                    <Path x:Name="path_Diot_TruNang" Stroke="#333333" StrokeThickness="3" Data="M 701,130 L 730,130 L 730,172 L 799,172 "/>
+                    <Path x:Name="path_Diot_Tiratron" Stroke="#333333" StrokeThickness="3" Data="M 730,173.5 L 730,215 L 705,215  "/>
 
-                    <Path x:Name="path_Y2_Tiratron" Stroke="#333333" StrokeThickness="3" Data="M 334,422 L 365,422 L 365,303 L 532,303"/>
+                    <Path x:Name="path_Y2_Tiratron" Stroke="#333333" StrokeThickness="3" Data="M 334,422 L 365,422 L 365,303 L 538,303"/>
 
-                    <Path x:Name="path_25_3" Stroke="#333333" StrokeThickness="3" Data="M 934,152 L 1153,152"/>
+                    <Path x:Name="path_25_3" Stroke="#333333" StrokeThickness="3" Data="M 934,152 L 1158,152"/>
 
-                    <Path x:Name="path_BH" Stroke="red" StrokeThickness="3" Data="M 692,316.5 L 724,316.5 L 724,367 L 1040,367  L 1040,780 L 42,780 L 42,469 L 213,469 "/>
-                    <Path x:Name="path_BH_to_k4" Stroke="red" StrokeThickness="3" Data="M 1040,677 L 1002,677 L 1002,603 L 985,603"/>
-                    <Path x:Name="path_to_k3" Stroke="red" StrokeThickness="3" Data="M 1000.5,677 L 802,677 L 802,605 L 785,605"/>
-                    <Path x:Name="path_to_k2" Stroke="red" StrokeThickness="3" Data="M 800.5,677 L 608,677 L 608,610 L 589,610"/>
+                    <Path x:Name="path_BH" Stroke="#333333" StrokeThickness="3" Data="M 692,316.5 L 724,316.5 L 724,367 L 1040,367  L 1040,780 L 42,780 L 42,469 L 217,469 "/>
+                    <Path x:Name="path_BH_to_k4" Stroke="#333333" StrokeThickness="3" Data="M 1040,677 L 1002,677 L 1002,603 L 985,603"/>
+                    <Path x:Name="path_to_k3" Stroke="#333333" StrokeThickness="3" Data="M 1000.5,677 L 802,677 L 802,605 L 785,605"/>
+                    <Path x:Name="path_to_k2" Stroke="#333333" StrokeThickness="3" Data="M 800.5,677 L 608,677 L 608,610 L 589,610"/>
 
-                    <Path x:Name="pulse_Power" Data="{StaticResource PulseShape}" Stroke="#FFD700" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#FFD700" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_Charge" Data="{StaticResource PulseShape}" Stroke="#32CD32" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#32CD32" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_K2" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_K3" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_K4" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_Tir" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_FB" Data="{StaticResource PulseShape}" Stroke="#00E5FF" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="15" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
-                    <Path x:Name="pulse_HighVolt" Data="{StaticResource PulseShape}" Stroke="#FF4500" StrokeThickness="10" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                        <Path.Effect>
-                            <DropShadowEffect Color="#FF4500" BlurRadius="30" ShadowDepth="0"/>
-                        </Path.Effect>
-                    </Path>
 
                     <!-- Indicators -->
                     <Rectangle x:Name="light_DP1" Canvas.Left="123.462" Canvas.Top="70.665" Width="105" Height="66" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>

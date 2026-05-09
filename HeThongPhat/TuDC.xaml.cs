@@ -34,6 +34,9 @@ namespace HeThongPhat
             ResetAll();
         }
 
+        private Dictionary<string, Path> _activePaths = new Dictionary<string, Path>();
+        private Dictionary<string, Path> _arrowHeads = new Dictionary<string, Path>();
+
         private void SetStatus(string text, Color color)
         {
             txtTrangThai.Text = text;
@@ -49,46 +52,127 @@ namespace HeThongPhat
                 _sb = null;
             }
 
-            UIElement[] pulses = { pulse_Power, pulse_Charge, pulse_K2, pulse_K3, pulse_K4, pulse_Tir, pulse_FB, pulse_HighVolt };
             UIElement[] lights = { 
-                light_DP1, light_DP2, light_BB20P9, light_Diode, light_Tir, light_Storage, 
-                light_BB20P1, light_Y2, light_Y1, light_K2, light_K3, light_K4 
+                light_DP1, light_DP2, light_Diot, light_Tiratron, light_TruNang, light_Y2, 
+                light_K2, light_K3, light_K4 
             };
 
-            foreach (var e in pulses) { e.Opacity = 0; e.RenderTransform = new MatrixTransform(); }
+            foreach (var p in _activePaths.Values) p.Opacity = 0;
+            foreach (var a in _arrowHeads.Values) a.Opacity = 0;
             foreach (var e in lights) e.Opacity = 0;
 
             _currentState = CabinetState.Ready;
             SetStatus("READY", Color.FromRgb(0, 191, 255));
         }
 
-        private void AddPulseAnimation(Storyboard sb, Path pulse, Path linePath, double startTime, double duration, bool isDashed = false)
+        private double GetPathLength(Geometry geometry)
         {
-            if (linePath == null || pulse == null) return;
-            var route = PathGeometry.CreateFromGeometry(linePath.Data);
-            if (!(pulse.RenderTransform is MatrixTransform)) pulse.RenderTransform = new MatrixTransform();
+            var pathGeometry = PathGeometry.CreateFromGeometry(geometry);
+            var flattened = pathGeometry.GetFlattenedPathGeometry();
+            double length = 0;
+            foreach (var figure in flattened.Figures)
+            {
+                var currentPoint = figure.StartPoint;
+                foreach (var segment in figure.Segments)
+                {
+                    if (segment is PolyLineSegment polyline)
+                    {
+                        foreach (var p in polyline.Points)
+                        {
+                            length += (p - currentPoint).Length;
+                            currentPoint = p;
+                        }
+                    }
+                    else if (segment is LineSegment line)
+                    {
+                        length += (line.Point - currentPoint).Length;
+                        currentPoint = line.Point;
+                    }
+                }
+            }
+            return length > 0 ? length : 100;
+        }
 
-            // Fade in
-            var fadeIn = new DoubleAnimation(0, 1, TimeSpan.FromSeconds(0.2)) { BeginTime = TimeSpan.FromSeconds(startTime) };
-            Storyboard.SetTarget(fadeIn, pulse);
+        private Path EnsureActivePath(Path basePath)
+        {
+            if (!_activePaths.ContainsKey(basePath.Name))
+            {
+                var activePath = new Path
+                {
+                    Data = basePath.Data,
+                    Stroke = Brushes.Red,
+                    StrokeThickness = basePath.StrokeThickness + 1.0,
+                    StrokeStartLineCap = PenLineCap.Round,
+                    StrokeEndLineCap = PenLineCap.Round,
+                    Opacity = 0
+                };
+                Canvas.SetZIndex(activePath, Canvas.GetZIndex(basePath) + 1);
+                SimulationCanvas.Children.Add(activePath);
+                _activePaths[basePath.Name] = activePath;
+            }
+            return _activePaths[basePath.Name];
+        }
+
+        private Path EnsureArrowHead(Path basePath)
+        {
+            if (!_arrowHeads.ContainsKey(basePath.Name))
+            {
+                var arrow = new Path
+                {
+                    Data = Geometry.Parse("M -10,-8 L 10,0 L -10,8 Z"),
+                    Fill = Brushes.Red,
+                    Opacity = 0,
+                    RenderTransform = new MatrixTransform()
+                };
+                Canvas.SetZIndex(arrow, Canvas.GetZIndex(basePath) + 2);
+                SimulationCanvas.Children.Add(arrow);
+                _arrowHeads[basePath.Name] = arrow;
+            }
+            return _arrowHeads[basePath.Name];
+        }
+
+        private void AddFlowAnimation(Storyboard sb, Path linePath, double startTime, double duration)
+        {
+            var activePath = EnsureActivePath(linePath);
+            var arrow = EnsureArrowHead(linePath);
+            double length = GetPathLength(linePath.Data);
+            var route = PathGeometry.CreateFromGeometry(linePath.Data);
+
+            activePath.StrokeDashArray = new DoubleCollection(new double[] { length, length });
+            activePath.StrokeDashOffset = length;
+
+            // Animations for Active Path (Fill)
+            var fadeIn = new DoubleAnimation(1, TimeSpan.FromSeconds(0.01)) { BeginTime = TimeSpan.FromSeconds(startTime) };
+            Storyboard.SetTarget(fadeIn, activePath);
             Storyboard.SetTargetProperty(fadeIn, new PropertyPath("Opacity"));
             sb.Children.Add(fadeIn);
 
-            // Path motion
-            var matrixAnim = new MatrixAnimationUsingPath {
-                PathGeometry = route, Duration = TimeSpan.FromSeconds(duration), BeginTime = TimeSpan.FromSeconds(startTime),
-                DoesRotateWithTangent = true, AccelerationRatio = 0.2, DecelerationRatio = 0.3
+            var fillAnim = new DoubleAnimation(length, 0, TimeSpan.FromSeconds(duration))
+            {
+                BeginTime = TimeSpan.FromSeconds(startTime)
             };
-            Storyboard.SetTarget(matrixAnim, pulse);
-            Storyboard.SetTargetProperty(matrixAnim, new PropertyPath("RenderTransform.Matrix"));
-            sb.Children.Add(matrixAnim);
+            Storyboard.SetTarget(fillAnim, activePath);
+            Storyboard.SetTargetProperty(fillAnim, new PropertyPath(Path.StrokeDashOffsetProperty));
+            sb.Children.Add(fillAnim);
 
-            // Fade out (Delayed until the very end of the motion)
-            var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromSeconds(0.4)) { BeginTime = TimeSpan.FromSeconds(startTime + duration) };
-            Storyboard.SetTarget(fadeOut, pulse);
-            Storyboard.SetTargetProperty(fadeOut, new PropertyPath("Opacity"));
-            sb.Children.Add(fadeOut);
+            // Animations for Arrow Head (Move & Rotate)
+            var arrowIn = new DoubleAnimation(1, TimeSpan.FromSeconds(0.01)) { BeginTime = TimeSpan.FromSeconds(startTime) };
+            Storyboard.SetTarget(arrowIn, arrow);
+            Storyboard.SetTargetProperty(arrowIn, new PropertyPath("Opacity"));
+            sb.Children.Add(arrowIn);
+
+            var moveAnim = new MatrixAnimationUsingPath
+            {
+                PathGeometry = route,
+                Duration = TimeSpan.FromSeconds(duration),
+                BeginTime = TimeSpan.FromSeconds(startTime),
+                DoesRotateWithTangent = true
+            };
+            Storyboard.SetTarget(moveAnim, arrow);
+            Storyboard.SetTargetProperty(moveAnim, new PropertyPath("RenderTransform.Matrix"));
+            sb.Children.Add(moveAnim);
         }
+
 
         private void btnStart_Click(object sender, RoutedEventArgs e)
         {
@@ -102,94 +186,74 @@ namespace HeThongPhat
 
             ResetAll();
             _sb = new Storyboard();
+            _isPaused = false;
+
             double time = 0;
 
-            // ==========================================
-            // PHASE 1: POWER & PRE-CHARGE
-            // ==========================================
-            _currentState = CabinetState.Charging;
-            UpdateStatusByState();
+            // 1. path_3_5kV (Duration: 1.5s)
+            AddFlowAnimation(_sb, path_3_5kV, time, 1.5);
+            time += 1.5;
+            AddLightAnimation(_sb, time, light_DP1);
 
-            AddPulseAnimation(_sb, pulse_Power, path_3_5kV, time, 1.2);
-            AddLightAnimation(_sb, time + 0.5, 20.0, light_DP1);
-            time += 1.2;
+            // 2. path_DP1_DP2 (Duration: 1.5s)
+            AddFlowAnimation(_sb, path_DP1_DP2, time, 1.5);
+            time += 1.5;
+            AddLightAnimation(_sb, time, light_DP2);
 
-            AddPulseAnimation(_sb, pulse_Power, path_DP1_DP2, time, 1.2);
-            AddLightAnimation(_sb, time + 0.5, 19.0, light_DP2);
-            time += 1.2;
+            // 3. path_DP2_Diot (Duration: 2.0s)
+            AddFlowAnimation(_sb, path_DP2_Diot, time, 2.0);
+            time += 2.0;
+            AddLightAnimation(_sb, time, light_Diot);
 
-            AddPulseAnimation(_sb, pulse_Power, path_DP2_Junction, time, 0.8);
-            time += 0.8;
-
-            AddPulseAnimation(_sb, pulse_Power, path_27V_Y2, time, 2.0);
-            AddPulseAnimation(_sb, pulse_Power, path_27V_Y1, time, 2.0);
-            AddLightAnimation(_sb, time + 1.5, 15.0, light_Y2);
-            AddLightAnimation(_sb, time + 1.5, 15.0, light_Y1);
-
-            // ==========================================
-            // PHASE 2: CHARGING
-            // ==========================================
-            double chargingStartTime = time;
-            double chargingDuration = 5.0;
-
-            AddPulseAnimation(_sb, pulse_Charge, path_Charging, chargingStartTime, chargingDuration);
-            AddLightAnimation(_sb, chargingStartTime + 0.5, chargingDuration + 1, light_Diode);
-
-            var pfnCharge = new DoubleAnimation(0, 1, TimeSpan.FromSeconds(chargingDuration)) {
-                BeginTime = TimeSpan.FromSeconds(chargingStartTime),
-                EasingFunction = new SineEase { EasingMode = EasingMode.EaseIn }
-            };
-            Storyboard.SetTarget(pfnCharge, light_Storage);
-            Storyboard.SetTargetProperty(pfnCharge, new PropertyPath("Opacity"));
-            _sb.Children.Add(pfnCharge);
-
-            time += chargingDuration + 0.5;
-
-            // ==========================================
-            // PHASE 3: TRIGGERING
-            // ==========================================
-            _sb.Completed += (s, ev) => { if (_currentState == CabinetState.Charging) TransitionToTrigger(); };
+            // 4. Split from light_Diot
+            double branchStartTime = time;
             
-            // Simultaneous channel pulses (Independence solved with unique elements)
-            AddPulseAnimation(_sb, pulse_K2, path_Y2_K2, time, 1.8);
-            AddLightAnimation(_sb, time + 1.2, 5.0, light_K2);
-
-            AddPulseAnimation(_sb, pulse_K3, path_Y2_K3, time + 0.4, 2.2);
-            AddLightAnimation(_sb, time + 1.8, 5.0, light_K3);
-
-            AddPulseAnimation(_sb, pulse_K4, path_Y2_K4, time + 0.8, 2.6);
-            AddLightAnimation(_sb, time + 2.4, 5.0, light_K4);
-
-            double triggerSignalTime = time + 3.0;
-            AddPulseAnimation(_sb, pulse_Tir, path_Y2_Tir, triggerSignalTime, 1.8);
+            // path_1_4_1 (2.5s)
+            AddFlowAnimation(_sb, path_1_4_1, branchStartTime, 2.5);
             
-            var thyratronFlash = new DoubleAnimationUsingKeyFrames { BeginTime = TimeSpan.FromSeconds(triggerSignalTime + 1.5) };
-            thyratronFlash.KeyFrames.Add(new LinearDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.Zero)));
-            thyratronFlash.KeyFrames.Add(new LinearDoubleKeyFrame(1, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(0.2))));
-            thyratronFlash.KeyFrames.Add(new LinearDoubleKeyFrame(0.5, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(0.4))));
-            Storyboard.SetTarget(thyratronFlash, light_Tir);
-            Storyboard.SetTargetProperty(thyratronFlash, new PropertyPath("Opacity"));
-            _sb.Children.Add(thyratronFlash);
+            // path_Diot_TruNang (1.8s) -> light_TruNang -> path_25_3 (2.5s)
+            AddFlowAnimation(_sb, path_Diot_TruNang, branchStartTime, 1.8);
+            AddLightAnimation(_sb, branchStartTime + 1.8, light_TruNang);
+            AddFlowAnimation(_sb, path_25_3, branchStartTime + 1.8, 2.5);
 
-            // ==========================================
-            // PHASE 4: DISCHARGE & OUTPUT
-            // ==========================================
-            double dischargeTime = triggerSignalTime + 1.7;
+            // path_Diot_Tiratron (1.8s) -> light_Tiratron
+            AddFlowAnimation(_sb, path_Diot_Tiratron, branchStartTime, 1.8);
+            AddLightAnimation(_sb, branchStartTime + 1.8, light_Tiratron);
 
-            var pfnDrain = new DoubleAnimation(1, 0, TimeSpan.FromSeconds(0.3)) {
-                BeginTime = TimeSpan.FromSeconds(dischargeTime),
-                EasingFunction = new ExponentialEase { EasingMode = EasingMode.EaseOut }
-            };
-            Storyboard.SetTarget(pfnDrain, light_Storage);
-            Storyboard.SetTargetProperty(pfnDrain, new PropertyPath("Opacity"));
-            _sb.Children.Add(pfnDrain);
+            // path_24_45 goes into light_Y2 (2.5s)
+            AddFlowAnimation(_sb, path_24_45, branchStartTime, 2.5);
+            AddLightAnimation(_sb, branchStartTime + 2.5, light_Y2);
 
-            AddPulseAnimation(_sb, pulse_HighVolt, path_Storage_BB20, dischargeTime, 0.6);
-            AddPulseAnimation(_sb, pulse_HighVolt, path_Output, dischargeTime + 0.2, 3.0);
-
-            // Added back Feedback signal logic
-            AddPulseAnimation(_sb, pulse_FB, path_27V_Y1, dischargeTime + 0.5, 2.0);
+            // path_1_4_2 (2.5s)
+            AddFlowAnimation(_sb, path_1_4_2, branchStartTime, 2.5);
             
+            // 7. light_Y2 -> path_Y2_Tiratron -> light_Tiratron -> path_BH
+            double y2StartTime = branchStartTime + 2.5;
+            AddFlowAnimation(_sb, path_Y2_Tiratron, y2StartTime, 2.0);
+            double tiratronFinalTime = y2StartTime + 2.0;
+            AddLightAnimation(_sb, tiratronFinalTime, light_Tiratron);
+            
+            // path_BH is very long (Duration: 6.0s)
+            double bhDuration = 6.0; 
+            AddFlowAnimation(_sb, path_BH, tiratronFinalTime, bhDuration);
+
+            // 8. path_BH junctions
+            // Delayed branch to K4 (Time to reach junction: 2.0s)
+            double timeToK4 = 2.0;
+            double k4StartTime = tiratronFinalTime + timeToK4;
+            
+            AddFlowAnimation(_sb, path_BH_to_k4, k4StartTime, 1.5);
+            AddLightAnimation(_sb, k4StartTime + 1.5, light_K4);
+
+            // K3 and K2 follow sequentially
+            double k3StartTime = k4StartTime + 2.0;
+            AddFlowAnimation(_sb, path_to_k3, k3StartTime, 1.5);
+            AddLightAnimation(_sb, k3StartTime + 1.5, light_K3);
+
+            double k2StartTime = k3StartTime + 2.0;
+            AddFlowAnimation(_sb, path_to_k2, k2StartTime, 1.5);
+            AddLightAnimation(_sb, k2StartTime + 1.5, light_K2);
+
             _sb.Completed += (s, ev) => {
                 _currentState = CabinetState.Completed;
                 UpdateStatusByState();
@@ -197,9 +261,9 @@ namespace HeThongPhat
                 EndButtonClicked?.Invoke(this, EventArgs.Empty);
             };
 
+            SetStatus("ĐANG CHẠY MÔ PHỎNG", Color.FromRgb(40, 167, 69));
             _sb.Begin(this, true);
         }
-
         private void TransitionToTrigger()
         {
             _currentState = CabinetState.Triggering;
@@ -218,17 +282,12 @@ namespace HeThongPhat
             }
         }
 
-        private void AddLightAnimation(Storyboard sb, double startTime, double duration, UIElement lightLayer)
+        private void AddLightAnimation(Storyboard sb, double startTime, UIElement lightLayer)
         {
-            var fadeIn = new DoubleAnimation(0, 0.7, TimeSpan.FromSeconds(0.3)) { BeginTime = TimeSpan.FromSeconds(startTime) };
+            var fadeIn = new DoubleAnimation(0, 0.7, TimeSpan.FromSeconds(0.4)) { BeginTime = TimeSpan.FromSeconds(startTime) };
             Storyboard.SetTarget(fadeIn, lightLayer);
             Storyboard.SetTargetProperty(fadeIn, new PropertyPath("Opacity"));
             sb.Children.Add(fadeIn);
-
-            var fadeOut = new DoubleAnimation(0.7, 0, TimeSpan.FromSeconds(0.4)) { BeginTime = TimeSpan.FromSeconds(startTime + duration) };
-            Storyboard.SetTarget(fadeOut, lightLayer);
-            Storyboard.SetTargetProperty(fadeOut, new PropertyPath("Opacity"));
-            sb.Children.Add(fadeOut);
         }
 
         private void btnPause_Click(object sender, RoutedEventArgs e)
