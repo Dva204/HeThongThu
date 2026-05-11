@@ -37,7 +37,11 @@ namespace HeThongPhat
                 nhipTim_Sync_Dist, nhipTim_Recv_Dist, nhipTim_fr_Dist, 
                 nhipTim_Out_fr1, nhipTim_Out_fn1, nhipTim_Out_fr3, nhipTim_Out_fn3,
                 nhipTim_Out_fr5, nhipTim_Out_fn5, nhipTim_Out_fr7, nhipTim_Out_fn7,
-                nhipTim_K1_Internal, nhipTim_K1_Internal_2
+                nhipTim_K1_Internal, nhipTim_K1_Internal_2,
+                nhipTim_K2_Internal, nhipTim_K3_Internal, nhipTim_K4_Internal,
+                nhipTim_Yellow, nhipTim_Long, txtF0,
+                nhipTim_Recv_pk1, nhipTim_Recv_pk2, nhipTim_Recv_pk3, nhipTim_Recv_pk4,
+                nhipTim_Yellow_fn1, nhipTim_Yellow_fn3, nhipTim_Yellow_fn5, nhipTim_Yellow_fn7
             };
             UIElement[] lights =
             {
@@ -93,8 +97,8 @@ namespace HeThongPhat
                 Duration              = TimeSpan.FromSeconds(duration),
                 BeginTime             = TimeSpan.FromSeconds(startTime),
                 DoesRotateWithTangent = true,
-                AccelerationRatio     = 0.2,
-                DecelerationRatio     = 0.3
+                AccelerationRatio     = 0,
+                DecelerationRatio     = 0
             };
             Storyboard.SetTarget(matrixAnim, pulse);
             Storyboard.SetTargetProperty(matrixAnim, new PropertyPath("RenderTransform.Matrix"));
@@ -157,115 +161,151 @@ namespace HeThongPhat
             _isPaused = false;
             double time = 0;
 
-            //double time = 0;
+            // ===================================================================================
+            // (1) Simultaneous Deep Blue Paths (path_365yy02_to_pk1 to pk4) - Sequential Finish
+            // ===================================================================================
+            // All start together, but complete in order 1,2,3,4
+            AddPulseAnimation(_sb, nhipTim_PhanKenh1, path_365yy02_to_pk1, time, 3.0);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh2, path_365yy02_to_pk2, time, 4.0);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh3, path_365yy02_to_pk3, time, 5.0);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh4, path_365yy02_to_pk4, time, 6.0);
+            
+            time += 6.0; // Phase 2 starts when the last path (PK4) completes
 
-            // =========================
-            // PHASE 1 — KHỞI TẠO NGUỒN ĐỒNG BỘ
-            // =========================
-            
-            // Branch 1: path_28_to_01 starts
-            AddLightAnimation(_sb, time, light_B28, new Grid());
-            AddPulseAnimation(_sb, nhipTim_DaoDongCoSo, path_28_to_01, time, 2.5);
-            
-            // Branch 2: path_maythu starts simultaneously
+            // ===================================================================================
+            // (2) Red Paths (path_maythu branching to pk1-pk4) - MUST RUN AFTER (1)
+            // ===================================================================================
+            time += 0.5; // Small gap after (1)
             AddPulseAnimation(_sb, nhipTim_Recv_Dist, path_maythu, time, 10.0);
-
-            // Staggered starts for branches: triggered as the path_maythu pulse passes junctions
-            AddPulseAnimation(_sb, nhipTim_Out_fn7, path_maythu_to_pk4, time + 3.2, 4.0);
-            AddPulseAnimation(_sb, nhipTim_Out_fn5, path_maythu_to_pk3, time + 5.7, 4.0);
-            AddPulseAnimation(_sb, nhipTim_Out_fn3, path_maythu_to_pk2, time + 7.9, 4.0);
-            AddPulseAnimation(_sb, nhipTim_Recv_Dist, path_maythu_to_pk1, time + 10.0, 4.0);
-
-            time += 2.5; // Signal reach light_fx32
-            AddLightAnimation(_sb, time, light_fx32, new Grid());
-            AddPulseAnimation(_sb, nhipTim_DongBo, path_fx32_to_y01, time, 5.0);
-
-            time += 5.0; // Signal reach light_Y01 (Total: 7.5s)
-            AddLightAnimation(_sb, time, light_Y01, new Grid());
-            time += 0.8;
-            AddLightAnimation(_sb, time, light_Khoi_BienDoi354, new Grid());
-
-            double splitTime = time + 1.0; // 4 fr paths and 4 canal signal paths start (Total: 9.3s)
             
-            // Simultaneous fr distribution (using dedicated pulse objects for each path)
-            AddPulseAnimation(_sb, nhipTim_Out_fr1, path_fr1, splitTime, 3.5);
-            AddPulseAnimation(_sb, nhipTim_Out_fr3, path_fr3, splitTime, 3.5);
-            AddPulseAnimation(_sb, nhipTim_Out_fr5, path_fr5, splitTime, 3.5);
-            AddPulseAnimation(_sb, nhipTim_fr_Dist, path_fr7, splitTime, 3.5);
+            // Staggered branching based on passage (PK4->PK3->PK2->PK1)
+            // Timing calculated for a 10s duration on the main path
+            // We use dedicated pulse objects for each branch so the main pulse continues to its end
+            AddPulseAnimation(_sb, nhipTim_Recv_pk4, path_maythu_to_pk4, time + 3.1, 2.5);
+            AddPulseAnimation(_sb, nhipTim_Recv_pk3, path_maythu_to_pk3, time + 5.7, 2.5);
+            AddPulseAnimation(_sb, nhipTim_Recv_pk2, path_maythu_to_pk2, time + 7.8, 2.5);
+            AddPulseAnimation(_sb, nhipTim_Recv_pk1, path_maythu_to_pk1, time + 9.9, 2.5);
 
-            // Simultaneous Sync distribution (using dedicated pulse objects for each path)
-            AddPulseAnimation(_sb, nhipTim_PhanKenh1, path_365yy02_to_pk1, splitTime, 3.5);
-            AddPulseAnimation(_sb, nhipTim_PhanKenh2, path_365yy02_to_pk2, splitTime, 3.5);
-            AddPulseAnimation(_sb, nhipTim_PhanKenh3, path_365yy02_to_pk3, splitTime, 3.5);
-            AddPulseAnimation(_sb, nhipTim_Sync_Dist, path_365yy02_to_pk4, splitTime, 3.5);
+            time += 12.4; // End of (2)
 
-            time = splitTime + 3.5; // Signals arrive at channels (Total: 12.8s)
+            // ===================================================================================
+            // (3) Green phase, Long Pulse with f0, and Bright Red phase
+            // ===================================================================================
+            time += 0.5;
+            AddLightAnimation(_sb, time, light_B28, new Grid());
+            AddPulseAnimation(_sb, nhipTim_DaoDongCoSo, path_28_to_01, time, 2.0);
+            time += 2.0;
+            AddLightAnimation(_sb, time, light_fx32, new Grid());
 
-            // =========================
-            // PHASE 2 — KÍCH HOẠT CÁC PHÂN KÊNH
-            // =========================
-            AddLightAnimation(_sb, time, light_Kenh1, new Grid());
-            AddLightAnimation(_sb, time, light_Kenh2, new Grid());
-            AddLightAnimation(_sb, time, light_Kenh3, new Grid());
-            AddLightAnimation(_sb, time, light_Kenh4, new Grid());
+            // Long Pulse + f0 Label
+            AddPulseAnimation(_sb, nhipTim_Long, path_fx32_to_y01, time, 5.0);
+            // Move the f0 text along the same path
+            var route = PathGeometry.CreateFromGeometry(path_fx32_to_y01.Data);
+            var matrixAnim = new MatrixAnimationUsingPath {
+                PathGeometry = route,
+                Duration = TimeSpan.FromSeconds(5.0),
+                BeginTime = TimeSpan.FromSeconds(time),
+                DoesRotateWithTangent = true
+            };
+            Storyboard.SetTarget(matrixAnim, txtF0);
+            Storyboard.SetTargetProperty(matrixAnim, new PropertyPath("RenderTransform.Matrix"));
+            _sb.Children.Add(matrixAnim);
 
-            double subUnitsTime = time + 1.0;
-            // PK2 sub units
-            AddLightAnimation(_sb, subUnitsTime, light_K2_354BB11M, new Grid());
-            AddLightAnimation(_sb, subUnitsTime, light_K2_354BB03M, new Grid());
-            // PK3 sub units
-            AddLightAnimation(_sb, subUnitsTime, light_K3_354BB13M, new Grid());
-            AddLightAnimation(_sb, subUnitsTime, light_K3_354BB05M, new Grid());
-            // PK4 sub units
-            AddLightAnimation(_sb, subUnitsTime, light_K4_354BB15M, new Grid());
-            AddLightAnimation(_sb, subUnitsTime, light_K3_354BB07M, new Grid());
+            // Fade in/out for f0 label
+            var fadeInF0 = new DoubleAnimation(0, 1, TimeSpan.FromSeconds(0.3)) { BeginTime = TimeSpan.FromSeconds(time) };
+            Storyboard.SetTarget(fadeInF0, txtF0);
+            Storyboard.SetTargetProperty(fadeInF0, new PropertyPath("Opacity"));
+            _sb.Children.Add(fadeInF0);
 
-            // =========================
-            // PHASE 3 — XỬ LÝ CHI TIẾT PHÂN KÊNH 1
-            // =========================
-            double k1StartTime = time + 1.2;
-            double mixerArriveTime = k1StartTime + 6.0; // Slower convergence target
+            var fadeOutF0 = new DoubleAnimation(1, 0, TimeSpan.FromSeconds(0.3)) { BeginTime = TimeSpan.FromSeconds(time + 4.7) };
+            Storyboard.SetTarget(fadeOutF0, txtF0);
+            Storyboard.SetTargetProperty(fadeOutF0, new PropertyPath("Opacity"));
+            _sb.Children.Add(fadeOutF0);
 
-            // Nhánh A — TỪ light_K1_354BB09M
-            AddLightAnimation(_sb, k1StartTime, light_K1_354BB09M, new Grid());
-            AddPulseAnimation(_sb, nhipTim_K1_Internal, path_K1_LocToChia, k1StartTime + 0.8, 1.8);
-            AddLightAnimation(_sb, k1StartTime + 2.6, light_Y01_K1, new Grid());
-            AddLightAnimation(_sb, k1StartTime + 3.5, light_K1_chia, new Grid());
-            AddPulseAnimation(_sb, nhipTim_K1_Internal, path_K1_ChiaToMixer, mixerArriveTime - 2.5, 2.5);
+            time += 5.0; // Reach light_Y01
+            AddLightAnimation(_sb, time, light_Y01, new Grid());
+            time += 0.5;
+            AddLightAnimation(_sb, time, light_Khoi_BienDoi354, new Grid());
+            time += 0.5;
 
-            // Nhánh B — TỪ light_K1_Triangle
-            AddLightAnimation(_sb, k1StartTime, light_K1_Triangle, new Grid());
-            // Branch B arrive at mixerArriveTime
-            AddPulseAnimation(_sb, nhipTim_K1_Internal_2, path_K1_Y031ToMixer, mixerArriveTime - 2.0, 2.0);
+            // Bright Red phase (path_fr1-4)
+            AddPulseAnimation(_sb, nhipTim_Out_fr1, path_fr1, time, 3.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fr3, path_fr3, time, 3.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fr5, path_fr5, time, 3.0);
+            AddPulseAnimation(_sb, nhipTim_fr_Dist, path_fr7, time, 3.0);
+            time += 3.0;
 
-            time = mixerArriveTime;
-            AddLightAnimation(_sb, time, light_K1_Mixer, new Grid());
-            time += 0.8;
-            AddPulseAnimation(_sb, nhipTim_K1_Internal, path_K1_MixerToLoc, time, 1.8);
-            time += 1.8;
-            AddLightAnimation(_sb, time, light_K1_354BB01M, new Grid());
+            // ===================================================================================
+            // (4) Bright Red Output (path_fr1_out, 3, 5, 7)
+            // ===================================================================================
+            AddPulseAnimation(_sb, nhipTim_Out_fr1, path_fr1_out, time, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fr3, path_fr3_out, time, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fr5, path_fr5_out, time, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Out_fr7, path_fr7_out, time, 4.0);
+            
+            // ===================================================================================
+            // (5) Simultaneous K1-K4 
+            // ===================================================================================
+            // toMixer (Blue Square), MixerToLoc (Red), LocToChia/ChiaToMixer (Red)
+            // MUST RUN AFTER (4) finishes (duration 4.0s)
+            double kanalStart = time + 4.5;
+            AddLightAnimation(_sb, kanalStart, light_Kenh1, new Grid());
+            AddLightAnimation(_sb, kanalStart, light_Kenh2, new Grid());
+            AddLightAnimation(_sb, kanalStart, light_Kenh3, new Grid());
+            AddLightAnimation(_sb, kanalStart, light_Kenh4, new Grid());
 
-            // =========================
-            // PHASE 4 — OUTPUT TÍN HIỆU
-            // =========================
-            time += 1.5;
-            // OUTPUT fr
-            AddPulseAnimation(_sb, nhipTim_Out_fr1, path_fr1_out, time, 4.5);
-            AddPulseAnimation(_sb, nhipTim_Out_fr3, path_fr3_out, time + 0.5, 4.5);
-            AddPulseAnimation(_sb, nhipTim_Out_fr5, path_fr5_out, time + 1.0, 4.5);
-            AddPulseAnimation(_sb, nhipTim_Out_fr7, path_fr7_out, time + 1.5, 4.5);
+            // --- Phase 5.1: To Mixer ---
+            // K1 Internals
+            AddLightAnimation(_sb, kanalStart, light_K1_354BB09M, new Grid());
+            AddLightAnimation(_sb, kanalStart, light_K1_Triangle, new Grid());
+            AddPulseAnimation(_sb, nhipTim_K1_Internal, path_K1_LocToChia, kanalStart, 1.0);
+            AddLightAnimation(_sb, kanalStart + 0.5, light_Y01_K1, new Grid());
+            AddLightAnimation(_sb, kanalStart + 1.0, light_K1_chia, new Grid());
+            AddPulseAnimation(_sb, nhipTim_K1_Internal_2, path_K1_ChiaToMixer, kanalStart + 1.0, 1.0);
+            
+            // Channel inputs to Mixer (Starts)
+            AddLightAnimation(_sb, kanalStart, light_K2_354BB11M, new Grid());
+            AddLightAnimation(_sb, kanalStart, light_K3_354BB13M, new Grid());
+            AddLightAnimation(_sb, kanalStart, light_K4_354BB15M, new Grid());
 
-            // OUTPUT fn
-            AddPulseAnimation(_sb, nhipTim_Out_fn1, path_fn1_out, time, 4.0);
-            AddPulseAnimation(_sb, nhipTim_Out_fn3, path_fn3_out, time + 0.5, 4.0);
-            AddPulseAnimation(_sb, nhipTim_Out_fn5, path_fn5_out, time + 1.0, 4.0);
-            AddPulseAnimation(_sb, nhipTim_Out_fn7, path_fn7_out, time + 1.5, 4.0);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh1, path_K1_Y031ToMixer, kanalStart, 2.0);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh2, path_K2_Y031ToMixer, kanalStart, 2.0);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh3, path_K3_Y031ToMixer, kanalStart, 2.0);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh4, path_K4_Y031ToMixer, kanalStart, 2.0);
 
-            // =========================
-            // PHASE 5 — BỘ CỘNG NGOẠI SAI
-            // =========================
-            time += 5.5; // fn signals arrive at light_BoCong_IZBB07 (4.0s duration + 1.5s delay)
+            // --- Phase 5.2: MixerToLoc ---
+            double mixerToLocTime = 1.5;
+            double outStart = kanalStart + 2.0;
+            AddLightAnimation(_sb, outStart, light_K1_Mixer, new Grid());
+            
+            // All MixerToLoc
+            AddPulseAnimation(_sb, nhipTim_K1_Internal, path_K1_MixerToLoc, outStart, mixerToLocTime);
+            AddPulseAnimation(_sb, nhipTim_K2_Internal, path_K2_MixerToLoc, outStart, mixerToLocTime);
+            AddPulseAnimation(_sb, nhipTim_K3_Internal, path_K3_MixerToLoc, outStart, mixerToLocTime);
+            AddPulseAnimation(_sb, nhipTim_K4_Internal, path_K4_MixerToLoc, outStart, mixerToLocTime);
+
+            // Channel ends (when MixerToLoc arrives)
+            double channelEndTime = outStart + mixerToLocTime;
+            AddLightAnimation(_sb, channelEndTime, light_K1_354BB01M, new Grid());
+            AddLightAnimation(_sb, channelEndTime, light_K2_354BB03M, new Grid());
+            AddLightAnimation(_sb, channelEndTime, light_K3_354BB05M, new Grid());
+            AddLightAnimation(_sb, channelEndTime, light_K3_354BB07M, new Grid());
+
+            // --- Phase 5.3: FN Outputs (Delayed until MixerToLoc finishes) ---
+            double fnStart = outStart + mixerToLocTime + 0.5;
+            AddPulseAnimation(_sb, nhipTim_Yellow_fn1, path_fn1_out, fnStart, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Yellow_fn3, path_fn3_out, fnStart, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Yellow_fn5, path_fn5_out, fnStart, 4.0);
+            AddPulseAnimation(_sb, nhipTim_Yellow_fn7, path_fn7_out, fnStart, 4.0);
+
+            time = fnStart + 4.0;
             AddLightAnimation(_sb, time, light_BoCong_IZBB07, txt_BoCong_IZBB07);
+
+            // ===================================================================================
+            // (7) End Path
+            // ===================================================================================
+            time += 1.0;
+            AddPulseAnimation(_sb, nhipTim_Yellow, path_out_end, time, 2.0);
             time += 2.0;
 
             _sb.Completed += OnStoryboardCompleted;

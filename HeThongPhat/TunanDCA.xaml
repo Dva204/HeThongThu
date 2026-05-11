@@ -103,46 +103,66 @@
             <!-- Simulation Area -->
             <Viewbox Grid.Column="0" Stretch="Fill">
                 <Canvas x:Name="SimulationCanvas" Width="1200" Height="800">
-                    <Image Source="pack://application:,,,/HeThongPhat;component/Assets/TuNDCA.png" Width="1200" Height="800" Stretch="Fill" />
+                    <Image Source="pack://application:,,,/HeThongPhat;component/Assets/Tunandca.png" Width="1200" Height="800" Stretch="Fill" />
 
                     <!-- Các khối chức năng theo sơ đồ -->
-                    <Rectangle x:Name="light_365" Canvas.Left="36" Canvas.Top="228.833" Width="105" Height="121" Fill="#4000E5FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_y1_y3" Canvas.Left="139.5" Canvas.Top="65" Width="145" Height="99" Fill="#4000E5FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_tp2" Canvas.Left="201" Canvas.Top="230" Width="156" Height="98" Fill="#4032CD32" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <Rectangle x:Name="light_tp1" Canvas.Left="421.5" Canvas.Top="58.365" Width="139" Height="106" Fill="#4032CD32" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <Rectangle x:Name="light_tp3_tp5" Canvas.Left="262.5" Canvas.Top="635.901" Width="144" Height="98" Fill="#40FFFF00" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_c1_c24" Canvas.Left="703" Canvas.Top="65.5" Width="143" Height="98" Fill="#4032CD32" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <Rectangle x:Name="light_y5" Canvas.Left="343.5" Canvas.Top="443.5" Width="145" Height="105" Fill="#40FFFF00" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <Rectangle x:Name="light_pp1_pp2_pp3" Canvas.Left="922.5" Canvas.Top="14" Width="166" Height="110" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <Rectangle x:Name="light_r49_r79" Canvas.Left="933" Canvas.Top="230.5" Width="156" Height="94" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_195" Canvas.Left="1020" Canvas.Top="137" Width="145" Height="77" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <Rectangle x:Name="light_SUZnK" Canvas.Left="500" Canvas.Top="350" Width="200" Height="100" Fill="#40FF0000" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_y1_y3" Canvas.Left="130" Canvas.Top="85" Width="140" Height="94" Fill="#4000E5FF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_tp2" Canvas.Left="190.5" Canvas.Top="245.399" Width="139" Height="89" Fill="#4032CD32" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_tp1" Canvas.Left="404.333" Canvas.Top="82.531" Width="135" Height="94" Fill="#4032CD32" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_tp3_tp5" Canvas.Left="249.5" Canvas.Top="631.401" Width="139" Height="90" Fill="#40FFFF00" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_c1_c24" Canvas.Left="675.333" Canvas.Top="84.333" Width="140" Height="95" Fill="#4032CD32" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_y5" Canvas.Left="328.826" Canvas.Top="445.834" Width="140" Height="97" Fill="#40FFFF00" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_pp1_pp2_pp3" Canvas.Left="905.334" Canvas.Top="37.001" Width="142" Height="96" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_r49_r79" Canvas.Left="906" Canvas.Top="247" Width="141" Height="84" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_195" Canvas.Left="985.5" Canvas.Top="152" Width="139" Height="56" Fill="#40FF00FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_cy3" Canvas.Left="810" Canvas.Top="473" Width="140" Height="90" Fill="#40FF0000" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
-                    <!-- 7 Khối chính: Tu_365BP02 -> BMG-03M -> Nan Chinh -> Loc -> Phong Dien -> 195GM03U -> Ra Tai -->
-                    <Path x:Name="path_365_y1_y3" Stroke="#333333" StrokeThickness="3" Data="M 96,228 L 96,110 L 130,110"/>
-                    <Path x:Name="path_365_tp2" Stroke="#333333" StrokeThickness="3" Data="M 142,278.5 L 194,278.5 "/>
-                    
-                    <Path x:Name="path_y1_y3_tp1" Stroke="#333333" StrokeThickness="3" Data="M 285,107 L 412,107"/>
-                    <Path x:Name="path_tp2_tp1" Stroke="#333333" StrokeThickness="3" Data="M 305,229 L 305,131 L 412,131"/>
-                    
-                    <Path x:Name="path_tp1_c1_c24" Stroke="#333333" StrokeThickness="3" Data="M 558,107 L 692,107"/>
-                    
-                    <Path x:Name="path_c1_c24_pp1_pp2_pp3" Stroke="#333333" StrokeThickness="3" Data="M 846.5,106 L 905,106 L 905,170 L 963,170 L 963,155 L 1003,155 L 1003,135"/>
-                    <Path x:Name="path_c1_c24_195" Stroke="#333333" StrokeThickness="3" Data="M 964.5,170 L 1012,170"/>
-                    <Path x:Name="path_c1_c24_r49_r79" Stroke="#333333" StrokeThickness="3" Data="M 962.5,171.5 L 965,222"/>
-                    
-                    <Path x:Name="path_to_tp3_tp5" Stroke="#333333" StrokeThickness="3" Data="M 80,673 L 251.5,673"/>
-                    <Path x:Name="path_tp3_tp5_195" Stroke="#333333" StrokeThickness="3" Data="M 409,672 L 447,672 L 447,745"/>
-                    <Path x:Name="path_tp3_tp5_y5" Stroke="#333333" StrokeThickness="3" Data="M 447,670.5 L 447,554 "/>
+                    <Rectangle x:Name="light_r111" Canvas.Left="635.333" Canvas.Top="244.333" Width="140" Height="92" Fill="#40FF0000" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_r1" Canvas.Left="426.166" Canvas.Top="245.999" Width="137" Height="93" Fill="#40FF0000" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-                    <Path x:Name="path_195_y5" Stroke="#333333" StrokeThickness="3" Data="M 80,603 L 390,603 L 390,554 "/>
+                    <!-- 7 Khối chính: Tu_365BP02 -> BMG-03M -> Nan Chinh -> Loc -> Phong Dien -> 195GM03U -> Ra Tai 
+                    LOẠI 1 : 
+                    LUỒNG 1  -->
+                    <Path x:Name="path_365_y1_y3" Stroke="#333333" StrokeThickness="3" Data="M 85,130 L 123,130"/>
+                    <Path x:Name="path_365_tp2" Stroke="#333333" StrokeThickness="3" Data="M 130,295 L 184,295 "/>
+                    <Path x:Name="path_365_y5" Stroke="#333333" StrokeThickness="3" Data="M 218,672 L 218,524 L 318,524 "/>
+                    <Path x:Name="path_to_tp3_tp5" Stroke="#333333" StrokeThickness="3" Data="M 80,672 L 240,672"/>
+                    <Path x:Name="path_195_y5" Stroke="#333333" StrokeThickness="3" Data="M 80,601.5 L 374.5,601.5 L 374.5,554.5 "/>
+                    <Path x:Name="path_tp3_tp5_195" Stroke="#333333" StrokeThickness="3" Data="M 389,671 L 430,671 L 430,740"/>
+                    <Path x:Name="path_tp3_tp5_y5" Stroke="#333333" StrokeThickness="3" Data="M 430,670.5 L 429,558 "/>
+                    <Path x:Name="path_tp3_tp5_cy3" Stroke="#333333" StrokeThickness="3" Data="M 431.49,671 L 765,671 L 765,550 L 801,550"/>
 
-                    <Path x:Name="path_y5_365" Stroke="#333333" StrokeThickness="3" Data="M 340,455 L 86,455 L 86,360 "/>
 
-                    <!--Path để che dây sai - Không sử dụng-->
-                    <Path x:Name="che1" Stroke="White" StrokeThickness="6" Data="M 160,280.19 L 160,453.5 "/>
-                    <Path x:Name="che2" Stroke="White" StrokeThickness="6" Data="M 160,277 L 160,165.4 "/>
-                    <Path x:Name="che3" Stroke="White" StrokeThickness="6" Data="M 150,169 L 170,169 "/>
+                    <!--LUỒNG 2
+                    TH1 : -->
+                    <Path x:Name="path_365yy_cy3" Stroke="#333333" StrokeThickness="3" Data="M 715,520 L 801,520 "/>
+                    <Path x:Name="path_cy3_36502" Stroke="#333333" StrokeThickness="3" Data="M 951,520 L 990,520 "/>
+                    <Path x:Name="path_cy3_y5" Stroke="#333333" StrokeThickness="3" Data="M 831,562.5 L 831,606 L 567,606 L 567,492.5 L 480,492.5"/>
+                    <Path x:Name="path_r4979_y5" Stroke="#333333" StrokeThickness="3" Data="M 931,331 L 931,423 L 569,423 L 569,473.5 L 480,473.5"/>
+                    <Path x:Name="path_y5_y1y3" Stroke="#333333" StrokeThickness="3" Data="M 328,464 L 150,464 L 150, 190 "/>
+                    <Path x:Name="path_y1_y3_tp1" Stroke="#333333" StrokeThickness="3" Data="M 271,130.5 L 395,130.5"/>
+                    <Path x:Name="path_tp1_c1_c24" Stroke="#333333" StrokeThickness="3" Data="M 539,130.5 L 667,130.5"/>
+                    <Path x:Name="path_c1_c24" Stroke="#333333" StrokeThickness="3" Data="M 815,130.5 L 873,130.5 L 873,191 L 929,191 "/>
+                    <Path x:Name="path_c1_c24_195" Stroke="#333333" StrokeThickness="3" Data="M 929,191 L 978,191"/>
+                    <Path x:Name="path_c1_c24_pp" Stroke="#333333" StrokeThickness="3" Data="M 929,190 L 929,142"/>
+                    <Path x:Name="path_c1_c24_r49_r79" Stroke="#333333" StrokeThickness="3" Data="M 929,192.5 L 930,242"/>
+
+                    <!--LUỒNG 2
+                    TH2 : -->
+
+
+                    <Path x:Name="path_tp2_tp1" Stroke="#333333" StrokeThickness="3" Data="M 291.5,245 L 291.5,154 L 396,154"/>
+                    <Path x:Name="path_r4979_cy3" Stroke="#333333" StrokeThickness="3" Data="M 986.5,331 L 986.5,441 L 931,441 L 931,468"/>
+
+
+                    <!--Loại 2-->
+                    <Path x:Name="path_r111" Stroke="#333333" StrokeThickness="3" Data="M 616,132 L 616,187 L 695,187 L 695,232.5"/>
+                    <Path x:Name="path_r1" Stroke="#333333" StrokeThickness="3" Data="M 600,132 L 600,191 L 520,191 L 520,238"/>
+                    <Path x:Name="path_r111_cy3" Stroke="#333333" StrokeThickness="3" Data="M 777,292 L 889,292 L 889,467"/>
+
+                    <Path x:Name="path_r1_365" Stroke="#333333" StrokeThickness="3" Data="M 473,340 L 473,393 L 348,393"/>
+                    <Path x:Name="path_r1_cy3" Stroke="#333333" StrokeThickness="3" Data="M 517,340 L 517,409 L 845,409 L 845,470"/>
+
 
                 </Canvas>
             </Viewbox>
@@ -157,6 +177,12 @@
 
                     <Viewbox Grid.Row="0" Stretch="Uniform" VerticalAlignment="Top" Margin="0,0,0,20">
                         <StackPanel Width="200">
+                            <TextBlock Text="CHỌN CHẾ ĐỘ:" Foreground="White" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="cbMode" SelectedIndex="0" Margin="0,0,0,15" Height="35" VerticalContentAlignment="Center">
+                                <ComboBoxItem Content="CHẾ ĐỘ: 50%"/>
+                                <ComboBoxItem Content="CHẾ ĐỘ: 100%"/>
+                                <ComboBoxItem Content="CHẾ ĐỘ: CY3"/>
+                            </ComboBox>
                             <Button Content="▶ START" Style="{StaticResource ModernButton}" Background="#FF28A745" Click="btnStart_Click"/>
                             <Button Content="⏸ PAUSE" Style="{StaticResource ModernButton}" Background="#FFFD7E14" Click="btnPause_Click"/>
                             <Button Content="⏹ END" Style="{StaticResource ModernButton}" Background="#FFDC3545" Click="btnStop_Click"/>

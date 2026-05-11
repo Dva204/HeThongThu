@@ -37,6 +37,7 @@ namespace HeThongPhat
         private Dictionary<string, Path> _activePaths = new Dictionary<string, Path>();
         private Dictionary<string, Path> _arrowHeads = new Dictionary<string, Path>();
 
+        // ------------------------------------------------------------------ //
         private void SetStatus(string text, Color color)
         {
             txtTrangThai.Text = text;
@@ -44,27 +45,41 @@ namespace HeThongPhat
             glowTrangThai.Color = color;
         }
 
+        // ------------------------------------------------------------------ //
         private void ResetAll()
         {
-            if (_sb != null)
-            {
-                _sb.Stop(this);
-                _sb = null;
-            }
+            if (_sb != null) { _sb.Stop(this); _sb = null; }
 
-            UIElement[] lights = { 
-                light_DP1, light_DP2, light_Diot, light_Tiratron, light_TruNang, light_Y2, 
-                light_K2, light_K3, light_K4 
+            UIElement[] lights =
+            {
+                light_DP1, light_DP2, light_Diot, light_Tiratron,
+                light_TruNang, light_Y2, light_K2, light_K3, light_K4
+            };
+
+            // ALL label instances must be listed here so they are reset properly
+            UIElement[] labels =
+            {
+                // +3,5kV group
+                lbl_3_5kV, lbl_3_5kV_Diot, lbl_3_5kV_K2, lbl_3_5kV_K3, lbl_3_5kV_K4,
+                // 7kV group
+                lbl_7kV, lbl_7kV_K2, lbl_7kV_K3, lbl_7kV_K4, lbl_7kV_end,
+                // 7V group
+                lbl_7V, lbl_7V_Tiratron, lbl_7V_K2, lbl_7V_K3, lbl_7V_K4,
+                // discharge
+                lbl_Plus,
+                lbl_Minus, lbl_Minus_K2, lbl_Minus_K3, lbl_Minus_K4
             };
 
             foreach (var p in _activePaths.Values) p.Opacity = 0;
             foreach (var a in _arrowHeads.Values) a.Opacity = 0;
             foreach (var e in lights) e.Opacity = 0;
+            foreach (var l in labels) l.Opacity = 0;
 
             _currentState = CabinetState.Ready;
             SetStatus("READY", Color.FromRgb(0, 191, 255));
         }
 
+        // ------------------------------------------------------------------ //
         private double GetPathLength(Geometry geometry)
         {
             var pathGeometry = PathGeometry.CreateFromGeometry(geometry);
@@ -76,23 +91,16 @@ namespace HeThongPhat
                 foreach (var segment in figure.Segments)
                 {
                     if (segment is PolyLineSegment polyline)
-                    {
                         foreach (var p in polyline.Points)
-                        {
-                            length += (p - currentPoint).Length;
-                            currentPoint = p;
-                        }
-                    }
+                        { length += (p - currentPoint).Length; currentPoint = p; }
                     else if (segment is LineSegment line)
-                    {
-                        length += (line.Point - currentPoint).Length;
-                        currentPoint = line.Point;
-                    }
+                    { length += (line.Point - currentPoint).Length; currentPoint = line.Point; }
                 }
             }
             return length > 0 ? length : 100;
         }
 
+        // ------------------------------------------------------------------ //
         private Path EnsureActivePath(Path basePath)
         {
             if (!_activePaths.ContainsKey(basePath.Name))
@@ -113,6 +121,7 @@ namespace HeThongPhat
             return _activePaths[basePath.Name];
         }
 
+        // ------------------------------------------------------------------ //
         private Path EnsureArrowHead(Path basePath)
         {
             if (!_arrowHeads.ContainsKey(basePath.Name))
@@ -131,36 +140,49 @@ namespace HeThongPhat
             return _arrowHeads[basePath.Name];
         }
 
-        private void AddFlowAnimation(Storyboard sb, Path linePath, double startTime, double duration)
+        // ------------------------------------------------------------------ //
+        private void AddFlowAnimation(
+            Storyboard sb,
+            Path linePath,
+            double startTime,
+            double duration,
+            Brush color = null,
+            UIElement label = null,
+            bool showArrowAtEnd = true)
         {
             var activePath = EnsureActivePath(linePath);
             var arrow = EnsureArrowHead(linePath);
+
+            if (color != null) { activePath.Stroke = color; arrow.Fill = color; }
+
             double length = GetPathLength(linePath.Data);
             var route = PathGeometry.CreateFromGeometry(linePath.Data);
 
             activePath.StrokeDashArray = new DoubleCollection(new double[] { length, length });
             activePath.StrokeDashOffset = length;
 
-            // Animations for Active Path (Fill)
-            var fadeIn = new DoubleAnimation(1, TimeSpan.FromSeconds(0.01)) { BeginTime = TimeSpan.FromSeconds(startTime) };
+            // --- path fade-in ---
+            var fadeIn = new DoubleAnimation(1, TimeSpan.FromSeconds(0.01))
+            { BeginTime = TimeSpan.FromSeconds(startTime) };
             Storyboard.SetTarget(fadeIn, activePath);
             Storyboard.SetTargetProperty(fadeIn, new PropertyPath("Opacity"));
             sb.Children.Add(fadeIn);
 
+            // --- path fill ---
             var fillAnim = new DoubleAnimation(length, 0, TimeSpan.FromSeconds(duration))
-            {
-                BeginTime = TimeSpan.FromSeconds(startTime)
-            };
+            { BeginTime = TimeSpan.FromSeconds(startTime) };
             Storyboard.SetTarget(fillAnim, activePath);
             Storyboard.SetTargetProperty(fillAnim, new PropertyPath(Path.StrokeDashOffsetProperty));
             sb.Children.Add(fillAnim);
 
-            // Animations for Arrow Head (Move & Rotate)
-            var arrowIn = new DoubleAnimation(1, TimeSpan.FromSeconds(0.01)) { BeginTime = TimeSpan.FromSeconds(startTime) };
+            // --- arrow fade-in ---
+            var arrowIn = new DoubleAnimation(1, TimeSpan.FromSeconds(0.01))
+            { BeginTime = TimeSpan.FromSeconds(startTime) };
             Storyboard.SetTarget(arrowIn, arrow);
             Storyboard.SetTargetProperty(arrowIn, new PropertyPath("Opacity"));
             sb.Children.Add(arrowIn);
 
+            // --- arrow move ---
             var moveAnim = new MatrixAnimationUsingPath
             {
                 PathGeometry = route,
@@ -171,17 +193,58 @@ namespace HeThongPhat
             Storyboard.SetTarget(moveAnim, arrow);
             Storyboard.SetTargetProperty(moveAnim, new PropertyPath("RenderTransform.Matrix"));
             sb.Children.Add(moveAnim);
+
+            if (!showArrowAtEnd)
+            {
+                var arrowOut = new DoubleAnimation(0, TimeSpan.FromSeconds(0.1))
+                { BeginTime = TimeSpan.FromSeconds(startTime + duration) };
+                Storyboard.SetTarget(arrowOut, arrow);
+                Storyboard.SetTargetProperty(arrowOut, new PropertyPath("Opacity"));
+                sb.Children.Add(arrowOut);
+            }
+
+            // --- label move ---
+            if (label != null)
+            {
+                var labelIn = new DoubleAnimation(1, TimeSpan.FromSeconds(0.1))
+                { BeginTime = TimeSpan.FromSeconds(startTime) };
+                Storyboard.SetTarget(labelIn, label);
+                Storyboard.SetTargetProperty(labelIn, new PropertyPath("Opacity"));
+                sb.Children.Add(labelIn);
+
+                var labelMove = new MatrixAnimationUsingPath
+                {
+                    PathGeometry = route,
+                    Duration = TimeSpan.FromSeconds(duration),
+                    BeginTime = TimeSpan.FromSeconds(startTime),
+                    DoesRotateWithTangent = true
+                };
+                Storyboard.SetTarget(labelMove, label);
+                Storyboard.SetTargetProperty(labelMove, new PropertyPath("RenderTransform.Matrix"));
+                sb.Children.Add(labelMove);
+
+                var labelOut = new DoubleAnimation(0, TimeSpan.FromSeconds(0.1))
+                { BeginTime = TimeSpan.FromSeconds(startTime + duration) };
+                Storyboard.SetTarget(labelOut, label);
+                Storyboard.SetTargetProperty(labelOut, new PropertyPath("Opacity"));
+                sb.Children.Add(labelOut);
+            }
         }
 
+        // ------------------------------------------------------------------ //
+        private void AddLightAnimation(Storyboard sb, double startTime, UIElement lightLayer, double durationFactor = 2.0)
+        {
+            var fadeIn = new DoubleAnimation(0, 0.7, TimeSpan.FromSeconds(0.4 * durationFactor))
+            { BeginTime = TimeSpan.FromSeconds(startTime) };
+            Storyboard.SetTarget(fadeIn, lightLayer);
+            Storyboard.SetTargetProperty(fadeIn, new PropertyPath("Opacity"));
+            sb.Children.Add(fadeIn);
+        }
 
+        // ================================================================== //
         private void btnStart_Click(object sender, RoutedEventArgs e)
         {
-            if (_sb != null && _isPaused) {
-                _sb.Resume(this);
-                _isPaused = false;
-                UpdateStatusByState();
-                return;
-            }
+            if (_sb != null && _isPaused) { _sb.Resume(this); _isPaused = false; return; }
             if (_sb != null && !_isPaused) return;
 
             ResetAll();
@@ -189,81 +252,125 @@ namespace HeThongPhat
             _isPaused = false;
 
             double time = 0;
+            double durationFactor = 2.0; // Increase this to slow down the simulation
+            Brush red = Brushes.Red;
+            Brush blue = Brushes.DeepSkyBlue;
+            Brush yellow = Brushes.Yellow;
 
-            // 1. path_3_5kV (Duration: 1.5s)
-            AddFlowAnimation(_sb, path_3_5kV, time, 1.5);
-            time += 1.5;
-            AddLightAnimation(_sb, time, light_DP1);
+            // ============================================================
+            // PHASE 1 – High Voltage +3,5kV  (red)
+            // ============================================================
 
-            // 2. path_DP1_DP2 (Duration: 1.5s)
-            AddFlowAnimation(_sb, path_DP1_DP2, time, 1.5);
-            time += 1.5;
-            AddLightAnimation(_sb, time, light_DP2);
+            // 3,5kV supply → DP1
+            AddFlowAnimation(_sb, path_3_5kV, time, 1.5 * durationFactor, red, lbl_3_5kV);
+            time += 1.5 * durationFactor;
+            AddLightAnimation(_sb, time, light_DP1, durationFactor);
 
-            // 3. path_DP2_Diot (Duration: 2.0s)
-            AddFlowAnimation(_sb, path_DP2_Diot, time, 2.0);
-            time += 2.0;
-            AddLightAnimation(_sb, time, light_Diot);
+            // DP1 → DP2
+            AddFlowAnimation(_sb, path_DP1_DP2, time, 1.5 * durationFactor, red, lbl_3_5kV);
+            time += 1.5 * durationFactor;
+            AddLightAnimation(_sb, time, light_DP2, durationFactor);
 
-            // 4. Split from light_Diot
-            double branchStartTime = time;
-            
-            // path_1_4_1 (2.5s)
-            AddFlowAnimation(_sb, path_1_4_1, branchStartTime, 2.5);
-            
-            // path_Diot_TruNang (1.8s) -> light_TruNang -> path_25_3 (2.5s)
-            AddFlowAnimation(_sb, path_Diot_TruNang, branchStartTime, 1.8);
-            AddLightAnimation(_sb, branchStartTime + 1.8, light_TruNang);
-            AddFlowAnimation(_sb, path_25_3, branchStartTime + 1.8, 2.5);
+            double phase1BranchTime = time;
 
-            // path_Diot_Tiratron (1.8s) -> light_Tiratron
-            AddFlowAnimation(_sb, path_Diot_Tiratron, branchStartTime, 1.8);
-            AddLightAnimation(_sb, branchStartTime + 1.8, light_Tiratron);
+            // Branch A: DP2 → Diode  (own label instance)
+            AddFlowAnimation(_sb, path_DP2_Diot, phase1BranchTime, 2.0 * durationFactor, red, lbl_3_5kV_Diot);
+            AddLightAnimation(_sb, phase1BranchTime + 2.0 * durationFactor, light_Diot, durationFactor);
 
-            // path_24_45 goes into light_Y2 (2.5s)
-            AddFlowAnimation(_sb, path_24_45, branchStartTime, 2.5);
-            AddLightAnimation(_sb, branchStartTime + 2.5, light_Y2);
+            // Branch B: DP2 trunk down to K junction
+            AddFlowAnimation(_sb, path_DP2_K, phase1BranchTime, 1.5 * durationFactor, red, lbl_3_5kV);
+            double kStartTime = phase1BranchTime + 1.5 * durationFactor;
 
-            // path_1_4_2 (2.5s)
-            AddFlowAnimation(_sb, path_1_4_2, branchStartTime, 2.5);
-            
-            // 7. light_Y2 -> path_Y2_Tiratron -> light_Tiratron -> path_BH
-            double y2StartTime = branchStartTime + 2.5;
-            AddFlowAnimation(_sb, path_Y2_Tiratron, y2StartTime, 2.0);
-            double tiratronFinalTime = y2StartTime + 2.0;
-            AddLightAnimation(_sb, tiratronFinalTime, light_Tiratron);
-            
-            // path_BH is very long (Duration: 6.0s)
-            double bhDuration = 6.0; 
-            AddFlowAnimation(_sb, path_BH, tiratronFinalTime, bhDuration);
+            // K sub-branches – each gets its own label so they can run in parallel
+            AddFlowAnimation(_sb, path_DP2_K2, kStartTime, 1.0 * durationFactor, red, lbl_3_5kV_K2);
+            AddFlowAnimation(_sb, path_DP2_K3, kStartTime, 1.0 * durationFactor, red, lbl_3_5kV_K3);
+            AddFlowAnimation(_sb, path_DP2_K4, kStartTime, 1.0 * durationFactor, red, lbl_3_5kV_K4);
+            AddLightAnimation(_sb, kStartTime + 1.0 * durationFactor, light_K2, durationFactor);
+            AddLightAnimation(_sb, kStartTime + 1.0 * durationFactor, light_K3, durationFactor);
+            AddLightAnimation(_sb, kStartTime + 1.0 * durationFactor, light_K4, durationFactor);
 
-            // 8. path_BH junctions
-            // Delayed branch to K4 (Time to reach junction: 2.0s)
-            double timeToK4 = 2.0;
-            double k4StartTime = tiratronFinalTime + timeToK4;
-            
-            AddFlowAnimation(_sb, path_BH_to_k4, k4StartTime, 1.5);
-            AddLightAnimation(_sb, k4StartTime + 1.5, light_K4);
+            time = phase1BranchTime + 2.5 * durationFactor;
 
-            // K3 and K2 follow sequentially
-            double k3StartTime = k4StartTime + 2.0;
-            AddFlowAnimation(_sb, path_to_k3, k3StartTime, 1.5);
-            AddLightAnimation(_sb, k3StartTime + 1.5, light_K3);
+            // ============================================================
+            // PHASE 2 – Rectified 7 kV  (red + symbol)
+            // ============================================================
 
-            double k2StartTime = k3StartTime + 2.0;
-            AddFlowAnimation(_sb, path_to_k2, k2StartTime, 1.5);
-            AddLightAnimation(_sb, k2StartTime + 1.5, light_K2);
+            // Diode → TruNang  (shared lbl_7kV is free now)
+            AddFlowAnimation(_sb, path_Diot_TruNang, time, 1.5 * durationFactor, red, lbl_7kV);
+            AddFlowAnimation(_sb, path_nap, time, 1.5 * durationFactor, red);
+            time += 1.5 * durationFactor;
+            AddLightAnimation(_sb, time, light_TruNang, durationFactor);
 
-            _sb.Completed += (s, ev) => {
-                _currentState = CabinetState.Completed;
-                UpdateStatusByState();
+            double phase2StartTime = time;
+
+            // TruNang → 253 node (part_253)
+            AddFlowAnimation(_sb, path_part_253, phase2StartTime, 1.5 * durationFactor, red, lbl_7kV, false);
+
+            // K2, K3, K4 → 253 node – each own label
+            AddFlowAnimation(_sb, path_K2_253, phase2StartTime, 2.0 * durationFactor, red, lbl_7kV_K2, false);
+            AddFlowAnimation(_sb, path_K3_253, phase2StartTime, 2.0 * durationFactor, red, lbl_7kV_K3, false);
+            AddFlowAnimation(_sb, path_K4_253, phase2StartTime, 2.0 * durationFactor, red, lbl_7kV_K4, false);
+
+            double end253Time = phase2StartTime + 2.0 * durationFactor;
+
+            // 253 output to load
+            AddFlowAnimation(_sb, path_253_end, end253Time, 1.5 * durationFactor, red, lbl_7kV_end);
+
+            time = end253Time + 1.5 * durationFactor;
+
+            // ============================================================
+            // PHASE 3 – Trigger signal 7 V  (blue + symbol)
+            // ============================================================
+
+            // 24/45 supply → Y2
+            AddFlowAnimation(_sb, path_24_45, time, 1.5 * durationFactor, blue, lbl_7V);
+            time += 1.5 * durationFactor;
+            AddLightAnimation(_sb, time, light_Y2, durationFactor);
+
+            double phase3BranchTime = time;
+
+            // Y2 → Tiratron
+            AddFlowAnimation(_sb, path_Y2_Tiratron, phase3BranchTime, 2.0 * durationFactor, blue, lbl_7V_Tiratron);
+            AddLightAnimation(_sb, phase3BranchTime + 2.0 * durationFactor, light_Tiratron, durationFactor);
+
+            // Y2 → K2, K3, K4 – each own label
+            AddFlowAnimation(_sb, path_Y2_K2, phase3BranchTime, 1.5 * durationFactor, blue, lbl_7V_K2);
+            AddFlowAnimation(_sb, path_Y2_K3, phase3BranchTime, 1.5 * durationFactor, blue, lbl_7V_K3);
+            AddFlowAnimation(_sb, path_Y2_K4, phase3BranchTime, 1.5 * durationFactor, blue, lbl_7V_K4);
+
+            time = phase3BranchTime + 2.5 * durationFactor;
+
+            // ============================================================
+            // PHASE 4 – Discharge  (yellow)
+            // ============================================================
+
+            // 4.1 + pole: TruNang → Tiratron
+            AddFlowAnimation(_sb, path_phong, time, 0.5 * durationFactor, yellow, lbl_Plus);
+            AddFlowAnimation(_sb, path_TruNang_Tiratron, time + 0.5 * durationFactor, 1.0 * durationFactor, yellow, lbl_Plus);
+            AddLightAnimation(_sb, time + 1.5 * durationFactor, light_Tiratron, durationFactor);
+
+            // 4.2 − pole: K-blocks → TruNang – each path gets its own minus label
+            AddFlowAnimation(_sb, path_to_K2, time, 2.0 * durationFactor, yellow, lbl_Minus_K2, false);
+            AddFlowAnimation(_sb, path_to_K3, time, 2.0 * durationFactor, yellow, lbl_Minus_K3, false);
+            AddFlowAnimation(_sb, path_to_K4, time, 2.0 * durationFactor, yellow, lbl_Minus_K4, false);
+
+            double minusReturnTime = time + 2.0 * durationFactor;
+            AddFlowAnimation(_sb, path_to_TruNang, minusReturnTime, 1.5 * durationFactor, yellow, lbl_Minus);
+            AddLightAnimation(_sb, minusReturnTime + 1.5 * durationFactor, light_TruNang, durationFactor);
+
+            // ============================================================
+            _sb.Completed += (s, ev) =>
+            {
+                SetStatus("COMPLETED", Color.FromRgb(0, 191, 255));
                 _sb = null;
                 EndButtonClicked?.Invoke(this, EventArgs.Empty);
             };
 
-            SetStatus("ĐANG CHẠY MÔ PHỎNG", Color.FromRgb(40, 167, 69));
+            SetStatus("RUNNING SIMULATION", Color.FromRgb(40, 167, 69));
             _sb.Begin(this, true);
         }
+
+        // ------------------------------------------------------------------ //
         private void TransitionToTrigger()
         {
             _currentState = CabinetState.Triggering;
@@ -282,22 +389,18 @@ namespace HeThongPhat
             }
         }
 
-        private void AddLightAnimation(Storyboard sb, double startTime, UIElement lightLayer)
-        {
-            var fadeIn = new DoubleAnimation(0, 0.7, TimeSpan.FromSeconds(0.4)) { BeginTime = TimeSpan.FromSeconds(startTime) };
-            Storyboard.SetTarget(fadeIn, lightLayer);
-            Storyboard.SetTargetProperty(fadeIn, new PropertyPath("Opacity"));
-            sb.Children.Add(fadeIn);
-        }
-
+        // ------------------------------------------------------------------ //
         private void btnPause_Click(object sender, RoutedEventArgs e)
         {
             if (_sb == null) return;
-            if (!_isPaused) {
+            if (!_isPaused)
+            {
                 _sb.Pause(this);
                 _isPaused = true;
                 SetStatus("SYSTEM PAUSED", Color.FromRgb(253, 126, 20));
-            } else {
+            }
+            else
+            {
                 _sb.Resume(this);
                 _isPaused = false;
                 UpdateStatusByState();

@@ -10,7 +10,7 @@
 
     <UserControl.Resources>
         <Geometry x:Key="PulseShape">M -10,0 L -5,0 L 0,-15 L 5,15 L 10,0 L 15,0</Geometry>
-        <Geometry x:Key="SquarePulseShape">M -15,0 H -7 V 14 H 7 V 0 H 15</Geometry>
+        <Geometry x:Key="LongPulseShape">M -30,0 L -25,0 L -20,-15 L -15,15 L -10,-15 L -5,15 L 0,-15 L 5,15 L 10,0 L 15,0</Geometry>
         <Geometry x:Key="SquarePulseVertical">M 0,-15 V -7 H 14 V 7 H 0 V 15</Geometry>
 
         <Style x:Key="ModernButton" TargetType="Button">
@@ -72,7 +72,7 @@
         <Border Grid.Row="1" Background="#CC1A233A" ClipToBounds="True" Margin="0,5,0,0">
             <Canvas>
                 <TextBlock Text="SƠ ĐỒ KHỐI CHỨC NĂNG TỦ TẠO TÍN HIỆU PHÁT VÀ NGOẠI SAI - HỆ THỐNG RADAR 36D6 M1-1" 
-                           Foreground="#00E5FF" FontSize="14" Canvas.Top="5" FontWeight="Bold">
+                           Foreground="#FFFFCD00" FontSize="14" Canvas.Top="5" FontWeight="Bold">
                     <TextBlock.RenderTransform>
                         <TranslateTransform x:Name="MarqueeTuTTH" X="1920"/>
                     </TextBlock.RenderTransform>
@@ -142,6 +142,15 @@
                     <Path x:Name="path_K1_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 475,230 H 625" Opacity="0.3"/>
                     <Path x:Name="path_K1_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,230 H 720" Opacity="0.3"/>
 
+                    <Path x:Name="path_K2_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 402,375 H 625" Opacity="0.3"/>
+                    <Path x:Name="path_K2_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,375 H 734" Opacity="0.3"/>
+
+                    <Path x:Name="path_K3_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 402,535 H 625" Opacity="0.3"/>
+                    <Path x:Name="path_K3_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,535 H 734" Opacity="0.3"/>
+                    
+                    <Path x:Name="path_K4_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 402,700 H 625" Opacity="0.3"/>
+                    <Path x:Name="path_K4_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,700 H 734" Opacity="0.3"/>
+
                     <Path x:Name="path_fr1_out" Stroke="Transparent" StrokeThickness="1" Data="M 592,90 L 884,90  L 884,780 L 1100,780" Opacity="0.3"/>
                     <Path x:Name="path_fn1_out" Stroke="Transparent" StrokeThickness="1" Data="M 810,230 L 944,230" Opacity="0.3"/>
                     <Path x:Name="path_fr3_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,335 L 884,335 V 780 L 1100,780" Opacity="0.3"/>
@@ -150,6 +159,9 @@
                     <Path x:Name="path_fn5_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,537 L 910,537 V 280 L 944,280" Opacity="0.3"/>
                     <Path x:Name="path_fr7_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,658 L 884,658 V 780 L 1100,780" Opacity="0.3"/>
                     <Path x:Name="path_fn7_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,694 L 930,694 V 315 L 944,315" Opacity="0.3"/>
+
+                    <Path x:Name="path_out_end" Stroke="Transparent" StrokeThickness="1" Data="M 1042,135 H 1180" Opacity="0.3"/>
+
                     <!--
                     <Path x:Name="path_Out_KuechDai" Stroke="Transparent" StrokeThickness="1" Data="M 1044,135 L 1150,135" Opacity="0.3"/>
                     <Path x:Name="path_Out_NgoaiSai" Stroke="Transparent" StrokeThickness="1" Data="M 1044,280 L 1150,280 V 780 H 1180" Opacity="0.3"/>
@@ -198,24 +210,24 @@
                             <DropShadowEffect Color="#00FFAA" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_PhanKenh1" Data="{StaticResource SquarePulseVertical}" Stroke="#00E5FF" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_PhanKenh1" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_PhanKenh2" Data="{StaticResource SquarePulseVertical}" Stroke="#00E5FF" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_PhanKenh2" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_PhanKenh3" Data="{StaticResource SquarePulseVertical}" Stroke="#00E5FF" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_PhanKenh3" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_PhanKenh4" Data="{StaticResource SquarePulseVertical}" Stroke="#00E5FF" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_PhanKenh4" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
                     <Path x:Name="nhipTim_TongHopRaKhoKuechDai" Data="{StaticResource PulseShape}" Stroke="#FF00AA" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
@@ -230,71 +242,149 @@
                     </Path>
 
                     <!-- New Pulses -->
-                    <Path x:Name="nhipTim_Sync_Dist" Data="{StaticResource SquarePulseVertical}" Stroke="#00E5FF" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Sync_Dist" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#00E5FF" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_Recv_Dist" Data="{StaticResource PulseShape}" Stroke="#00FF7F" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Recv_Dist" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#00FF7F" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_fr_Dist" Data="{StaticResource PulseShape}" Stroke="#FF1493" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_fr_Dist" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#FF1493" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_Out_fr1" Data="{StaticResource PulseShape}" Stroke="#FF1493" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Out_fr1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#FF1493" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_Out_fn1" Data="{StaticResource PulseShape}" Stroke="#FF1493" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Out_fn1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#FF1493" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_Out_fr3" Data="{StaticResource PulseShape}" Stroke="#FF1493" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Out_fr3" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#FF1493" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_Out_fn3" Data="{StaticResource PulseShape}" Stroke="#FF1493" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Out_fn3" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#FF1493" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_Out_fr5" Data="{StaticResource PulseShape}" Stroke="#FF1493" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Out_fr5" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#FF1493" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_Out_fn5" Data="{StaticResource PulseShape}" Stroke="#FF1493" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Out_fn5" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#FF1493" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_Out_fr7" Data="{StaticResource PulseShape}" Stroke="#FF1493" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Out_fr7" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#FF1493" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_Out_fn7" Data="{StaticResource PulseShape}" Stroke="#FF1493" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Out_fn7" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
-                            <DropShadowEffect Color="#FF1493" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
 
                     <!-- Pulse cho Kênh 1 chi tiết -->
-                    <Path x:Name="nhipTim_K1_Internal" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_K1_Internal" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_K1_Internal_2" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_K2_Internal" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_K3_Internal" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_K4_Internal" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <Path x:Name="nhipTim_Yellow" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
                             <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
-                    <Path x:Name="nhipTim_K1_Internal_2" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Yellow_fn1" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
                             <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Yellow_fn3" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Yellow_fn5" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Yellow_fn7" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <Path x:Name="nhipTim_Long" Data="{StaticResource LongPulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <Grid x:Name="txtF0" Opacity="0">
+                        <Grid.RenderTransform>
+                            <MatrixTransform/>
+                        </Grid.RenderTransform>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="f" FontSize="24" Foreground="Red" FontWeight="Bold"/>
+                            <TextBlock Text="0" FontSize="14" Foreground="Red" FontWeight="Bold" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Path x:Name="nhipTim_Recv_pk1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Recv_pk2" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Recv_pk3" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Recv_pk4" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
 
@@ -394,7 +484,6 @@
                             <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
                         </Rectangle.Effect>
                     </Rectangle>
-
                     <Rectangle x:Name="light_K2_354BB11M" Fill="#5527FF00" Opacity="0" Height="88" Width="87" Canvas.Left="314.615" Canvas.Top="331.33" HorizontalAlignment="Left" VerticalAlignment="Center">
                         <Rectangle.Effect>
                             <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>

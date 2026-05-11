@@ -9,7 +9,12 @@
              >
 
     <UserControl.Resources>
-        
+
+
+        <Geometry x:Key="PulseShape">M -10,0 L -5,0 L 0,-15 L 5,15 L 10,0 L 15,0</Geometry>
+        <Geometry x:Key="Pulse4Shape">M -30,0 L -25,0 L -21,-15 L -17,15 L -13,0 L -9,-15 L -5,15 L -1,0 L 3,-15 L 7,15 L 11,0 L 15,-15 L 19,15 L 23,0 L 28,0</Geometry>
+        <Geometry x:Key="SquarePulseVertical">M -7,-15 V -7 H 7 V 7 H -7 V 15</Geometry>
+        <Geometry x:Key="SquarePulse2Shape">M -20,-15 V -7 H -6 V 7 H -20 V 15 M 0,-15 V -7 H 14 V 7 H 0 V 15</Geometry>
 
         <Style x:Key="ModernButton" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
@@ -69,7 +74,7 @@
 
         <Border Grid.Row="1" Background="#CC1A233A" ClipToBounds="True" Margin="0,5,0,0">
             <Canvas>
-                <TextBlock Text="SƠ ĐỒ KHỐI CHỨC NĂNG TỦ KHUYẾCH ĐẠI SƠ BỘ - HỆ THỐNG RADAR 36D6 M1-1" 
+                <TextBlock Text="NGUYÊN LÝ VÀ SƠ ĐỒ KHỐI CHỨC NĂNG TỦ KHUẾCH ĐẠI SƠ BỘ (HOẠT ĐỘNG)" 
                            Foreground="#00E5FF" FontSize="14" Canvas.Top="5" FontWeight="Bold">
                     <TextBlock.RenderTransform>
                         <TranslateTransform x:Name="MarqueeTuTTH" X="1920"/>
@@ -111,11 +116,16 @@
                     <Path x:Name="path_W4_W3" Stroke="#333333" StrokeThickness="3" Data="M 899,125 L 899,187 L 818,187 L 818,242"/>
                     <Path x:Name="path_W4_194AB02" Stroke="#333333" StrokeThickness="3" Data="M 949,126.5 L 950,243.5"/>
                     <Path x:Name="path_188" Stroke="#333333" StrokeThickness="3" Data="M 1035,284 L 1070,284"/>
+                    <Path x:Name="path_188_end" Stroke="Transparent" StrokeThickness="3" Data="M 1149,284 L 1200,284"/>
 
                     <!-- Power Paths (DC - Green flow) -->
                     <Path x:Name="path_to_A2" Stroke="#333333" StrokeThickness="3" Data="M 141,850 L 141,713"/>
                     <Path x:Name="path_to_A8" Stroke="#333333" StrokeThickness="3" Data="M 230,720 L 230,554"/>
                     <Path x:Name="path_to_A8_27V" Stroke="#333333" StrokeThickness="3" Data="M 275,630 L 275,554"/>
+                    <Path x:Name="path_to_A13_A9" Stroke="#333333" StrokeThickness="3" Data="M 360,568 L 875,568 "/>
+                    <Path x:Name="path_to_A9" Stroke="#333333" StrokeThickness="3" Data="M 877,568 L 877,500 "/>
+                    <Path x:Name="path_to_A13" Stroke="#333333" StrokeThickness="3" Data="M 877,568 L 877,590 "/>
+
                     <Path x:Name="path_A8_K3" Stroke="#333333" StrokeThickness="3" Data="M 198,467 L 198,412"/>
                     <Path x:Name="path_K3_A11" Stroke="#333333" StrokeThickness="3" Data="M 216, 350 L 217,142"/>
                     <Path x:Name="path_K3_M11" Stroke="#333333" StrokeThickness="3" Data="M 115,378 L 98,378 L 98,291"/>
@@ -123,10 +133,12 @@
                     <Path x:Name="path_M11_A11" Stroke="#333333" StrokeThickness="3" Data="M 156,241 L 188,241 L 188,143 "/>
                     <Path x:Name="path_A8_A1" Stroke="#333333" StrokeThickness="3" Data="M 296,535 L 471,535"/>
                     <Path x:Name="path_A8_Junction_A6" Stroke="#333333" StrokeThickness="3" Data="M 370,535 L 370,445 L 535,445 L 535,410"/>
-                    <Path x:Name="path_A6_Tao12V" Stroke="#333333" StrokeThickness="3" Data="M 482,314 L 404,314"/>
+                    <Path x:Name="path_A6_Tao12V" Stroke="#333333" StrokeThickness="3" Data="M 481,314 L 404,314"/>
+                    <Path x:Name="path_A6_K3" Stroke="#333333" StrokeThickness="3" Data="M 481,368.5 L 250,369.5"/>
+
                     <Path x:Name="path_Tao12V_A11" Stroke="#333333" StrokeThickness="3" Data="M 335,275 L 335,182 L 264,182 L 264,140"/>
                     <Path x:Name="path_A6_48V" Stroke="#333333" StrokeThickness="3" Data="M 625,389 L 1165,389 "/>
-                    <Path x:Name="path_A1_150V" Stroke="#333333" StrokeThickness="3" Data="M 618,528 L 1163,530 "/> 
+                    <Path x:Name="path_A1_150V" Stroke="#333333" StrokeThickness="3" Data="M 618,528 L 1163,530 "/>
                     <!-- A1 to A9 -->
                     <!-- A2 to A13_1 -->
                     <!-- A2 to A13_2 -->
@@ -152,6 +164,51 @@
                     <Rectangle x:Name="light_Tao12V" Canvas.Left="281" Canvas.Top="277" Width="123" Height="65" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
                     <Rectangle x:Name="light_A1"  Canvas.Left="471" Canvas.Top="475" Width="144" Height="76" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
                     <Rectangle x:Name="light_A6"  Canvas.Left="482" Canvas.Top="298" Width="145" Height="110" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_A9"  Canvas.Left="815.333" Canvas.Top="416.666" Width="162" Height="83" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_A13"  Canvas.Left="815" Canvas.Top="589" Width="161" Height="82" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+
+                    <!-- Heartbeat Pulses (Yellow) -->
+                    <Path x:Name="nhipTim_RF_Main" Data="{StaticResource Pulse4Shape}" Stroke="Yellow" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_RF_130" Data="{StaticResource Pulse4Shape}" Stroke="Yellow" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_RF_W3" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_RF_188" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_188_end" Data="{StaticResource SquarePulse2Shape}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <Grid x:Name="txt_f17" Opacity="0">
+                        <Grid.RenderTransform>
+                            <MatrixTransform/>
+                        </Grid.RenderTransform>
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel.RenderTransform>
+                                <TranslateTransform X="-15" Y="15"/>
+                            </StackPanel.RenderTransform>
+                            <TextBlock Text="f" FontSize="18" Foreground="Red" FontWeight="Bold" FontStyle="Italic"/>
+                            <TextBlock Text="π1" FontSize="10" Foreground="Red" FontWeight="Bold" Margin="0,8,0,0"/>
+                            <TextBlock Text="...." FontSize="18" Foreground="Red" FontWeight="Bold" Margin="2,0,2,0"/>
+                            <TextBlock Text="f" FontSize="18" Foreground="Red" FontWeight="Bold" FontStyle="Italic"/>
+                            <TextBlock Text="π7" FontSize="10" Foreground="Red" FontWeight="Bold" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Grid>
 
                     <!-- Labels -->
                 </Canvas>

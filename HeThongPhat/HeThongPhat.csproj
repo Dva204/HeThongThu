@@ -22,7 +22,7 @@
     <None Remove="Assets\TuDC.png" />
     <None Remove="Assets\TuKDCS.png" />
     <None Remove="Assets\TuKDSB.png" />
-    <None Remove="Assets\Tunancaoap.png" />
+    <None Remove="Assets\Tunandca.png" />
     <None Remove="Assets\TuNDCA.png" />
     <None Remove="Assets\Tutaotinhieu.png" />
     <None Remove="Assets\TuTTH.png" />
@@ -72,7 +72,7 @@
     <Resource Include="Assets\TuDC.png" />
     <Resource Include="Assets\TuKDCS.png" />
     <Resource Include="Assets\TuKDSB.png" />
-    <Resource Include="Assets\Tunancaoap.png" />
+    <Resource Include="Assets\Tunandca.png" />
     <Resource Include="Assets\TuNDCA.png" />
     <Resource Include="Assets\Tutaotinhieu.png" />
     <Resource Include="Assets\TuTTH.png" />
