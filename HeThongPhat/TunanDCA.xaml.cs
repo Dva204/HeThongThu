@@ -14,11 +14,26 @@ namespace HeThongPhat
         private Storyboard _sb;
         private bool _isPaused;
         private const double durationFactor = 2.0; // Slow down simulation speed
+        private MediaPlayer _audioPlayer = new MediaPlayer();
 
         public TunanDCA()
         {
             InitializeComponent();
             ResetAll();
+            InitializeAudio();
+        }
+
+        private void InitializeAudio()
+        {
+            try
+            {
+                string audioPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources/mp3/TunanDCA.MP3");
+                if (System.IO.File.Exists(audioPath))
+                {
+                    _audioPlayer.Open(new Uri(audioPath));
+                }
+            }
+            catch { }
         }
 
         private List<Path> _activePaths = new List<Path>();
@@ -167,10 +182,20 @@ namespace HeThongPhat
 
         public void btnStart_Click(object sender, RoutedEventArgs e)
         {
-            if (_sb != null && _isPaused) { _sb.Resume(this); _isPaused = false; SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69)); return; }
+            if (_sb != null && _isPaused) 
+            { 
+                _sb.Resume(this); 
+                _audioPlayer.Play();
+                _isPaused = false; 
+                SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69)); 
+                return; 
+            }
             if (_sb != null && !_isPaused) return;
 
             ResetAll();
+            _audioPlayer.Stop();
+            _audioPlayer.Play();
+
             _sb = new Storyboard();
             _isPaused = false;
 
@@ -182,7 +207,13 @@ namespace HeThongPhat
                 case 2: RunMode3(); break;
             }
 
-            _sb.Completed += (s, ev) => { SetStatus("HOÀN THÀNH", Color.FromRgb(0, 191, 255)); _sb = null; EndButtonClicked?.Invoke(this, EventArgs.Empty); };
+            _sb.Completed += (s, ev) => 
+            { 
+                SetStatus("HOÀN THÀNH", Color.FromRgb(0, 191, 255)); 
+                _sb = null; 
+                _audioPlayer.Stop();
+                EndButtonClicked?.Invoke(this, EventArgs.Empty); 
+            };
             SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
             _sb.Begin(this, true);
         }
@@ -385,12 +416,14 @@ namespace HeThongPhat
             if (!_isPaused)
             {
                 _sb.Pause(this);
+                _audioPlayer.Pause();
                 _isPaused = true;
                 SetStatus("TẠM DỪNG", Color.FromRgb(255, 193, 7));
             }
             else
             {
                 _sb.Resume(this);
+                _audioPlayer.Play();
                 _isPaused = false;
                 SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
             }
@@ -403,6 +436,7 @@ namespace HeThongPhat
                 _sb.Stop(this);
                 _sb = null;
             }
+            _audioPlayer.Stop();
             _isPaused = false;
             ResetAll();
             Window.GetWindow(this)?.Close();

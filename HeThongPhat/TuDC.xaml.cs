@@ -24,6 +24,7 @@ namespace HeThongPhat
         public event EventHandler EndButtonClicked;
         private Storyboard _sb;
         private bool _isPaused;
+        private MediaPlayer _audioPlayer = new MediaPlayer();
 
         private enum CabinetState { Ready, Charging, Triggering, Discharging, Completed }
         private CabinetState _currentState = CabinetState.Ready;
@@ -32,6 +33,20 @@ namespace HeThongPhat
         {
             InitializeComponent();
             ResetAll();
+            InitializeAudio();
+        }
+
+        private void InitializeAudio()
+        {
+            try
+            {
+                string audioPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources/mp3/TuDC.MP3");
+                if (System.IO.File.Exists(audioPath))
+                {
+                    _audioPlayer.Open(new Uri(audioPath));
+                }
+            }
+            catch { }
         }
 
         private Dictionary<string, Path> _activePaths = new Dictionary<string, Path>();
@@ -244,10 +259,19 @@ namespace HeThongPhat
         // ================================================================== //
         private void btnStart_Click(object sender, RoutedEventArgs e)
         {
-            if (_sb != null && _isPaused) { _sb.Resume(this); _isPaused = false; return; }
+            if (_sb != null && _isPaused) 
+            { 
+                _sb.Resume(this); 
+                _audioPlayer.Play();
+                _isPaused = false; 
+                return; 
+            }
             if (_sb != null && !_isPaused) return;
 
             ResetAll();
+            _audioPlayer.Stop();
+            _audioPlayer.Play();
+
             _sb = new Storyboard();
             _isPaused = false;
 
@@ -363,6 +387,7 @@ namespace HeThongPhat
             {
                 SetStatus("COMPLETED", Color.FromRgb(0, 191, 255));
                 _sb = null;
+                _audioPlayer.Stop();
                 EndButtonClicked?.Invoke(this, EventArgs.Empty);
             };
 
@@ -396,12 +421,14 @@ namespace HeThongPhat
             if (!_isPaused)
             {
                 _sb.Pause(this);
+                _audioPlayer.Pause();
                 _isPaused = true;
                 SetStatus("SYSTEM PAUSED", Color.FromRgb(253, 126, 20));
             }
             else
             {
                 _sb.Resume(this);
+                _audioPlayer.Play();
                 _isPaused = false;
                 UpdateStatusByState();
             }
@@ -409,6 +436,7 @@ namespace HeThongPhat
 
         private void btnStop_Click(object sender, RoutedEventArgs e)
         {
+            _audioPlayer.Stop();
             ResetAll();
             Window.GetWindow(this)?.Close();
         }

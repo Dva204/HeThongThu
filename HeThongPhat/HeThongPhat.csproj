@@ -29,6 +29,9 @@
     <None Remove="Resources\BaiGiang\BaiGiang1.pdf" />
     <None Remove="Resources\BaiGiang\BaiGiang2.pdf" />
     <None Remove="Resources\GiaoTrinh\GiaoTrinh1.pdf" />
+    <None Remove="Resources\mp3\TuDC.MP3" />
+    <None Remove="Resources\mp3\TuKDSB.MP3" />
+    <None Remove="Resources\mp3\TuTTH.MP3" />
     <None Remove="Resources\tracnghiem.docx" />
     <None Remove="Resources\Video\Video1.mp4" />
     <None Remove="Resources\Video\Video2.mp4" />
@@ -46,6 +49,15 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\GiaoTrinh\GiaoTrinh1.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\mp3\TuDC.MP3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\mp3\TuKDSB.MP3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\mp3\TuTTH.MP3">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\tracnghiem.docx">

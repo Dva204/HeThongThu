@@ -11,7 +11,7 @@
     <UserControl.Resources>
         <Geometry x:Key="PulseShape">M -10,0 L -5,0 L 0,-15 L 5,15 L 10,0 L 15,0</Geometry>
         <Geometry x:Key="LongPulseShape">M -30,0 L -25,0 L -20,-15 L -15,15 L -10,-15 L -5,15 L 0,-15 L 5,15 L 10,0 L 15,0</Geometry>
-        <Geometry x:Key="SquarePulseVertical">M 0,-15 V -7 H 14 V 7 H 0 V 15</Geometry>
+        <Geometry x:Key="SquarePulseVertical">M -20,0 L -10,0 L -10,-15 L 10,-15 L 10,0 L 20,0</Geometry>
 
         <Style x:Key="ModernButton" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
@@ -147,7 +147,7 @@
 
                     <Path x:Name="path_K3_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 402,535 H 625" Opacity="0.3"/>
                     <Path x:Name="path_K3_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,535 H 734" Opacity="0.3"/>
-                    
+
                     <Path x:Name="path_K4_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 402,700 H 625" Opacity="0.3"/>
                     <Path x:Name="path_K4_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,700 H 734" Opacity="0.3"/>
 
@@ -417,7 +417,7 @@
                             <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
                         </Rectangle.Effect>
                     </Rectangle>
-                    <Rectangle x:Name="light_Khoi_BienDoi354" Fill="#5527FF00" Opacity="0" Height="71" Width="73" Canvas.Left="119.103" Canvas.Top="271.331" HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <Rectangle x:Name="light_Khoi_BienDoi354" Fill="#5527FF00" Opacity="0" Height="75" Width="74" Canvas.Left="119.103" Canvas.Top="268.75" HorizontalAlignment="Left" VerticalAlignment="Center">
                         <Rectangle.Effect>
                             <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
                         </Rectangle.Effect>

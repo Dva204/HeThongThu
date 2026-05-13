@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -12,6 +12,7 @@ namespace HeThongPhat
         public event EventHandler EndButtonClicked;
         private Storyboard _sb;
         private bool _isPaused;
+        private MediaPlayer _audioPlayer = new MediaPlayer();
 
         // ═══════════════════════════════════════════════════════
         //  CONSTRUCTOR
@@ -20,6 +21,20 @@ namespace HeThongPhat
         {
             InitializeComponent();
             ResetAll();
+            InitializeAudio();
+        }
+
+        private void InitializeAudio()
+        {
+            try
+            {
+                string audioPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources/mp3/TuKDCS.MP3");
+                if (System.IO.File.Exists(audioPath))
+                {
+                    _audioPlayer.Open(new Uri(audioPath));
+                }
+            }
+            catch { }
         }
 
         // ═══════════════════════════════════════════════════════
@@ -164,16 +179,17 @@ namespace HeThongPhat
             if (_sb != null && _isPaused)
             {
                 _sb.Resume(this);
+                _audioPlayer.Play();
                 _isPaused = false;
                 SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
                 return;
             }
-
-            // Không làm gì nếu đang chạy
             if (_sb != null && !_isPaused) return;
 
             // Reset rồi khởi tạo storyboard mới
             ResetAll();
+            _audioPlayer.Stop();
+            _audioPlayer.Play();
             _sb       = new Storyboard();
             _isPaused = false;
 
@@ -215,6 +231,7 @@ namespace HeThongPhat
         {
             SetStatus("HOÀN THÀNH", Color.FromRgb(0, 191, 255));
             _sb = null;
+            _audioPlayer.Stop();
             EndButtonClicked?.Invoke(this, EventArgs.Empty);
         }
 
@@ -228,12 +245,14 @@ namespace HeThongPhat
             if (!_isPaused)
             {
                 _sb.Pause(this);
+                _audioPlayer.Pause();
                 _isPaused = true;
                 SetStatus("TẠM DỪNG", Color.FromRgb(253, 126, 20));
             }
             else
             {
                 _sb.Resume(this);
+                _audioPlayer.Play();
                 _isPaused = false;
                 SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
             }
@@ -250,7 +269,7 @@ namespace HeThongPhat
                 _sb.Stop(this);
                 _sb = null;
             }
-
+            _audioPlayer.Stop();
             _isPaused = false;
             ResetAll();
 

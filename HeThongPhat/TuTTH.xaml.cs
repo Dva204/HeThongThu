@@ -12,11 +12,26 @@ namespace HeThongPhat
         public event EventHandler EndButtonClicked;
         private Storyboard _sb;
         private bool _isPaused;
+        private MediaPlayer _audioPlayer = new MediaPlayer();
 
         public TuTTH()
         {
             InitializeComponent();
             ResetAll();
+            InitializeAudio();
+        }
+
+        private void InitializeAudio()
+        {
+            try
+            {
+                string audioPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources/mp3/TuTTH.MP3");
+                if (System.IO.File.Exists(audioPath))
+                {
+                    _audioPlayer.Open(new Uri(audioPath));
+                }
+            }
+            catch { }
         }
 
         private void SetStatus(string text, Color color)
@@ -73,7 +88,8 @@ namespace HeThongPhat
             Path       pulse,
             Path       linePath,
             double     startTime,
-            double     duration)
+            double     duration,
+            bool       rotate = true)
         {
             var route = PathGeometry.CreateFromGeometry(linePath.Data);
 
@@ -96,7 +112,7 @@ namespace HeThongPhat
                 PathGeometry          = route,
                 Duration              = TimeSpan.FromSeconds(duration),
                 BeginTime             = TimeSpan.FromSeconds(startTime),
-                DoesRotateWithTangent = true,
+                DoesRotateWithTangent = rotate,
                 AccelerationRatio     = 0,
                 DecelerationRatio     = 0
             };
@@ -149,6 +165,7 @@ namespace HeThongPhat
             if (_sb != null && _isPaused)
             {
                 _sb.Resume(this);
+                _audioPlayer.Play();
                 _isPaused = false;
                 SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
                 return;
@@ -157,6 +174,8 @@ namespace HeThongPhat
             if (_sb != null && !_isPaused) return;
 
             ResetAll();
+            _audioPlayer.Stop();
+            _audioPlayer.Play();
             _sb       = new Storyboard();
             _isPaused = false;
             double time = 0;
@@ -165,10 +184,10 @@ namespace HeThongPhat
             // (1) Simultaneous Deep Blue Paths (path_365yy02_to_pk1 to pk4) - Sequential Finish
             // ===================================================================================
             // All start together, but complete in order 1,2,3,4
-            AddPulseAnimation(_sb, nhipTim_PhanKenh1, path_365yy02_to_pk1, time, 3.0);
-            AddPulseAnimation(_sb, nhipTim_PhanKenh2, path_365yy02_to_pk2, time, 4.0);
-            AddPulseAnimation(_sb, nhipTim_PhanKenh3, path_365yy02_to_pk3, time, 5.0);
-            AddPulseAnimation(_sb, nhipTim_PhanKenh4, path_365yy02_to_pk4, time, 6.0);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh1, path_365yy02_to_pk1, time, 3.0, false);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh2, path_365yy02_to_pk2, time, 4.0, false);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh3, path_365yy02_to_pk3, time, 5.0, false);
+            AddPulseAnimation(_sb, nhipTim_PhanKenh4, path_365yy02_to_pk4, time, 6.0, false);
             
             time += 6.0; // Phase 2 starts when the last path (PK4) completes
 
@@ -317,6 +336,7 @@ namespace HeThongPhat
         {
             SetStatus("HOÀN THÀNH", Color.FromRgb(0, 191, 255));
             _sb = null;
+            _audioPlayer.Stop();
             EndButtonClicked?.Invoke(this, EventArgs.Empty);
         }
 
@@ -327,12 +347,14 @@ namespace HeThongPhat
             if (!_isPaused)
             {
                 _sb.Pause(this);
+                _audioPlayer.Pause();
                 _isPaused = true;
                 SetStatus("TẠM DỪNG", Color.FromRgb(253, 126, 20));
             }
             else
             {
                 _sb.Resume(this);
+                _audioPlayer.Play();
                 _isPaused = false;
                 SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
             }
@@ -347,6 +369,7 @@ namespace HeThongPhat
                 _sb = null;
             }
 
+            _audioPlayer.Stop();
             _isPaused = false;
             ResetAll();
 
