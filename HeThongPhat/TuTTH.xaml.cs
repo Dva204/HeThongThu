@@ -327,8 +327,15 @@ namespace HeThongPhat
             // ===================================================================================
             time += 1.0;
             AddPulseAnimation(_sb, nhipTim_Yellow, path_out_end, time, 10.0);
-            time += 30.0;
 
+            // Thêm hiệu ứng chờ ảo 35 giây để chạy hết nhạc mp3 trước khi kết thúc
+            var delayEnd = new DoubleAnimation(0, 0, TimeSpan.FromSeconds(0.1)) 
+            { 
+                BeginTime = TimeSpan.FromSeconds(time + 10.0 + 35.0) 
+            };
+            Storyboard.SetTarget(delayEnd, nhipTim_Yellow);
+            Storyboard.SetTargetProperty(delayEnd, new PropertyPath("Opacity"));
+            _sb.Children.Add(delayEnd);
             _sb.Completed += OnStoryboardCompleted;
             SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
             _sb.Begin(this, true);

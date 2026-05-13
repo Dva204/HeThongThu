@@ -264,78 +264,109 @@ namespace HeThongPhat
             _audioPlayer.Play();
             _sb = new Storyboard();
             _isPaused = false;
+            double time = 0;
 
+            time += 5.2; // Stop 5.2s
             // DC Flows
-            AddFlowAnimation(_sb, path_to_A2, 0, 2.0);
-            AddLightAnimation(_sb, 2.0, light_A2);
-            AddFlowAnimation(_sb, path_A2_K3, 2.0, 3.0);
-            AddLightAnimation(_sb, 5.0, light_K3);
-            AddFlowAnimation(_sb, path_K3_M11, 5.0, 2.0);
-            AddLightAnimation(_sb, 7.0, light_M11);
-            AddFlowAnimation(_sb, path_M11_A11, 7.0, 3.0);
 
-            AddFlowAnimation(_sb, path_to_A8, 0, 2.0);
-            AddLightAnimation(_sb, 2.0, light_A8);
-            AddFlowAnimation(_sb, path_A8_K3, 2.0, 3.0);
-            AddFlowAnimation(_sb, path_K3_A11, 5.0, 3.0);
+            //Phase 1 : 15s
+            AddFlowAnimation(_sb, path_to_A2, time, 15.0);
+            AddLightAnimation(_sb, time + 15.0, light_A2);
 
-            // Logic 1: Branching from junction to A9 and A13
-            AddFlowAnimation(_sb, path_to_A13_A9, 0, 3.0);
-            AddFlowAnimation(_sb, path_to_A9, 3.0, 1.0);
-            AddFlowAnimation(_sb, path_to_A13, 3.0, 1.0);
-            AddLightAnimation(_sb, 4.0, light_A9);
-            AddLightAnimation(_sb, 4.0, light_A13);
 
-            AddFlowAnimation(_sb, path_to_A8_27V, 0, 2.0);
-            AddFlowAnimation(_sb, path_A8_A1, 2.0, 3.0);
-            AddLightAnimation(_sb, 5.0, light_A1);
-            AddFlowAnimation(_sb, path_A1_150V, 5.0, 4.0);
+            AddFlowAnimation(_sb, path_to_A8, time, 15.0);
+            AddFlowAnimation(_sb, path_to_A8_27V, time, 15.0);
+            AddLightAnimation(_sb, time + 15.0, light_A8);
 
-            AddFlowAnimation(_sb, path_A8_Junction_A6, 2.4, 2.4);
-            AddLightAnimation(_sb, 4.8, light_A6);
-            AddFlowAnimation(_sb, path_A6_48V, 4.8, 4.0);
-            AddFlowAnimation(_sb, path_A6_Tao12V, 4.8, 2.0);
-            AddLightAnimation(_sb, 6.8, light_Tao12V);
-            AddFlowAnimation(_sb, path_Tao12V_A11, 6.8, 3.0);
+            AddFlowAnimation(_sb, path_to_A13_A9, time, 10.0);
+            AddFlowAnimation(_sb, path_to_A9, time + 10, 5);
+            AddFlowAnimation(_sb, path_to_A13, time + 10, 5);
+            AddLightAnimation(_sb, time + 15, light_A9);
+            AddLightAnimation(_sb, time + 15, light_A13);
 
-            // Logic 2: A6 to K3 simultaneous with A8_K3 and A2_K3
-            AddFlowAnimation(_sb, path_A6_K3, 2.0, 3.0);
 
-            // RF Flows (Logic 3: Heartbeat animation)
-            double rfStart = 10.0;
-            AddPulseAnimation(_sb, nhipTim_RF_Main, path_132, rfStart, 3.0);
-            AddLabelAnimation(_sb, txt_f17, path_132, rfStart, 3.0);
-            AddLightAnimation(_sb, rfStart + 3.0, light_A11);
+            //Phase 2 : 28s
+            time += 15.2;
+            AddFlowAnimation(_sb, path_A2_K3, time, 13.0);
+            AddLightAnimation(_sb, time + 13, light_K3);
+
+            AddFlowAnimation(_sb, path_A8_A1, time, 6.0);
+            AddLightAnimation(_sb, time + 6, light_A1);
+            AddFlowAnimation(_sb, path_A8_Junction_A6, time + 2, 4);
+            AddLightAnimation(_sb, time + 6, light_A6);
+
+            AddFlowAnimation(_sb, path_A8_K3, time, 13.0);
+            AddFlowAnimation(_sb, path_A6_K3, time + 6, 7.0);
+
+            //Phase 3 : to M11 - A11 - 37s
+            time += 12.2;
+            AddFlowAnimation(_sb, path_K3_M11, time, 20.0);
+            AddLightAnimation(_sb, time + 20, light_M11);
+            AddFlowAnimation(_sb, path_M11_A11, time + 20, 17.0);
+
+            AddFlowAnimation(_sb, path_K3_A11, time , 37.0);
+
+            AddFlowAnimation(_sb, path_A1_150V, time , 37.0);
+            AddFlowAnimation(_sb, path_A6_48V, time , 37.0);
+
+            AddFlowAnimation(_sb, path_A6_Tao12V, time, 10.0);
+            AddLightAnimation(_sb, time + 10, light_Tao12V);
+            AddFlowAnimation(_sb, path_Tao12V_A11, time + 10, 27.0);
+
+            // Dừng 3s
+            time += 40;
+            //Phase 4 : 
+            double rfStart = time;
+
+            // 132 to A11 : 7s
+
+            AddPulseAnimation(_sb, nhipTim_RF_Main, path_132, rfStart, 7.0);
+            AddLabelAnimation(_sb, txt_f17, path_132, rfStart, 7.0);
+            AddLightAnimation(_sb, rfStart + 7.0, light_A11);
+
+            //Dừng hình : 94s
+            time += 102;
+
+            rfStart = time;
+            // to A12 -> W1 -> W2 : 16s
             
-            AddPulseAnimation(_sb, nhipTim_RF_Main, path_A11_A12, rfStart + 3.0, 2.0);
-            AddLabelAnimation(_sb, txt_f17, path_A11_A12, rfStart + 3.0, 2.0);
+            AddPulseAnimation(_sb, nhipTim_RF_Main, path_A11_A12, rfStart, 5.0);
+            AddLabelAnimation(_sb, txt_f17, path_A11_A12, rfStart, 5.0);
             AddLightAnimation(_sb, rfStart + 5.0, light_A12);
             
-            AddPulseAnimation(_sb, nhipTim_RF_Main, path_A12_W1, rfStart + 5.0, 2.0);
-            AddLabelAnimation(_sb, txt_f17, path_A12_W1, rfStart + 5.0, 2.0);
-            AddLightAnimation(_sb, rfStart + 7.0, light_W1);
+            AddPulseAnimation(_sb, nhipTim_RF_Main, path_A12_W1, rfStart + 5.0, 5.0);
+            AddLabelAnimation(_sb, txt_f17, path_A12_W1, rfStart + 5.0, 5.0);
+            AddLightAnimation(_sb, rfStart + 9.0, light_W1);
+            rfStart += 9;
+            // W1 -> W2 : 5s
+            AddPulseAnimation(_sb, nhipTim_RF_Main, path_W1_W2, rfStart, 5.0);
+            AddLabelAnimation(_sb, txt_f17, path_W1_W2, rfStart, 5.0);
+            AddLightAnimation(_sb, rfStart + 5.0, light_W2);
             
-            AddPulseAnimation(_sb, nhipTim_RF_Main, path_W1_W2, rfStart + 7.0, 3.0);
-            AddLabelAnimation(_sb, txt_f17, path_W1_W2, rfStart + 7.0, 3.0);
-            AddLightAnimation(_sb, rfStart + 10.0, light_W2);
-            
-            AddPulseAnimation(_sb, nhipTim_RF_Main, path_W2_W4, rfStart + 10.0, 3.0);
-            AddLabelAnimation(_sb, txt_f17, path_W2_W4, rfStart + 10.0, 3.0);
-            AddLightAnimation(_sb, rfStart + 13.0, light_W4);
+            //Đến W4 : 4s
+            rfStart += 5;
+            AddPulseAnimation(_sb, nhipTim_RF_Main, path_W2_W4, rfStart, 4.0);
+            AddLabelAnimation(_sb, txt_f17, path_W2_W4, rfStart, 4.0);
+            AddLightAnimation(_sb, rfStart + 4.0, light_W4);
 
+            rfStart += 4;
+            //Còn lại : 42s
+            AddPulseAnimation(_sb, nhipTim_RF_130, path_130, rfStart,42.0);
+            AddLabelAnimation(_sb, txt_f17, path_130, rfStart, 42.0);
+            
+            AddPulseAnimation(_sb, nhipTim_RF_W3, path_W4_W3, rfStart, 20.0);
+            AddLightAnimation(_sb, rfStart + 20.0, light_W3);
+            
+            AddPulseAnimation(_sb, nhipTim_RF_188, path_W4_194AB02, rfStart, 20.0);
+            AddLightAnimation(_sb, rfStart + 20.0, light_194B02);
             // Simultaneous branching at W4
-            AddPulseAnimation(_sb, nhipTim_RF_130, path_130, rfStart + 13.0, 3.0);
-            AddLabelAnimation(_sb, txt_f17, path_130, rfStart + 13.0, 3.0);
+            AddPulseAnimation(_sb, nhipTim_RF_188, path_188, rfStart + 20.0, 17.0);
+            AddLightAnimation(_sb, rfStart + 37.0, light_188);
+            AddPulseAnimation(_sb, nhipTim_188_end, path_188_end, rfStart + 37.0, 20.0);
             
-            AddPulseAnimation(_sb, nhipTim_RF_W3, path_W4_W3, rfStart + 13.0, 3.0);
-            AddLightAnimation(_sb, rfStart + 16.0, light_W3);
             
-            AddPulseAnimation(_sb, nhipTim_RF_188, path_W4_194AB02, rfStart + 13.0, 3.0);
-            AddLightAnimation(_sb, rfStart + 16.0, light_194B02);
             
-            AddPulseAnimation(_sb, nhipTim_RF_188, path_188, rfStart + 16.0, 2.0);
-            AddLightAnimation(_sb, rfStart + 18.0, light_188);
-            AddPulseAnimation(_sb, nhipTim_188_end, path_188_end, rfStart + 18.0, 1.0);
+            
 
             _sb.Completed += (s, ev) => {
                 SetStatus("HOÀN THÀNH", Color.FromRgb(0, 191, 255));
