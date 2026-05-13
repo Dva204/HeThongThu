@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -259,12 +259,12 @@ namespace HeThongPhat
         // ================================================================== //
         private void btnStart_Click(object sender, RoutedEventArgs e)
         {
-            if (_sb != null && _isPaused) 
-            { 
-                _sb.Resume(this); 
+            if (_sb != null && _isPaused)
+            {
+                _sb.Resume(this);
                 _audioPlayer.Play();
-                _isPaused = false; 
-                return; 
+                _isPaused = false;
+                return;
             }
             if (_sb != null && !_isPaused) return;
 
@@ -275,112 +275,140 @@ namespace HeThongPhat
             _sb = new Storyboard();
             _isPaused = false;
 
-            double time = 0;
-            double durationFactor = 2.0; // Increase this to slow down the simulation
             Brush red = Brushes.Red;
             Brush blue = Brushes.DeepSkyBlue;
             Brush yellow = Brushes.Yellow;
+            Brush green = Brushes.LimeGreen;
 
             // ============================================================
             // PHASE 1 – High Voltage +3,5kV  (red)
+            // 2s → 10s: 3,5kV supply → DP1 → DP2
             // ============================================================
 
-            // 3,5kV supply → DP1
-            AddFlowAnimation(_sb, path_3_5kV, time, 1.5 * durationFactor, red, lbl_3_5kV);
-            time += 1.5 * durationFactor;
-            AddLightAnimation(_sb, time, light_DP1, durationFactor);
+            double phase1Start = 2.0;
 
-            // DP1 → DP2
-            AddFlowAnimation(_sb, path_DP1_DP2, time, 1.5 * durationFactor, red, lbl_3_5kV);
-            time += 1.5 * durationFactor;
-            AddLightAnimation(_sb, time, light_DP2, durationFactor);
+            // 3,5kV → DP1: 2s→5.33s (~3.33s)
+            AddFlowAnimation(_sb, path_3_5kV, phase1Start, 2.67, red, lbl_3_5kV);
+            AddLightAnimation(_sb, phase1Start + 2.67, light_DP1, 1.0);
 
-            double phase1BranchTime = time;
+            // DP1 → DP2: 5.33s→10s (~4.67s) - bắt đầu ngay sau DP1
+            AddFlowAnimation(_sb, path_DP1_DP2, phase1Start + 2.67, 4.0, red, lbl_3_5kV);
+            AddLightAnimation(_sb, phase1Start + 2.67 + 4.0, light_DP2, 1.0);
 
-            // Branch A: DP2 → Diode  (own label instance)
-            AddFlowAnimation(_sb, path_DP2_Diot, phase1BranchTime, 2.0 * durationFactor, red, lbl_3_5kV_Diot);
-            AddLightAnimation(_sb, phase1BranchTime + 2.0 * durationFactor, light_Diot, durationFactor);
+            // DP2 sáng tại t=9.67s ≈ 10s
 
-            // Branch B: DP2 trunk down to K junction
-            AddFlowAnimation(_sb, path_DP2_K, phase1BranchTime, 1.5 * durationFactor, red, lbl_3_5kV);
-            double kStartTime = phase1BranchTime + 1.5 * durationFactor;
+            // ============================================================
+            // 10s → 15s (5s): Branch A + Branch B + K sub-branches (song song)
+            // ============================================================
 
-            // K sub-branches – each gets its own label so they can run in parallel
-            AddFlowAnimation(_sb, path_DP2_K2, kStartTime, 1.0 * durationFactor, red, lbl_3_5kV_K2);
-            AddFlowAnimation(_sb, path_DP2_K3, kStartTime, 1.0 * durationFactor, red, lbl_3_5kV_K3);
-            AddFlowAnimation(_sb, path_DP2_K4, kStartTime, 1.0 * durationFactor, red, lbl_3_5kV_K4);
-            AddLightAnimation(_sb, kStartTime + 1.0 * durationFactor, light_K2, durationFactor);
-            AddLightAnimation(_sb, kStartTime + 1.0 * durationFactor, light_K3, durationFactor);
-            AddLightAnimation(_sb, kStartTime + 1.0 * durationFactor, light_K4, durationFactor);
+            double phase1BranchTime = 10.0;
 
-            time = phase1BranchTime + 2.5 * durationFactor;
+            // Branch A: DP2 → Diode (2.5s)
+            AddFlowAnimation(_sb, path_DP2_Diot, phase1BranchTime, 2.5, red, lbl_3_5kV_Diot);
+            AddLightAnimation(_sb, phase1BranchTime + 2.5, light_Diot, 1.0);
+
+            // Branch B: DP2 → K junction (2.0s)
+            AddFlowAnimation(_sb, path_DP2_K, phase1BranchTime, 2.0, red, lbl_3_5kV);
+
+            // K sub-branches song song (bắt đầu t=12s, kết thúc t=15s → 3s)
+            double kStartTime = phase1BranchTime + 2.0; // 12s
+            AddFlowAnimation(_sb, path_DP2_K2, kStartTime, 3.0, red, lbl_3_5kV_K2);
+            AddFlowAnimation(_sb, path_DP2_K3, kStartTime, 3.0, red, lbl_3_5kV_K3);
+            AddFlowAnimation(_sb, path_DP2_K4, kStartTime, 3.0, red, lbl_3_5kV_K4);
+            AddLightAnimation(_sb, kStartTime + 3.0, light_K2, 1.0);
+            AddLightAnimation(_sb, kStartTime + 3.0, light_K3, 1.0);
+            AddLightAnimation(_sb, kStartTime + 3.0, light_K4, 1.0);
+
+            // ============================================================
+            // 15s → 53s: Dừng hình (không có animation)
+            // ============================================================
 
             // ============================================================
             // PHASE 2 – Rectified 7 kV  (red + symbol)
+            // 53s → 63s (10s)
             // ============================================================
 
-            // Diode → TruNang  (shared lbl_7kV is free now)
-            AddFlowAnimation(_sb, path_Diot_TruNang, time, 1.5 * durationFactor, red, lbl_7kV);
-            AddFlowAnimation(_sb, path_nap, time, 1.5 * durationFactor, red);
-            time += 1.5 * durationFactor;
-            AddLightAnimation(_sb, time, light_TruNang, durationFactor);
+            double phase2Start = 53.0;
 
-            double phase2StartTime = time;
+            // Diode → TruNang (4s)
+            AddFlowAnimation(_sb, path_Diot_TruNang, phase2Start, 4.0, red, lbl_7kV);
+            AddFlowAnimation(_sb, path_nap, phase2Start, 4.0, red);
+            AddLightAnimation(_sb, phase2Start + 4.0, light_TruNang, 1.0);
 
-            // TruNang → 253 node (part_253)
-            AddFlowAnimation(_sb, path_part_253, phase2StartTime, 1.5 * durationFactor, red, lbl_7kV, false);
+            double phase2NodeTime = phase2Start + 4.0; // 57s
 
-            // K2, K3, K4 → 253 node – each own label
-            AddFlowAnimation(_sb, path_K2_253, phase2StartTime, 2.0 * durationFactor, red, lbl_7kV_K2, false);
-            AddFlowAnimation(_sb, path_K3_253, phase2StartTime, 2.0 * durationFactor, red, lbl_7kV_K3, false);
-            AddFlowAnimation(_sb, path_K4_253, phase2StartTime, 2.0 * durationFactor, red, lbl_7kV_K4, false);
+            // TruNang → 253 node (3s)
+            AddFlowAnimation(_sb, path_part_253, phase2NodeTime, 3.0, red, lbl_7kV, false);
 
-            double end253Time = phase2StartTime + 2.0 * durationFactor;
+            // K2, K3, K4 → 253 node song song (6s, kết thúc 63s)
+            AddFlowAnimation(_sb, path_K2_253, phase2NodeTime, 6.0, red, lbl_7kV_K2, false);
+            AddFlowAnimation(_sb, path_K3_253, phase2NodeTime, 6.0, red, lbl_7kV_K3, false);
+            AddFlowAnimation(_sb, path_K4_253, phase2NodeTime, 6.0, red, lbl_7kV_K4, false);
 
-            // 253 output to load
-            AddFlowAnimation(_sb, path_253_end, end253Time, 1.5 * durationFactor, red, lbl_7kV_end);
+            double end253Time = phase2NodeTime + 6.0; // 63s
 
-            time = end253Time + 1.5 * durationFactor;
+            // 253 → load (kết thúc đúng 63s, không thêm thời gian vì đây là điểm cuối phase)
+            // Để animation chạy đến 63s, path_253_end chạy 1s cuối
+            AddFlowAnimation(_sb, path_253_end, end253Time - 0.3, 1.0, red, lbl_7kV_end);
+
+            // ============================================================
+            // 63s → 83s: Dừng hình
+            // ============================================================
 
             // ============================================================
             // PHASE 3 – Trigger signal 7 V  (blue + symbol)
+            // 83s → 104s (21s)
             // ============================================================
 
-            // 24/45 supply → Y2
-            AddFlowAnimation(_sb, path_24_45, time, 1.5 * durationFactor, blue, lbl_7V);
-            time += 1.5 * durationFactor;
-            AddLightAnimation(_sb, time, light_Y2, durationFactor);
+            double phase3Start = 83.0;
 
-            double phase3BranchTime = time;
+            // 24/45 → Y2 (7s)
+            AddFlowAnimation(_sb, path_24_45, phase3Start, 7.0, blue, lbl_7V);
+            AddLightAnimation(_sb, phase3Start + 7.0, light_Y2, 1.0);
 
-            // Y2 → Tiratron
-            AddFlowAnimation(_sb, path_Y2_Tiratron, phase3BranchTime, 2.0 * durationFactor, blue, lbl_7V_Tiratron);
-            AddLightAnimation(_sb, phase3BranchTime + 2.0 * durationFactor, light_Tiratron, durationFactor);
+            double phase3BranchTime = phase3Start + 7.0; // 90s
 
-            // Y2 → K2, K3, K4 – each own label
-            AddFlowAnimation(_sb, path_Y2_K2, phase3BranchTime, 1.5 * durationFactor, blue, lbl_7V_K2);
-            AddFlowAnimation(_sb, path_Y2_K3, phase3BranchTime, 1.5 * durationFactor, blue, lbl_7V_K3);
-            AddFlowAnimation(_sb, path_Y2_K4, phase3BranchTime, 1.5 * durationFactor, blue, lbl_7V_K4);
+            // Y2 → Tiratron (14s, kết thúc 104s)
+            AddFlowAnimation(_sb, path_Y2_Tiratron, phase3BranchTime, 14.0, blue, lbl_7V_Tiratron);
+            AddLightAnimation(_sb, phase3BranchTime + 14.0, light_Tiratron, 1.0);
 
-            time = phase3BranchTime + 2.5 * durationFactor;
+            // Y2 → K2, K3, K4 song song (14s)
+            AddFlowAnimation(_sb, path_Y2_K2, phase3BranchTime, 14.0, blue, lbl_7V_K2);
+            AddFlowAnimation(_sb, path_Y2_K3, phase3BranchTime, 14.0, blue, lbl_7V_K3);
+            AddFlowAnimation(_sb, path_Y2_K4, phase3BranchTime, 14.0, blue, lbl_7V_K4);
+
+            // ============================================================
+            // 104s → 110s: Dừng hình
+            // ============================================================
 
             // ============================================================
             // PHASE 4 – Discharge  (yellow)
+            // 110s → 127s (17s)
             // ============================================================
 
-            // 4.1 + pole: TruNang → Tiratron
-            AddFlowAnimation(_sb, path_phong, time, 0.5 * durationFactor, yellow, lbl_Plus);
-            AddFlowAnimation(_sb, path_TruNang_Tiratron, time + 0.5 * durationFactor, 1.0 * durationFactor, yellow, lbl_Plus);
-            AddLightAnimation(_sb, time + 1.5 * durationFactor, light_Tiratron, durationFactor);
+            double phase4Start = 110.0;
 
-            // 4.2 − pole: K-blocks → TruNang – each path gets its own minus label
-            AddFlowAnimation(_sb, path_to_K2, time, 2.0 * durationFactor, yellow, lbl_Minus_K2, false);
-            AddFlowAnimation(_sb, path_to_K3, time, 2.0 * durationFactor, yellow, lbl_Minus_K3, false);
-            AddFlowAnimation(_sb, path_to_K4, time, 2.0 * durationFactor, yellow, lbl_Minus_K4, false);
+            // 4.1 + pole: TruNang → Tiratron (8s)
+            AddFlowAnimation(_sb, path_phong, phase4Start, 3.0, yellow, lbl_Plus);
+            AddFlowAnimation(_sb, path_TruNang_Tiratron, phase4Start + 3.0, 5.0, yellow, lbl_Plus);
+            AddLightAnimation(_sb, phase4Start + 8.0, light_Tiratron, 1.0);
 
-            double minusReturnTime = time + 2.0 * durationFactor;
-            AddFlowAnimation(_sb, path_to_TruNang, minusReturnTime, 1.5 * durationFactor, yellow, lbl_Minus);
-            AddLightAnimation(_sb, minusReturnTime + 1.5 * durationFactor, light_TruNang, durationFactor);
+            // 4.2 − pole: K-blocks (song song, 9s)
+            AddFlowAnimation(_sb, path_to_K2, phase4Start, 9.0, yellow, lbl_Minus_K2, false);
+            AddFlowAnimation(_sb, path_to_K3, phase4Start, 9.0, yellow, lbl_Minus_K3, false);
+            AddFlowAnimation(_sb, path_to_K4, phase4Start, 9.0, yellow, lbl_Minus_K4, false);
+
+            double minusReturnTime = phase4Start + 9.0; // 119s
+                                                        // → TruNang (8s, kết thúc 127s)
+            AddFlowAnimation(_sb, path_to_TruNang, minusReturnTime, 8.0, yellow, lbl_Minus);
+            AddLightAnimation(_sb, minusReturnTime + 8.0, light_TruNang, 1.0);
+
+            /// ============================================================
+            // 127s → 140s (13s): path_25_3 (Green)
+            // ============================================================
+
+            double phase5Start = 127.0;
+            AddFlowAnimation(_sb, path_25_3, phase5Start, 13.0, green);
 
             // ============================================================
             _sb.Completed += (s, ev) =>
