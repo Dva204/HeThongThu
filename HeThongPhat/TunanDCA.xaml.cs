@@ -20,17 +20,24 @@ namespace HeThongPhat
         {
             InitializeComponent();
             ResetAll();
-            InitializeAudio();
         }
 
-        private void InitializeAudio()
+        private void LoadAudioForMode(int mode)
         {
             try
             {
-                string audioPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources/mp3/TunanDCA.MP3");
-                if (System.IO.File.Exists(audioPath))
+                string fileName = "";
+                if (mode == 0) fileName = "TuNDCA50.MP3";
+                else if (mode == 1) fileName = "TuNDCA100.MP3";
+                else if (mode == 2) fileName = "TuNDCA_CY3.MP3";
+
+                if (!string.IsNullOrEmpty(fileName))
                 {
-                    _audioPlayer.Open(new Uri(audioPath));
+                    string audioPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources/mp3", fileName);
+                    if (System.IO.File.Exists(audioPath))
+                    {
+                        _audioPlayer.Open(new Uri(audioPath));
+                    }
                 }
             }
             catch { }
@@ -192,6 +199,9 @@ namespace HeThongPhat
             }
             if (_sb != null && !_isPaused) return;
 
+            int mode = cbMode.SelectedIndex;
+            LoadAudioForMode(mode);
+
             ResetAll();
             _audioPlayer.Stop();
             _audioPlayer.Play();
@@ -199,7 +209,6 @@ namespace HeThongPhat
             _sb = new Storyboard();
             _isPaused = false;
 
-            int mode = cbMode.SelectedIndex;
             switch (mode)
             {
                 case 0: RunMode1(); break;
@@ -237,141 +246,160 @@ namespace HeThongPhat
 
         private void RunType1Flow1()
         {
-            double time = 0;
+            double time = 7.0; // 0s - 7s : Dừng hình
             Brush red = Brushes.Red;
 
-            // Step 1: path_365_y1_y3 -> light_y1_y3
-            AddFlowAnimation(_sb, path_365_y1_y3, time * durationFactor, 1.0 * durationFactor, red);
-            AddLightAnimation(_sb, (time + 1.0) * durationFactor, light_y1_y3);
-            time += 1.2;
-
-            // Step 2: path_365_tp2 -> light_tp2
-            AddFlowAnimation(_sb, path_365_tp2, time * durationFactor, 1.0 * durationFactor, red);
-            AddLightAnimation(_sb, (time + 1.0) * durationFactor, light_tp2);
-            time += 1.2;
-
-            // Step 3: path_to_tp3_tp5 (1.5s)
-            AddFlowAnimation(_sb, path_to_tp3_tp5, time * durationFactor, 1.5 * durationFactor, red);
-            // path_365_y5 starts at intersection (X=218). Dist: 218-80=138. Total: 160. Delay: 1.5 * (138/160) = 1.3s
-            AddFlowAnimation(_sb, path_365_y5, (time + 1.3) * durationFactor, 1.0 * durationFactor, red);
-            AddLightAnimation(_sb, (time + 2.3) * durationFactor, light_y5);
-            AddLightAnimation(_sb, (time + 1.5) * durationFactor, light_tp3_tp5);
-            time += 2.3;
-
-            // Step 4: path_195_y5 -> light_y5
-            AddFlowAnimation(_sb, path_195_y5, time * durationFactor, 1.5 * durationFactor, red);
-            time += 1.5;
-
-            // Step 5: Simultaneous
-            double step5Time = time;
-            // path_tp3_tp5_195 (1.0s) starts first
-            AddFlowAnimation(_sb, path_tp3_tp5_195, step5Time * durationFactor, 1.0 * durationFactor, red);
+            // 7s -> 18s: Step 1: path_365_y1_y3 -> light_y1_y3 and Step 2: path_365_tp2 -> light_tp2
+            AddFlowAnimation(_sb, path_365_y1_y3, time, 11.0, red);
+            AddLightAnimation(_sb, time + 11.0, light_y1_y3);
             
-            // path_tp3_tp5_y5 starts when 195 hits X=180. Delay: (180-112)/198 * 1.0 = 0.34s
-            double y5Delay = 0.34;
-            AddFlowAnimation(_sb, path_tp3_tp5_y5, (step5Time + y5Delay) * durationFactor, 1.0 * durationFactor, red);
-            AddLightAnimation(_sb, (step5Time + y5Delay + 1.0) * durationFactor, light_y5);
+            AddFlowAnimation(_sb, path_365_tp2, time, 11.0, red);
+            AddLightAnimation(_sb, time + 11.0, light_tp2);
             
-            // path_tp3_tp5_cy3 starts when y5 hits Y=473 intersection? No, original prompt said "when y5 starts to run" (or intersection)
-            // matching intersection point on y5: (180,672) to (180,600) = 72 units. Delay: 72/186 * 1.0 = 0.39s from y5 start
-            double cy3Delay = y5Delay + 0.39;
-            AddFlowAnimation(_sb, path_tp3_tp5_cy3, (step5Time + cy3Delay) * durationFactor, 1.2 * durationFactor, red);
-            AddLightAnimation(_sb, (step5Time + cy3Delay + 1.2) * durationFactor, light_cy3);
+            time = 18.0;
+
+            // 18s -> 30s : Step 3 và Step 4
+            // path_to_tp3_tp5 chạy toàn tiến trình 12s
+            AddFlowAnimation(_sb, path_to_tp3_tp5, time, 12.0, red);
+            
+            // path_365_y5 bắt đầu sau 9s (dựa theo tỉ lệ giao nhau tương đối trong vòng 12s)
+            AddFlowAnimation(_sb, path_365_y5, time + 9.0, 4.0, red);
+            AddLightAnimation(_sb, time + 12.0, light_y5);
+            AddLightAnimation(_sb, time + 12.0, light_tp3_tp5);
+            
+            // path_195_y5 -> light_y5
+            AddFlowAnimation(_sb, path_195_y5, time, 12.0, red);
+
+            time = 30.0;
+            // 30s -> 38s : Căn chỉnh giao nhau (base 8s duration)
+            AddFlowAnimation(_sb, path_tp3_tp5_195, time, 8.0, red);
+            
+            // path_tp3_tp5_y5 starts when 195 hits X=180. Delay: (180-112)/198 * 8.0 = 2.75s
+            double y5Delay = 2.75;
+            AddFlowAnimation(_sb, path_tp3_tp5_y5, time + y5Delay, 8.0, red);
+            AddLightAnimation(_sb, time + y5Delay + 8.0, light_y5);
+            
+            // path_tp3_tp5_cy3 starts after y5 intersects. 72/186 * 8.0 = 3.10s
+            double cy3Delay = y5Delay + 3.10;
+            AddFlowAnimation(_sb, path_tp3_tp5_cy3, time + cy3Delay, 8.0, red);
+            AddLightAnimation(_sb, time + cy3Delay + 8.0, light_cy3);
+
+            // 38s -> 1p10s: Dừng hình (Hệ thống không chạy thêm object mới trong khoảng này)
         }
 
         private void RunType1Flow2_TH1()
         {
-            double time = 8.0; 
+            double startTime = 70.0; // Chạy sau khi Flow1 kết thúc (1p10s = 70s)
+            double time = startTime + 12.0; // 0 -> 12s : Dừng hình
             Brush blue = Brushes.DeepSkyBlue;
 
-            // Step 1: path_365yy_cy3 -> light_cy3
-            AddFlowAnimation(_sb, path_365yy_cy3, time * durationFactor, 1.0 * durationFactor, blue);
-            time += 1.0;
-            AddLightAnimation(_sb, time * durationFactor, light_cy3);
+            // 12s -> 19s : Step 1: path_365yy_cy3 -> light_cy3
+            AddFlowAnimation(_sb, path_365yy_cy3, time, 7.0, blue);
+            AddLightAnimation(_sb, time + 7.0, light_cy3);
 
-            // Step 2: cy3 -> 36502 and y5
-            AddFlowAnimation(_sb, path_cy3_36502, time * durationFactor, 1.0 * durationFactor, blue);
-            AddFlowAnimation(_sb, path_cy3_y5, time * durationFactor, 1.2 * durationFactor, blue);
-            AddLightAnimation(_sb, (time + 1.2) * durationFactor, light_y5);
-            time += 1.3; // Sequential step for luong 2
+            time = startTime + 19.0;
+            // 19s -> 29s : Step 2: cy3 -> 36502
+            AddFlowAnimation(_sb, path_cy3_36502, time, 10.0, blue);
 
-            // Step 3: 195_y5 (blue) and r4979_y5
-            AddFlowAnimation(_sb, path_195_y5, time * durationFactor, 1.5 * durationFactor, blue);
-            AddFlowAnimation(_sb, path_r4979_y5, time * durationFactor, 1.5 * durationFactor, blue);
-            AddLightAnimation(_sb, (time + 1.5) * durationFactor, light_y5);
-            time += 1.5;
+            time = startTime + 42.0; // 29s -> 42s : Dừng hình
+            // 42s -> 51s : cy3 -> y5
+            AddFlowAnimation(_sb, path_cy3_y5, time, 9.0, blue);
+            AddLightAnimation(_sb, time + 9.0, light_y5);
 
-            // Step 4: sequence
-            AddFlowAnimation(_sb, path_y5_y1y3, time * durationFactor, 1.2 * durationFactor, blue);
-            time += 1.2;
-            AddLightAnimation(_sb, time * durationFactor, light_y1_y3);
-            AddFlowAnimation(_sb, path_y1_y3_tp1, time * durationFactor, 1.0 * durationFactor, blue);
-            time += 1.0;
-            AddLightAnimation(_sb, time * durationFactor, light_tp1);
-            AddFlowAnimation(_sb, path_tp1_c1_c24, time * durationFactor, 1.0 * durationFactor, blue);
-            time += 1.0;
-            AddLightAnimation(_sb, time * durationFactor, light_c1_c24);
+            time = startTime + 57.0; // 51s -> 57s : Dừng hình
+            // 57s -> 1p11s (71s) : Step 3: 195_y5 (blue) and r4979_y5
+            AddFlowAnimation(_sb, path_195_y5, time, 14.0, blue);
+            AddFlowAnimation(_sb, path_r4979_y5, time, 14.0, blue);
+            AddLightAnimation(_sb, time + 14.0, light_y5);
+
+            time = startTime + 99.0; // 1p11s -> 1p39s (99s) : Dừng hình
+            // 1p39s -> 1p54s (114s) : path_y5_y1y3
+            AddFlowAnimation(_sb, path_y5_y1y3, time, 15.0, blue);
+            AddLightAnimation(_sb, time + 15.0, light_y1_y3);
+
+            time = startTime + 114.0;
+            // 1p54s -> 1p58s (118s) : path_y1_y3_tp1
+            AddFlowAnimation(_sb, path_y1_y3_tp1, time, 4.0, blue);
+            AddLightAnimation(_sb, time + 4.0, light_tp1);
+
+            time = startTime + 118.0;
+            // 1p58s -> 2p4s (124s) : path_tp1_c1_c24
+            AddFlowAnimation(_sb, path_tp1_c1_c24, time, 6.0, blue);
+            AddLightAnimation(_sb, time + 6.0, light_c1_c24);
+
+            time = startTime + 124.0;
+            // 2p4s -> 2p20s (140s) : Đoạn còn lại (tổng 16s chia làm 2 phase)
+            AddFlowAnimation(_sb, path_c1_c24, time, 8.0, blue, false);
             
-            AddFlowAnimation(_sb, path_c1_c24, time * durationFactor, 1.0 * durationFactor, blue, false);
-            AddFlowAnimation(_sb, path_c1_c24_195, (time + 1.0) * durationFactor, 0.8 * durationFactor, blue);
-            AddLightAnimation(_sb, (time + 1.8) * durationFactor, light_195);
-            AddFlowAnimation(_sb, path_c1_c24_pp, (time + 1.0) * durationFactor, 0.8 * durationFactor, blue);
-            AddLightAnimation(_sb, (time + 1.8) * durationFactor, light_pp1_pp2_pp3);
-            AddFlowAnimation(_sb, path_c1_c24_r49_r79, (time + 1.0) * durationFactor, 0.8 * durationFactor, blue);
-            AddLightAnimation(_sb, (time + 1.8) * durationFactor, light_r49_r79);
+            AddFlowAnimation(_sb, path_c1_c24_195, time + 8.0, 8.0, blue);
+            AddLightAnimation(_sb, time + 16.0, light_195);
+            
+            AddFlowAnimation(_sb, path_c1_c24_pp, time + 8.0, 8.0, blue);
+            AddLightAnimation(_sb, time + 16.0, light_pp1_pp2_pp3);
+            
+            AddFlowAnimation(_sb, path_c1_c24_r49_r79, time + 8.0, 8.0, blue);
+            AddLightAnimation(_sb, time + 16.0, light_r49_r79);
         }
 
         private void RunType1Flow2_TH2()
         {
-            double time = 8.0;
+            double startTime = 70.0; // Chạy sau khi Flow1 kết thúc (1p10s = 70s)
+            double time = startTime + 12.0; // 0 -> 12s : Dừng hình
             Brush purple = Brushes.Purple;
             Brush red = Brushes.Red;
 
-            // Step 1 & 2: Purple
-            AddFlowAnimation(_sb, path_365yy_cy3, time * durationFactor, 1.0 * durationFactor, purple);
-            AddLightAnimation(_sb, (time + 1.0) * durationFactor, light_cy3);
-            time += 1.0;
+            // 12s -> 19s : Step 1: path_365yy_cy3 -> light_cy3
+            AddFlowAnimation(_sb, path_365yy_cy3, time, 7.0, purple);
+            AddLightAnimation(_sb, time + 7.0, light_cy3);
 
-            AddFlowAnimation(_sb, path_cy3_36502, time * durationFactor, 1.0 * durationFactor, purple);
-            AddFlowAnimation(_sb, path_cy3_y5, time * durationFactor, 1.2 * durationFactor, purple);
-            AddLightAnimation(_sb, (time + 1.2) * durationFactor, light_y5);
-            time += 1.3; // Sequential step for luong 2
+            time = startTime + 19.0;
+            // 19s -> 29s : Step 2: cy3 -> 36502
+            AddFlowAnimation(_sb, path_cy3_36502, time, 10.0, purple);
 
-            // Step 3: 195_y5 (purple) and path_r4979_y5
-            AddFlowAnimation(_sb, path_195_y5, time * durationFactor, 1.5 * durationFactor, purple);
-            AddFlowAnimation(_sb, path_r4979_y5, time * durationFactor, 1.5 * durationFactor, purple);
-            AddLightAnimation(_sb, (time + 1.5) * durationFactor, light_y5);
-            time += 1.5;
+            time = startTime + 42.0; // 29s -> 42s : Dừng hình
+            // 42s -> 51s : cy3 -> y5
+            AddFlowAnimation(_sb, path_cy3_y5, time, 9.0, purple);
+            AddLightAnimation(_sb, time + 9.0, light_y5);
 
-            // Step 4: Purple y5_y1y3
-            AddFlowAnimation(_sb, path_y5_y1y3, time * durationFactor, 1.2 * durationFactor, purple);
-            time += 1.2;
+            time = startTime + 57.0; // 51s -> 57s : Dừng hình
+            // 57s -> 1p11s (71s) : Step 3: 195_y5 and path_r4979_y5
+            AddFlowAnimation(_sb, path_195_y5, time, 14.0, purple);
+            AddFlowAnimation(_sb, path_r4979_y5, time, 14.0, purple);
+            AddLightAnimation(_sb, time + 14.0, light_y5);
 
-            // Step 5: Red paths
-            double step5Time = time;
-            AddFlowAnimation(_sb, path_365_y1_y3, step5Time * durationFactor, 1.0 * durationFactor, red);
-            AddLightAnimation(_sb, (step5Time + 1.0) * durationFactor, light_y1_y3);
-            AddFlowAnimation(_sb, path_365_tp2, step5Time * durationFactor, 1.0 * durationFactor, red);
-            AddLightAnimation(_sb, (step5Time + 1.0) * durationFactor, light_tp2);
+            time = startTime + 99.0; // 1p11s -> 1p39s (99s): Dừng hình
+            // 1p39s -> 1p54s (114s) : path_y5_y1y3
+            AddFlowAnimation(_sb, path_y5_y1y3, time, 15.0, purple);
 
-            // Step 6: Mixed
-            AddFlowAnimation(_sb, path_tp2_tp1, (step5Time + 1.0) * durationFactor, 1.0 * durationFactor, red);
-            AddFlowAnimation(_sb, path_y1_y3_tp1, (step5Time + 1.0) * durationFactor, 1.0 * durationFactor, purple);
-            AddLightAnimation(_sb, (step5Time + 2.0) * durationFactor, light_tp1);
-            time = step5Time + 2.0;
+            time = startTime + 114.0;
+            // Step 5: Red paths (Chạy song song 2s)
+            AddFlowAnimation(_sb, path_365_y1_y3, time, 2.0, red);
+            AddLightAnimation(_sb, time + 2.0, light_y1_y3);
+            AddFlowAnimation(_sb, path_365_tp2, time, 2.0, red);
+            AddLightAnimation(_sb, time + 2.0, light_tp2);
 
-            // Step 7: Purple
-            AddFlowAnimation(_sb, path_tp1_c1_c24, time * durationFactor, 1.0 * durationFactor, purple);
-            time += 1.0;
-            AddLightAnimation(_sb, time * durationFactor, light_c1_c24);
+            // Step 6: Mixed (Chạy song song 2s, đến 118s hoàn thành)
+            AddFlowAnimation(_sb, path_tp2_tp1, time + 2.0, 2.0, red);
+            AddFlowAnimation(_sb, path_y1_y3_tp1, time + 2.0, 2.0, purple);
+            AddLightAnimation(_sb, time + 4.0, light_tp1);
+
+            time = startTime + 118.0;
+            // Step 7: Purple (118s -> 124s)
+            AddFlowAnimation(_sb, path_tp1_c1_c24, time, 6.0, purple);
+            AddLightAnimation(_sb, time + 6.0, light_c1_c24);
             
-            AddFlowAnimation(_sb, path_c1_c24, time * durationFactor, 1.0 * durationFactor, purple, false);
-            AddFlowAnimation(_sb, path_c1_c24_195, (time + 1.0) * durationFactor, 0.8 * durationFactor, purple);
-            AddLightAnimation(_sb, (time + 1.8) * durationFactor, light_195);
-            AddFlowAnimation(_sb, path_c1_c24_pp, (time + 1.0) * durationFactor, 0.8 * durationFactor, purple);
-            AddLightAnimation(_sb, (time + 1.8) * durationFactor, light_pp1_pp2_pp3);
-            AddFlowAnimation(_sb, path_c1_c24_r49_r79, (time + 1.0) * durationFactor, 0.8 * durationFactor, purple);
-            AddLightAnimation(_sb, (time + 1.8) * durationFactor, light_r49_r79);
+            time = startTime + 124.0;
+            // 124s -> 140s : Đoạn còn lại (tổng 16s chia làm 2 phase)
+            AddFlowAnimation(_sb, path_c1_c24, time, 8.0, purple, false);
+            
+            AddFlowAnimation(_sb, path_c1_c24_195, time + 8.0, 8.0, purple);
+            AddLightAnimation(_sb, time + 16.0, light_195);
+            
+            AddFlowAnimation(_sb, path_c1_c24_pp, time + 8.0, 8.0, purple);
+            AddLightAnimation(_sb, time + 16.0, light_pp1_pp2_pp3);
+            
+            AddFlowAnimation(_sb, path_c1_c24_r49_r79, time + 8.0, 8.0, purple);
+            AddLightAnimation(_sb, time + 16.0, light_r49_r79);
         }
 
         private void RunType2()
@@ -380,34 +408,34 @@ namespace HeThongPhat
             Brush yellow = Brushes.Yellow;
 
             // Step 1: cy3 -> 36502
-            AddLightAnimation(_sb, time * durationFactor, light_cy3);
-            AddFlowAnimation(_sb, path_cy3_36502, time * durationFactor, 1.0 * durationFactor, yellow);
-            time += 1.0;
+            AddLightAnimation(_sb, time, light_cy3);
+            AddFlowAnimation(_sb, path_cy3_36502, time, 9.0, yellow);
+            time += 9.0;
 
             // Step 2: r111 -> cy3
-            AddFlowAnimation(_sb, path_r111, time * durationFactor, 1.0 * durationFactor, yellow);
-            AddLightAnimation(_sb, (time + 1.0) * durationFactor, light_r111);
-            AddFlowAnimation(_sb, path_r111_cy3, (time + 1.0) * durationFactor, 1.2 * durationFactor, yellow);
-            AddLightAnimation(_sb, (time + 2.2) * durationFactor, light_cy3);
-            time += 2.2;
+            AddFlowAnimation(_sb, path_r111, time, 9.0, yellow);
+            AddLightAnimation(_sb, time + 9.0, light_r111);
+            AddFlowAnimation(_sb, path_r111_cy3, time + 9.0, 11.0, yellow);
+            AddLightAnimation(_sb, time + 20.0, light_cy3);
+            time += 20.0;
 
             // Step 3: r49_r79 -> cy3
-            AddLightAnimation(_sb, time * durationFactor, light_r49_r79);
-            AddFlowAnimation(_sb, path_r4979_cy3, time * durationFactor, 1.2 * durationFactor, yellow);
-            AddLightAnimation(_sb, (time + 1.2) * durationFactor, light_cy3);
-            time += 1.2;
+            AddLightAnimation(_sb, time, light_r49_r79);
+            AddFlowAnimation(_sb, path_r4979_cy3, time, 11.0, yellow);
+            AddLightAnimation(_sb, time + 11.0, light_cy3);
+            time += 11.0;
 
             // Step 4: cy3 -> y5
-            AddFlowAnimation(_sb, path_cy3_y5, time * durationFactor, 1.2 * durationFactor, yellow);
-            AddLightAnimation(_sb, (time + 1.2) * durationFactor, light_y5);
-            time += 1.2;
+            AddFlowAnimation(_sb, path_cy3_y5, time, 11.0, yellow);
+            AddLightAnimation(_sb, time + 11.0, light_y5);
+            time += 11.0;
 
             // Step 5: r1 -> 365 and cy3
-            AddFlowAnimation(_sb, path_r1, time * durationFactor, 1.0 * durationFactor, yellow);
-            AddLightAnimation(_sb, (time + 1.0) * durationFactor, light_r1);
-            AddFlowAnimation(_sb, path_r1_365, (time + 1.0) * durationFactor, 1.0 * durationFactor, yellow);
-            AddFlowAnimation(_sb, path_r1_cy3, (time + 1.0) * durationFactor, 1.2 * durationFactor, yellow);
-            AddLightAnimation(_sb, (time + 2.2) * durationFactor, light_cy3);
+            AddFlowAnimation(_sb, path_r1, time, 9.0, yellow);
+            AddLightAnimation(_sb, time + 9.0, light_r1);
+            AddFlowAnimation(_sb, path_r1_365, time + 9.0, 9.0, yellow);
+            AddFlowAnimation(_sb, path_r1_cy3, time + 9.0, 10.0, yellow);
+            AddLightAnimation(_sb, time + 19.0, light_cy3);
         }
 
         public void btnPause_Click(object sender, RoutedEventArgs e)
