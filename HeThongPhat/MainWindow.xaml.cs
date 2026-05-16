@@ -5,6 +5,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
+using System.Diagnostics;
+
 
 namespace HeThongPhat
 {
@@ -130,11 +132,97 @@ namespace HeThongPhat
             {
                 // Truyền module.Window vào làm windowTag
                 var card = CreateModernDataCard(module.Title, module.Sub, module.Color, module.Emoji, module.Window);
-                // Gắn sự kiện click cho thẻ để mở cửa sổ
-                card.MouseLeftButtonDown += Process_MouseLeftBaiGiang;
+
+                if(module.Window == "BaiGiang1")
+                {
+                    card.MouseLeftButtonDown += BaiGiang1_ShowSubMenu;
+                }else
+                    card.MouseLeftButtonDown += Process_MouseLeftBaiGiang;
+
                 wrpCards.Children.Add(card);
             }
 
+        }
+
+
+        private void BaiGiang1_ShowSubMenu(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            txtMainTitle.Text = "📂 BÀI GIẢNG 1 — CHỌN BÀI";
+            wrpCards.Children.Clear();
+
+            // ====== NÚT QUAY LẠI ĐẸP, ĐÚNG KÍCH THƯỚC ======
+            var backButton = new Border
+            {
+                Width = 150,
+                Height = 42,
+                Margin = new Thickness(0, 0, 25, 25),
+                CornerRadius = new CornerRadius(10),
+                Background = new SolidColorBrush(Color.FromRgb(220, 53, 69)),
+                Cursor = System.Windows.Input.Cursors.Hand,
+                Effect = new DropShadowEffect
+                {
+                    BlurRadius = 10,
+                    ShadowDepth = 3,
+                    Color = Colors.Black,
+                    Opacity = 0.2
+                },
+                Child = new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Children =
+            {
+                new TextBlock
+                {
+                    Text = "⬅",
+                    FontSize = 16,
+                    Foreground = Brushes.White,
+                    VerticalAlignment = VerticalAlignment.Center
+                },
+                new TextBlock
+                {
+                    Text = "  Quay lại",
+                    FontSize = 14,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = Brushes.White,
+                    VerticalAlignment = VerticalAlignment.Center
+                }
+            }
+                }
+            };
+
+            // Click quay lại màn hình Bài Giảng
+            backButton.MouseLeftButtonDown += (s, args) => MenuBaiGiang_Click(null, null);
+
+            // Thêm spacer trong suốt để nút back chiếm 1 dòng riêng (đẩy card xuống dòng kế)
+            // Kỹ thuật: thêm 1 Border trong suốt rộng đủ để lấp đầy phần còn lại của hàng
+            var rowBreaker = new Border
+            {
+                // Chiều rộng lớn đủ để xuống dòng, nhưng trong suốt hoàn toàn
+                Width = 3000,
+                Height = 0,
+                Background = Brushes.Transparent
+            };
+
+            wrpCards.Children.Add(backButton);
+            wrpCards.Children.Add(rowBreaker); // Ép xuống dòng mới
+
+            // ====== CÁC THẺ CON ======
+            var subItems = new[]
+            {
+        new { Title = "Bài 1", Sub = "BÀI GIẢNG 1", Color = Color.FromRgb(76, 175, 80),  Emoji = "📄", PdfFile = "BaiGiang1_Bai1.pdf" },
+        new { Title = "Bài 2", Sub = "BÀI GIẢNG 1", Color = Color.FromRgb(33, 150, 243), Emoji = "📄", PdfFile = "BaiGiang1_Bai2.pdf" },
+    };
+
+            foreach (var item in subItems)
+            {
+                var card = CreateModernDataCard(item.Title, item.Sub, item.Color, item.Emoji, item.PdfFile);
+                var capturedPdf = item.PdfFile;
+                var capturedTitle = item.Title;
+                card.MouseLeftButtonDown += (s, args) => openBaiGiangWindow(capturedTitle, capturedPdf);
+                wrpCards.Children.Add(card);
+            }
         }
         // ==========================================
         // SỰ KIỆN BẤM VÀO "DỮ LIỆU MÔ PHỎNG" TRÊN SIDEBAR
@@ -378,7 +466,7 @@ namespace HeThongPhat
                         openBaiGiangWindow("Bài giảng 1", "BaiGiang1.pdf");
                         break;
                     case "BaiGiang2":
-                        openBaiGiangWindow("Bài giảng 2", "BaiGiang2.pdf");
+                        OpenHtmlFile("Bài giảng 2", "BaiGiang2/index.html");
                         break;
                     default:
                         //MessageBox.Show("Không có bài giảng nào được chọn!", "Thông báo",
@@ -389,6 +477,45 @@ namespace HeThongPhat
         }
 
 
+        private void OpenHtmlFile(string title, string htmlRelativePath)
+        {
+            try
+            {
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+
+                // Đường dẫn tới file html
+                string htmlPath = System.IO.Path.Combine(
+                    baseDir,
+                    "Resources",
+                    "BaiGiang",
+                    htmlRelativePath
+                );
+
+                // Kiểm tra file tồn tại
+                if (!System.IO.File.Exists(htmlPath))
+                {
+                    MessageBox.Show($"Không tìm thấy file HTML:\n{htmlPath}",
+                        "Lỗi",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Mở bằng browser mặc định
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = htmlPath,
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi mở HTML: {ex.Message}",
+                    "Lỗi",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
         // ==========================================
         // SỰ KIỆN BẤM NÚT THOÁT TRÊN SIDEBAR
         // ==========================================
