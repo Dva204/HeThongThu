@@ -68,7 +68,7 @@ namespace HeThongPhat
             UIElement[] lights =
             {
                 light_DP1, light_DP2, light_Diot, light_Tiratron,
-                light_TruNang, light_Y2, light_K2, light_K3, light_K4
+                light_TruNang, light_Y2, light_K1, light_K2, light_K3, light_K4
             };
 
             // ALL label instances must be listed here so they are reset properly
@@ -306,9 +306,10 @@ namespace HeThongPhat
             // Branch A: DP2 → Diode (2.5s)
             AddFlowAnimation(_sb, path_DP2_Diot, phase1BranchTime, 2.5, red, lbl_3_5kV_Diot);
             AddLightAnimation(_sb, phase1BranchTime + 2.5, light_Diot, 1.0);
+            AddLightAnimation(_sb, phase1BranchTime + 2.5, light_K1, 1.0);
 
             // Branch B: DP2 → K junction (2.0s)
-            AddFlowAnimation(_sb, path_DP2_K, phase1BranchTime, 2.0, red, lbl_3_5kV);
+            AddFlowAnimation(_sb, path_DP2_K, phase1BranchTime, 2.0, red, lbl_3_5kV_Diot);
 
             // K sub-branches song song (bắt đầu t=12s, kết thúc t=15s → 3s)
             double kStartTime = phase1BranchTime + 2.0; // 12s
@@ -349,7 +350,7 @@ namespace HeThongPhat
 
             // 253 → load (kết thúc đúng 63s, không thêm thời gian vì đây là điểm cuối phase)
             // Để animation chạy đến 63s, path_253_end chạy 1s cuối
-            AddFlowAnimation(_sb, path_253_end, end253Time - 0.3, 1.0, red, lbl_7kV_end);
+            //AddFlowAnimation(_sb, path_253_end, end253Time - 0.3, 1.0, red, lbl_7kV_end);
 
             // ============================================================
             // 63s → 83s: Dừng hình
@@ -390,18 +391,20 @@ namespace HeThongPhat
 
             // 4.1 + pole: TruNang → Tiratron (8s)
             AddFlowAnimation(_sb, path_phong, phase4Start, 3.0, yellow, lbl_Plus);
-            AddFlowAnimation(_sb, path_TruNang_Tiratron, phase4Start + 3.0, 5.0, yellow, lbl_Plus);
+            AddFlowAnimation(_sb, path_TruNang_Tiratron, phase4Start + 3.0, 3.0, yellow, lbl_Plus);
             AddLightAnimation(_sb, phase4Start + 8.0, light_Tiratron, 1.0);
 
-            // 4.2 − pole: K-blocks (song song, 9s)
-            AddFlowAnimation(_sb, path_to_K2, phase4Start, 9.0, yellow, lbl_Minus_K2, false);
-            AddFlowAnimation(_sb, path_to_K3, phase4Start, 9.0, yellow, lbl_Minus_K3, false);
-            AddFlowAnimation(_sb, path_to_K4, phase4Start, 9.0, yellow, lbl_Minus_K4, false);
+            phase4Start += 6.0; // 118s
 
-            double minusReturnTime = phase4Start + 9.0; // 119s
+            // 4.2 − pole: K-blocks (song song, 9s)
+            AddFlowAnimation(_sb, path_to_K2, phase4Start, 7.0, yellow, lbl_Minus_K2, false);
+            AddFlowAnimation(_sb, path_to_K3, phase4Start, 7.0, yellow, lbl_Minus_K3, false);
+            AddFlowAnimation(_sb, path_to_K4, phase4Start, 7.0, yellow, lbl_Minus_K4, false);
+
+            double minusReturnTime = phase4Start + 7.0; // 119s
                                                         // → TruNang (8s, kết thúc 127s)
-            AddFlowAnimation(_sb, path_to_TruNang, minusReturnTime, 8.0, yellow, lbl_Minus);
-            AddLightAnimation(_sb, minusReturnTime + 8.0, light_TruNang, 1.0);
+            AddFlowAnimation(_sb, path_to_TruNang, minusReturnTime, 4.0, yellow, lbl_Minus);
+            AddLightAnimation(_sb, minusReturnTime + 4.0, light_TruNang, 1.0);
 
             /// ============================================================
             // 127s → 140s (13s): path_25_3 (Green)

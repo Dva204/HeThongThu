@@ -287,22 +287,22 @@ namespace HeThongPhat
 
             //Phase 2 : 28s
             time += 15.2;
-            AddFlowAnimation(_sb, path_A2_K3, time, 13.0);
-            AddLightAnimation(_sb, time + 13, light_K3);
+            AddFlowAnimation(_sb, path_A2_K3, time, 8.0);
+            AddLightAnimation(_sb, time + 8, light_K3);
 
             AddFlowAnimation(_sb, path_A8_A1, time, 6.0);
             AddLightAnimation(_sb, time + 6, light_A1);
             AddFlowAnimation(_sb, path_A8_Junction_A6, time + 2, 4);
             AddLightAnimation(_sb, time + 6, light_A6);
 
-            AddFlowAnimation(_sb, path_A8_K3, time, 13.0);
+            AddFlowAnimation(_sb, path_A8_K3, time, 8.0);
             AddFlowAnimation(_sb, path_A6_K3, time + 6, 7.0);
 
             //Phase 3 : to M11 - A11 - 37s
             time += 12.2;
-            AddFlowAnimation(_sb, path_K3_M11, time, 20.0);
-            AddLightAnimation(_sb, time + 20, light_M11);
-            AddFlowAnimation(_sb, path_M11_A11, time + 20, 17.0);
+            AddFlowAnimation(_sb, path_K3_M11, time, 5.0);
+            AddLightAnimation(_sb, time + 5, light_M11);
+            AddFlowAnimation(_sb, path_M11_A11, time + 5, 17.0);
 
             AddFlowAnimation(_sb, path_K3_A11, time , 37.0);
 

@@ -86,7 +86,7 @@
 
         <Border Grid.Row="1" Background="#CC1A233A" ClipToBounds="True" Margin="0,5,0,0">
             <Canvas>
-                <TextBlock Text="NGUYÊN LÝ VÀ SƠ ĐỒ KHỐI CHỨC NĂNG TỦ ĐIỀU CHẾ (HOẠT ĐỘNG)" 
+                <TextBlock Text="NGUYÊN LÝ CHỨC NĂNG TỦ ĐIỀU CHẾ" 
                            Foreground="#00E5FF" FontSize="14" Canvas.Top="5" FontWeight="Bold">
                     <TextBlock.RenderTransform>
                         <TranslateTransform x:Name="MarqueeTuDC" X="1920"/>
@@ -165,7 +165,7 @@
 
                     <!-- path_3_5kV / path_DP1_DP2 / path_DP2_K (dùng chung lbl_3_5kV) -->
                     <Border x:Name="lbl_3_5kV" Style="{StaticResource BoxedLabel}">
-                        <TextBlock Text="+3,5kV" Margin="0,-40,0,0"/>
+                        <TextBlock Text="+3.5kV" Margin="0,-40,0,0"/>
                         <Border.RenderTransform>
                             <MatrixTransform/>
                         </Border.RenderTransform>
@@ -173,7 +173,7 @@
 
                     <!-- path_DP2_Diot -->
                     <Border x:Name="lbl_3_5kV_Diot" Style="{StaticResource BoxedLabel}">
-                        <TextBlock Text="+3,5kV" Margin="0,-40,0,0"/>
+                        <TextBlock Text="+7kV" Margin="0,-40,0,0"/>
                         <Border.RenderTransform>
                             <MatrixTransform/>
                         </Border.RenderTransform>
@@ -181,7 +181,7 @@
 
                     <!-- path_DP2_K2 -->
                     <Border x:Name="lbl_3_5kV_K2" Style="{StaticResource BoxedLabel}">
-                        <TextBlock Text="+3,5kV" Margin="0,-40,0,0"/>
+                        <TextBlock Text="+7kV" Margin="0,-40,0,0"/>
                         <Border.RenderTransform>
                             <MatrixTransform/>
                         </Border.RenderTransform>
@@ -189,7 +189,7 @@
 
                     <!-- path_DP2_K3 -->
                     <Border x:Name="lbl_3_5kV_K3" Style="{StaticResource BoxedLabel}">
-                        <TextBlock Text="+3,5kV" Margin="0,-40,0,0"/>
+                        <TextBlock Text="+7kV" Margin="0,-40,0,0"/>
                         <Border.RenderTransform>
                             <MatrixTransform/>
                         </Border.RenderTransform>
@@ -197,7 +197,7 @@
 
                     <!-- path_DP2_K4 -->
                     <Border x:Name="lbl_3_5kV_K4" Style="{StaticResource BoxedLabel}">
-                        <TextBlock Text="+3,5kV" Margin="0,-40,0,0"/>
+                        <TextBlock Text="+7kV" Margin="0,-40,0,0"/>
                         <Border.RenderTransform>
                             <MatrixTransform/>
                         </Border.RenderTransform>
@@ -269,7 +269,7 @@
                     <!-- path_24_45 (dùng chung lbl_7V) -->
                     <Border x:Name="lbl_7V" Style="{StaticResource BoxedLabel}">
                         <StackPanel Orientation="Horizontal" Margin="0,-45,0,0">
-                            <TextBlock Text="7V" VerticalAlignment="Center"/>
+                            <TextBlock Text="" VerticalAlignment="Center"/>
                             <Path Data="{StaticResource Symbol7V}" Stroke="Blue" StrokeThickness="2" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border.RenderTransform>
@@ -280,7 +280,7 @@
                     <!-- path_Y2_Tiratron -->
                     <Border x:Name="lbl_7V_Tiratron" Style="{StaticResource BoxedLabel}">
                         <StackPanel Orientation="Horizontal" Margin="0,-45,0,0">
-                            <TextBlock Text="7V" VerticalAlignment="Center"/>
+                            <TextBlock Text="" VerticalAlignment="Center"/>
                             <Path Data="{StaticResource Symbol7V}" Stroke="Blue" StrokeThickness="2" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border.RenderTransform>
@@ -291,7 +291,7 @@
                     <!-- path_Y2_K2 -->
                     <Border x:Name="lbl_7V_K2" Style="{StaticResource BoxedLabel}">
                         <StackPanel Orientation="Horizontal" Margin="0,-45,0,0">
-                            <TextBlock Text="7V" VerticalAlignment="Center"/>
+                            <TextBlock Text="" VerticalAlignment="Center"/>
                             <Path Data="{StaticResource Symbol7V}" Stroke="Blue" StrokeThickness="2" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border.RenderTransform>
@@ -302,7 +302,7 @@
                     <!-- path_Y2_K3 -->
                     <Border x:Name="lbl_7V_K3" Style="{StaticResource BoxedLabel}">
                         <StackPanel Orientation="Horizontal" Margin="0,-45,0,0">
-                            <TextBlock Text="7V" VerticalAlignment="Center"/>
+                            <TextBlock Text="" VerticalAlignment="Center"/>
                             <Path Data="{StaticResource Symbol7V}" Stroke="Blue" StrokeThickness="2" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border.RenderTransform>
@@ -313,7 +313,7 @@
                     <!-- path_Y2_K4 -->
                     <Border x:Name="lbl_7V_K4" Style="{StaticResource BoxedLabel}">
                         <StackPanel Orientation="Horizontal" Margin="0,-45,0,0">
-                            <TextBlock Text="7V" VerticalAlignment="Center"/>
+                            <TextBlock Text="" VerticalAlignment="Center"/>
                             <Path Data="{StaticResource Symbol7V}" Stroke="Blue" StrokeThickness="2" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border.RenderTransform>
@@ -368,10 +368,13 @@
                     <!-- Indicators -->
                     <Rectangle x:Name="light_DP1"     Canvas.Left="123.462"  Canvas.Top="70.665"   Width="105" Height="66"  Fill="#40ADFF2F" Opacity="0"/>
                     <Rectangle x:Name="light_DP2"     Canvas.Left="303.344"  Canvas.Top="71.329"   Width="104" Height="66"  Fill="#40ADFF2F" Opacity="0"/>
-                    <Rectangle x:Name="light_Diot"    Canvas.Left="540"      Canvas.Top="72.75"    Width="160" Height="66"  Fill="#40ADFF2F" Opacity="0"/>
-                    <Rectangle x:Name="light_Tiratron" Canvas.Left="539.512" Canvas.Top="208.375"  Width="156" Height="146" Fill="#40ADFF2F" Opacity="0"/>
-                    <Rectangle x:Name="light_TruNang" Canvas.Left="808"      Canvas.Top="133.333"  Width="126" Height="88"  Fill="#40ADFF2F" Opacity="0"/>
-                    <Rectangle x:Name="light_Y2"      Canvas.Left="228.5"    Canvas.Top="342"      Width="106" Height="387" Fill="#40ADFF2F" Opacity="0"/>
+                    <Rectangle x:Name="light_Diot"    Canvas.Left="540"      Canvas.Top="72.75"    Width="160" Height="66"  Fill="#408DED2C" Opacity="0"/>
+                    <Rectangle x:Name="light_Tiratron" Canvas.Left="539.512" Canvas.Top="208.375"  Width="156" Height="146" Fill="#408DED2C" Opacity="0"/>
+                    <Rectangle x:Name="light_TruNang" Canvas.Left="808"      Canvas.Top="133.333"  Width="126" Height="88"  Fill="#408DED2C" Opacity="0"/>
+                    <Rectangle x:Name="light_Y2"      Canvas.Left="228.5"    Canvas.Top="342"      Width="106" Height="387" Fill="#408DED2C" Opacity="0"/>
+
+                    <Rectangle x:Name="light_K1" Canvas.Left="445.965" Canvas.Top="23.08"  Width="507" Height="354" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
                     <Rectangle x:Name="light_K2"      Canvas.Left="460"      Canvas.Top="450"      Width="127" Height="180" Fill="#40ADFF2F" Opacity="0"/>
                     <Rectangle x:Name="light_K3"      Canvas.Left="657.76"   Canvas.Top="452.686"  Width="126" Height="179" Fill="#40ADFF2F" Opacity="0"/>
                     <Rectangle x:Name="light_K4"      Canvas.Left="855.502"  Canvas.Top="448.231"  Width="128" Height="180" Fill="#40ADFF2F" Opacity="0"/>

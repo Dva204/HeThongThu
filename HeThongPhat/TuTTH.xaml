@@ -71,7 +71,7 @@
 
         <Border Grid.Row="1" Background="#CC1A233A" ClipToBounds="True" Margin="0,5,0,0">
             <Canvas>
-                <TextBlock Text="SƠ ĐỒ KHỐI CHỨC NĂNG TỦ TẠO TÍN HIỆU PHÁT VÀ NGOẠI SAI - HỆ THỐNG RADAR 36D6 M1-1" 
+                <TextBlock Text="NGUYÊN LÝ CHỨC NĂNG TỦ TẠO TÍN HIỆU PHÁT VÀ NGOẠI SAI" 
                            Foreground="#FFFFCD00" FontSize="14" Canvas.Top="5" FontWeight="Bold">
                     <TextBlock.RenderTransform>
                         <TranslateTransform x:Name="MarqueeTuTTH" X="1920"/>
@@ -112,7 +112,7 @@
                     <Path x:Name="path_28_to_01" Stroke="Transparent" StrokeThickness="1" Data="M 90,110 L 118,110" Opacity="0.3"/>
                     <Path x:Name="path_fx32_to_y01" Stroke="Transparent" StrokeThickness="1" Data="M 185,110 L 207,110 L 207,205 L 19,205 L 19,306 L 120,306" Opacity="0.3"/>
 
-                    <Path x:Name="path_fr1" Stroke="Transparent" StrokeThickness="1" Data="M 194,279 L 215,279 L 215,110 L 309,110 " Opacity="0.3"/>
+                    <Path x:Name="path_fr1" Stroke="Transparent" StrokeThickness="1" Data="M 194,279 L 215,279 L 215,110 L 290,110 " Opacity="0.3"/>
                     <Path x:Name="path_fr3" Stroke="Transparent" StrokeThickness="1" Data="M 194,295 L 223,295 L 223,350 L 290,350" Opacity="0.3"/>
                     <Path x:Name="path_fr5" Stroke="Transparent" StrokeThickness="1" Data="M 194,306 L 212,306 L 212,510 L 290,510" Opacity="0.3"/>
                     <Path x:Name="path_fr7" Stroke="Transparent" StrokeThickness="1" Data="M 194,327 L 205,327 L 205,662 L 290,662" Opacity="0.3"/>
@@ -257,6 +257,26 @@
                             <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>
                     </Path>
+                    <Path x:Name="nhipTim_fr1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_fr3" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_fr5" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_fr7" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
                     <Path x:Name="nhipTim_Out_fr1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
                             <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
@@ -325,7 +345,7 @@
                         </Path.Effect>
                     </Path>
 
-                    <Path x:Name="nhipTim_Yellow" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                    <Path x:Name="nhipTim_Yellow" Data="{StaticResource LongPulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
                         <Path.Effect>
                             <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
                         </Path.Effect>

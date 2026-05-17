@@ -74,7 +74,7 @@
 
         <Border Grid.Row="1" Background="#CC1A233A" ClipToBounds="True" Margin="0,5,0,0">
             <Canvas>
-                <TextBlock Text="NGUYÊN LÝ VÀ SƠ ĐỒ KHỐI CHỨC NĂNG TỦ KHUẾCH ĐẠI SƠ BỘ (HOẠT ĐỘNG)" 
+                <TextBlock Text="NGUYÊN LÝ CHỨC NĂNG TỦ KHUẾCH ĐẠI SƠ BỘ" 
                            Foreground="#00E5FF" FontSize="14" Canvas.Top="5" FontWeight="Bold">
                     <TextBlock.RenderTransform>
                         <TranslateTransform x:Name="MarqueeTuTTH" X="1920"/>
@@ -148,24 +148,24 @@
 
 
                     <!-- Light Indicators -->
-                    <Rectangle x:Name="light_A11" Canvas.Left="174" Canvas.Top="38"  Width="102" Height="103" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_A12" Canvas.Left="324" Canvas.Top="37"  Width="105"  Height="93" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_W1"  Canvas.Left="484" Canvas.Top="37"  Width="111" Height="93" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_W2"  Canvas.Left="661" Canvas.Top="38"  Width="158" Height="87" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_W4"  Canvas.Left="861" Canvas.Top="38"  Width="122" Height="90" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_W3"  Canvas.Left="771.276" Canvas.Top="243.932" Width="124" Height="79"  Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_194B02" Canvas.Left="906" Canvas.Top="245" Width="129" Height="78"  Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_188" Canvas.Left="1069" Canvas.Top="256" Width="79" Height="57"  Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_A11" Canvas.Left="174" Canvas.Top="38"  Width="102" Height="103" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_A12" Canvas.Left="324" Canvas.Top="37"  Width="105"  Height="93" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_W1"  Canvas.Left="484" Canvas.Top="37"  Width="111" Height="93" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_W2"  Canvas.Left="661" Canvas.Top="38"  Width="158" Height="87" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_W4"  Canvas.Left="861" Canvas.Top="38"  Width="122" Height="90" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_W3"  Canvas.Left="771.276" Canvas.Top="243.932" Width="124" Height="79"  Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_194B02" Canvas.Left="906" Canvas.Top="245" Width="129" Height="78"  Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_188" Canvas.Left="1069" Canvas.Top="256" Width="79" Height="57"  Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
-                    <Rectangle x:Name="light_A2"  Canvas.Left="78.5"  Canvas.Top="634.5" Width="136" Height="79"  Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <Rectangle x:Name="light_A8"  Canvas.Left="121" Canvas.Top="467.5" Width="175" Height="87" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_K3"  Canvas.Left="118"  Canvas.Top="350" Width="132" Height="62" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_M11" Canvas.Left="54"  Canvas.Top="199" Width="103"  Height="95" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_Tao12V" Canvas.Left="281" Canvas.Top="277" Width="123" Height="65" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_A1"  Canvas.Left="471" Canvas.Top="475" Width="144" Height="76" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_A6"  Canvas.Left="482" Canvas.Top="298" Width="145" Height="110" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_A9"  Canvas.Left="815.333" Canvas.Top="416.666" Width="162" Height="83" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="light_A13"  Canvas.Left="815" Canvas.Top="589" Width="161" Height="82" Fill="#40ADFF2F" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_A2"  Canvas.Left="78.5"  Canvas.Top="634.5" Width="136" Height="79"  Fill="LimeGreen" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_A8"  Canvas.Left="121" Canvas.Top="467.5" Width="175" Height="87" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_K3"  Canvas.Left="113.5"  Canvas.Top="350" Width="136" Height="62" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_M11" Canvas.Left="54"  Canvas.Top="199" Width="103"  Height="95" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_Tao12V" Canvas.Left="278.241" Canvas.Top="273" Width="128" Height="69" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Rectangle x:Name="light_A1"  Canvas.Left="471" Canvas.Top="475" Width="144" Height="76" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_A6"  Canvas.Left="482" Canvas.Top="298" Width="145" Height="110" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_A9"  Canvas.Left="815.333" Canvas.Top="416.666" Width="162" Height="83" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="light_A13"  Canvas.Left="815" Canvas.Top="589" Width="161" Height="82" Fill="LimeGreen" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
                     <!-- Heartbeat Pulses (Yellow) -->
                     <Path x:Name="nhipTim_RF_Main" Data="{StaticResource Pulse4Shape}" Stroke="Yellow" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">

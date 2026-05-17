@@ -68,7 +68,7 @@
 
         <Border Grid.Row="1" Background="#CC1A233A" ClipToBounds="True" Margin="0,5,0,0">
             <Canvas>
-                <TextBlock Text="SƠ ĐỒ KHỐI CHỨC NĂNG TỦ KHUYẾCH ĐẠI CÔNG SUẤT - HỆ THỐNG RADAR 36D6 M1-1" 
+                <TextBlock Text="NGUYÊN LÝ CHỨC NĂNG TỦ KHUYẾCH ĐẠI CÔNG SUẤT" 
                            Foreground="#00E5FF" FontSize="14" Canvas.Top="5" FontWeight="Bold">
                     <TextBlock.RenderTransform>
                         <TranslateTransform x:Name="MarqueeTuTTH" X="1920"/>
