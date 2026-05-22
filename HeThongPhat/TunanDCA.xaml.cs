@@ -290,34 +290,34 @@ namespace HeThongPhat
         private void RunType1Flow2_TH1()
         {
             double startTime = 70.0; // Chạy sau khi Flow1 kết thúc (1p10s = 70s)
-            double time = startTime + 12.0; // 0 -> 12s : Dừng hình
+            double time = startTime + 12.0 + 2.0; // 0 -> 12s : Dừng hình
             Brush blue = Brushes.DeepSkyBlue;
 
             // 12s -> 19s : Step 1: path_365yy_cy3 -> light_cy3
             AddFlowAnimation(_sb, path_365yy_cy3, time, 7.0, blue);
             AddLightAnimation(_sb, time + 7.0, light_cy3);
 
-            time = startTime + 19.0;
+            time = startTime + 19.0 + 1.0;
             // 19s -> 29s : Step 2: cy3 -> 36502
             AddFlowAnimation(_sb, path_cy3_36502, time, 10.0, blue);
 
-            time = startTime + 42.0; // 29s -> 42s : Dừng hình
+            time = startTime + 42.0 + 1.0; // 29s -> 42s : Dừng hình
             // 42s -> 51s : cy3 -> y5
             AddFlowAnimation(_sb, path_cy3_y5, time, 9.0, blue);
             AddLightAnimation(_sb, time + 9.0, light_y5);
 
-            time = startTime + 57.0; // 51s -> 57s : Dừng hình
+            time = startTime + 57.0 + 1.0; // 51s -> 57s : Dừng hình
             // 57s -> 1p11s (71s) : Step 3: 195_y5 (blue) and r4979_y5
             AddFlowAnimation(_sb, path_195_y5, time, 14.0, blue);
             AddFlowAnimation(_sb, path_r4979_y5, time, 14.0, blue);
             AddLightAnimation(_sb, time + 14.0, light_y5);
 
-            time = startTime + 99.0; // 1p11s -> 1p39s (99s) : Dừng hình
+            time = startTime + 99.0 + 1.0; // 1p11s -> 1p39s (99s) : Dừng hình
             // 1p39s -> 1p54s (114s) : path_y5_y1y3
             AddFlowAnimation(_sb, path_y5_y1y3, time, 15.0, blue);
             AddLightAnimation(_sb, time + 15.0, light_y1_y3);
 
-            time = startTime + 114.0;
+            time = startTime + 114.0 + 1.0;
             // 1p54s -> 1p58s (118s) : path_y1_y3_tp1
             AddFlowAnimation(_sb, path_y1_y3_tp1, time, 4.0, blue);
             AddLightAnimation(_sb, time + 4.0, light_tp1);
@@ -344,7 +344,7 @@ namespace HeThongPhat
         private void RunType1Flow2_TH2()
         {
             double startTime = 70.0; // Chạy sau khi Flow1 kết thúc (1p10s = 70s)
-            double time = startTime + 12.0; // 0 -> 12s : Dừng hình
+            double time = startTime + 12.0 + 2.0; // 0 -> 12s : Dừng hình
             Brush purple = Brushes.Purple;
             Brush red = Brushes.Red;
 
@@ -356,22 +356,22 @@ namespace HeThongPhat
             // 19s -> 29s : Step 2: cy3 -> 36502
             AddFlowAnimation(_sb, path_cy3_36502, time, 10.0, purple);
 
-            time = startTime + 42.0; // 29s -> 42s : Dừng hình
+            time = startTime + 42.0 + 2.0; // 29s -> 42s : Dừng hình
             // 42s -> 51s : cy3 -> y5
             AddFlowAnimation(_sb, path_cy3_y5, time, 9.0, purple);
             AddLightAnimation(_sb, time + 9.0, light_y5);
 
-            time = startTime + 57.0; // 51s -> 57s : Dừng hình
+            time = startTime + 57.0 + 0.5; // 51s -> 57s : Dừng hình
             // 57s -> 1p11s (71s) : Step 3: 195_y5 and path_r4979_y5
             AddFlowAnimation(_sb, path_195_y5, time, 14.0, purple);
             AddFlowAnimation(_sb, path_r4979_y5, time, 14.0, purple);
             AddLightAnimation(_sb, time + 14.0, light_y5);
 
-            time = startTime + 99.0; // 1p11s -> 1p39s (99s): Dừng hình
+            time = startTime + 99.0 + 0.5; // 1p11s -> 1p39s (99s): Dừng hình
             // 1p39s -> 1p54s (114s) : path_y5_y1y3
             AddFlowAnimation(_sb, path_y5_y1y3, time, 15.0, purple);
 
-            time = startTime + 114.0;
+            time = startTime + 114.0 + 0.5;
             // Step 5: Red paths (Chạy song song 2s)
             AddFlowAnimation(_sb, path_365_y1_y3, time, 2.0, red);
             AddLightAnimation(_sb, time + 2.0, light_y1_y3);
@@ -383,12 +383,12 @@ namespace HeThongPhat
             AddFlowAnimation(_sb, path_y1_y3_tp1, time + 2.0, 2.0, purple);
             AddLightAnimation(_sb, time + 4.0, light_tp1);
 
-            time = startTime + 118.0;
+            time = startTime + 118.0 + 0.5;
             // Step 7: Purple (118s -> 124s)
             AddFlowAnimation(_sb, path_tp1_c1_c24, time, 6.0, purple);
             AddLightAnimation(_sb, time + 6.0, light_c1_c24);
             
-            time = startTime + 124.0;
+            time = startTime + 124.0 + 0.5;
             // 124s -> 140s : Đoạn còn lại (tổng 16s chia làm 2 phase)
             AddFlowAnimation(_sb, path_c1_c24, time, 8.0, purple, false);
             

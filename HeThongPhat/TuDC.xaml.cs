@@ -361,7 +361,7 @@ namespace HeThongPhat
             // 83s → 104s (21s)
             // ============================================================
 
-            double phase3Start = 83.0;
+            double phase3Start = 83.0 + 2.0;
 
             // 24/45 → Y2 (7s)
             AddFlowAnimation(_sb, path_24_45, phase3Start, 7.0, blue, lbl_7V);
@@ -387,7 +387,7 @@ namespace HeThongPhat
             // 110s → 127s (17s)
             // ============================================================
 
-            double phase4Start = 110.0;
+            double phase4Start = 110.0 + 1.0;
 
             // 4.1 + pole: TruNang → Tiratron (8s)
             AddFlowAnimation(_sb, path_phong, phase4Start, 3.0, yellow, lbl_Plus);

@@ -314,7 +314,7 @@ namespace HeThongPhat
             AddFlowAnimation(_sb, path_Tao12V_A11, time + 10, 27.0);
 
             // Dừng 3s
-            time += 40;
+            time += 40 + 2;
             //Phase 4 : 
             double rfStart = time;
 
@@ -349,7 +349,7 @@ namespace HeThongPhat
             AddLabelAnimation(_sb, txt_f17, path_W2_W4, rfStart, 4.0);
             AddLightAnimation(_sb, rfStart + 4.0, light_W4);
 
-            rfStart += 4;
+            rfStart += 4 + 2;
             //Còn lại : 42s
             AddPulseAnimation(_sb, nhipTim_RF_130, path_130, rfStart,42.0);
             AddLabelAnimation(_sb, txt_f17, path_130, rfStart, 42.0);

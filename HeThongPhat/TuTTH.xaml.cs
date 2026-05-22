@@ -214,11 +214,11 @@ namespace HeThongPhat
             // ===================================================================================
             // (3) Green phase, Long Pulse with f0, and Bright Red phase
             // ===================================================================================
-            time += 4.0; // Khoảng chờ giữa Phase 2 và Phase 3 là 4 giây
+            time += 4.0 + 2.0; // Khoảng chờ giữa Phase 2 và Phase 3 là 4 giây
             AddLightAnimation(_sb, time, light_B28, new Grid());
             AddPulseAnimation(_sb, nhipTim_DaoDongCoSo, path_28_to_01, time, 16.0);
 
-            time += 31.0;
+            time += 31.0 + 2.0;
             AddLightAnimation(_sb, time - 15, light_fx32, new Grid());
 
             // Long Pulse + f0 Label
@@ -275,7 +275,7 @@ namespace HeThongPhat
             // ===================================================================================
             // toMixer (Blue Square), MixerToLoc (Red), LocToChia/ChiaToMixer (Red)
             // MUST RUN AFTER (4) finishes (duration 4.0s)
-            double kanalStart = time + 4.5;
+            double kanalStart = time + 4.5 + 2.0;
             AddLightAnimation(_sb, kanalStart, light_Kenh1, new Grid());
             AddLightAnimation(_sb, kanalStart, light_Kenh2, new Grid());
             AddLightAnimation(_sb, kanalStart, light_Kenh3, new Grid());
@@ -332,7 +332,7 @@ namespace HeThongPhat
             // ===================================================================================
             // (7) End Path
             // ===================================================================================
-            time += 8.0;
+            time += 8.0 + 2.0;
             AddPulseAnimation(_sb, nhipTim_Yellow, path_out_end, time, 10.0);
 
             // Thêm hiệu ứng chờ ảo 35 giây để chạy hết nhạc mp3 trước khi kết thúc
