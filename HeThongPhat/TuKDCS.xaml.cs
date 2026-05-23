@@ -193,29 +193,41 @@ namespace HeThongPhat
             _sb       = new Storyboard();
             _isPaused = false;
 
-            // ── GIAI ĐOẠN 1: 0.0s → 12.0s ────────────────────
-            AddPulseAnimation(_sb, nhipTimMau2, day1, 0,    12.0);
-            AddPulseAnimation(_sb, nhipTimMau1, day2, 0,    12.0);
+            // ── GIAI ĐOẠN 1: 0.0s → 50.0s ────────────────────
+            AddPulseAnimation(_sb, nhipTimMau2, day1, 0,    50.0);
+            AddPulseAnimation(_sb, nhipTimMau1, day2, 0,    50.0);
 
-            AddLightAnimation(_sb,  5.2,  light_diot,        txt_diot);
-            AddLightAnimation(_sb,  7.6,  light_194bb50,     txt_194bb50);
-            AddLightAnimation(_sb, 12.0,  light_denKlistron, txt_denKlistron);
+            AddLightAnimation(_sb, 21.7,  light_diot,        txt_diot);
+            AddLightAnimation(_sb, 31.7,  light_194bb50,     txt_194bb50);
+            AddLightAnimation(_sb, 50.0,  light_denKlistron, txt_denKlistron);
 
-            // ── GIAI ĐOẠN 2: 12.0s → 18.0s ───────────────────
-            AddPulseAnimation(_sb, nhipTimMau3, day3, 12.0, 6.0);
+            // ── GIAI ĐOẠN DỪNG HÌNH: 50.0s → 84.0s (1p24s) ───
+            // Hệ thống giữ nguyên trạng thái, không kích hoạt animation mới.
 
-            AddLightAnimation(_sb, 14.0, light_194bb05, txt_194bb05);
-            AddLightAnimation(_sb, 18.0, light_194bb08, txt_194bb08);
+            // ── GIAI ĐOẠN 2: 84.0s → 101.0s (1p41s) ──────────
+            AddPulseAnimation(_sb, nhipTimMau3, day3, 84.0, 17.0);
 
-            // ── GIAI ĐOẠN CUỐI: 18.0s → ───────────────────────
-            AddPulseAnimation(_sb, nhipTimMau4, day4, 18.0,  8.0);
-            AddPulseAnimation(_sb, nhipTimMau5, day5, 18.0,  4.0);
-            AddPulseAnimation(_sb, nhipTimMau6, day6, 18.0, 14.0);
+            AddLightAnimation(_sb, 89.7, light_194bb05, txt_194bb05);
+            AddLightAnimation(_sb, 101.0, light_194bb08, txt_194bb08);
 
-            AddLightAnimation(_sb, 22.0, light_194bb72,   txt_194bb72);
-            AddLightAnimation(_sb, 22.4, light_194tb02m,  txt_194tb02m);
-            AddLightAnimation(_sb, 30.4, light_hop,        txt_hop);
-            AddLightAnimation(_sb, 32.0, light_194tb02,   txt_194tb02);
+            // ── GIAI ĐOẠN CUỐI: 101.0s → 125.0s (2p5s) ───────
+            AddPulseAnimation(_sb, nhipTimMau4, day4, 101.0, 24.0);
+            AddPulseAnimation(_sb, nhipTimMau5, day5, 101.0,  24.0);
+            AddPulseAnimation(_sb, nhipTimMau6, day6, 101.0, 24.0);
+
+            AddLightAnimation(_sb, 122.0, light_194bb72,  txt_194bb72);
+            AddLightAnimation(_sb, 108.5, light_194tb02m, txt_194tb02m);
+            AddLightAnimation(_sb, 122.3, light_hop,      txt_hop);
+            AddLightAnimation(_sb, 125.0, light_194tb02,  txt_194tb02);
+
+            // Thêm hiệu ứng chờ ảo 55 giây để chạy hết nhạc mp3 trước khi kết thúc
+            var delayEnd = new DoubleAnimation(0, 0, TimeSpan.FromSeconds(0.1)) 
+            { 
+                BeginTime = TimeSpan.FromSeconds(125.0 + 55.0) 
+            };
+            Storyboard.SetTarget(delayEnd, nhipTimMau6);
+            Storyboard.SetTargetProperty(delayEnd, new PropertyPath("Opacity"));
+            _sb.Children.Add(delayEnd);
 
             // Tự động xử lý khi animation kết thúc
             _sb.Completed += OnStoryboardCompleted;

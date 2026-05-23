@@ -407,35 +407,40 @@ namespace HeThongPhat
             double time = 0;
             Brush yellow = Brushes.Yellow;
 
-            // Step 1: cy3 -> 36502
+            // 0S -> 16S: STEP 1
             AddLightAnimation(_sb, time, light_cy3);
-            AddFlowAnimation(_sb, path_cy3_36502, time, 9.0, yellow);
-            time += 9.0;
+            AddFlowAnimation(_sb, path_cy3_36502, time, 16.0, yellow);
+
+            // 16S -> 30S: STEP 2 -> 3 -> 4
+            time = 16.0;
 
             // Step 2: r111 -> cy3
-            AddFlowAnimation(_sb, path_r111, time, 9.0, yellow);
-            AddLightAnimation(_sb, time + 9.0, light_r111);
-            AddFlowAnimation(_sb, path_r111_cy3, time + 9.0, 11.0, yellow);
-            AddLightAnimation(_sb, time + 20.0, light_cy3);
-            time += 20.0;
+            AddFlowAnimation(_sb, path_r111, time, 3.1, yellow);
+            AddLightAnimation(_sb, time + 3.1, light_r111);
+            AddFlowAnimation(_sb, path_r111_cy3, time + 3.1, 3.5, yellow);
+            AddLightAnimation(_sb, time + 6.6, light_cy3);
+            time += 6.6;
 
             // Step 3: r49_r79 -> cy3
             AddLightAnimation(_sb, time, light_r49_r79);
-            AddFlowAnimation(_sb, path_r4979_cy3, time, 11.0, yellow);
-            AddLightAnimation(_sb, time + 11.0, light_cy3);
-            time += 11.0;
+            AddFlowAnimation(_sb, path_r4979_cy3, time, 3.7, yellow);
+            AddLightAnimation(_sb, time + 3.7, light_cy3);
+            time += 3.7;
 
             // Step 4: cy3 -> y5
-            AddFlowAnimation(_sb, path_cy3_y5, time, 11.0, yellow);
-            AddLightAnimation(_sb, time + 11.0, light_y5);
-            time += 11.0;
+            AddFlowAnimation(_sb, path_cy3_y5, time, 3.7, yellow);
+            AddLightAnimation(_sb, time + 3.7, light_y5);
+            time += 3.7;
 
+            // 30S -> 47S: STEP 5
+            time = 30.0;
+            
             // Step 5: r1 -> 365 and cy3
-            AddFlowAnimation(_sb, path_r1, time, 9.0, yellow);
-            AddLightAnimation(_sb, time + 9.0, light_r1);
-            AddFlowAnimation(_sb, path_r1_365, time + 9.0, 9.0, yellow);
-            AddFlowAnimation(_sb, path_r1_cy3, time + 9.0, 10.0, yellow);
-            AddLightAnimation(_sb, time + 19.0, light_cy3);
+            AddFlowAnimation(_sb, path_r1, time, 8.2, yellow);
+            AddLightAnimation(_sb, time + 8.2, light_r1);
+            AddFlowAnimation(_sb, path_r1_365, time + 8.2, 8.2, yellow);
+            AddFlowAnimation(_sb, path_r1_cy3, time + 8.2, 8.8, yellow);
+            AddLightAnimation(_sb, time + 17.0, light_cy3);
         }
 
         public void btnPause_Click(object sender, RoutedEventArgs e)

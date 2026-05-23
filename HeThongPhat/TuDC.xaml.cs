@@ -422,7 +422,7 @@ namespace HeThongPhat
                 EndButtonClicked?.Invoke(this, EventArgs.Empty);
             };
 
-            SetStatus("RUNNING SIMULATION", Color.FromRgb(40, 167, 69));
+            SetStatus("ĐANG PHÁT", Color.FromRgb(40, 167, 69));
             _sb.Begin(this, true);
         }
 
@@ -454,7 +454,7 @@ namespace HeThongPhat
                 _sb.Pause(this);
                 _audioPlayer.Pause();
                 _isPaused = true;
-                SetStatus("SYSTEM PAUSED", Color.FromRgb(253, 126, 20));
+                SetStatus("TẠM DỪNG", Color.FromRgb(253, 126, 20));
             }
             else
             {

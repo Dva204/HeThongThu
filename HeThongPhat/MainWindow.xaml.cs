@@ -96,7 +96,7 @@ namespace HeThongPhat
             var radarModules = new[]
             {
                 new { Title = "Giáo trình 1", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(76, 175, 80), Emoji = "📚", Window = "GiaoTrinh1" },
-                new { Title = "Giáo trình 2", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(33, 150, 243), Emoji = "📚", Window = "GiaoTrinh2" },
+                //new { Title = "Giáo trình 2", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(33, 150, 243), Emoji = "📚", Window = "GiaoTrinh2" },
             };
 
             // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình
@@ -389,9 +389,9 @@ namespace HeThongPhat
                     case "GiaoTrinh1":
                         openGiaoTrinhWindow("Giáo trình 1", "GiaoTrinh1.pdf");
                         break;
-                    case "GiaoTrinh2":
-                        openGiaoTrinhWindow("Giáo trình 2", "GiaoTrinh2.pdf");
-                        break;  
+                    //case "GiaoTrinh2":
+                    //    openGiaoTrinhWindow("Giáo trình 2", "GiaoTrinh2.pdf");
+                    //    break;  
                     default:
                         //MessageBox.Show("Không có giáo trình nào được chọn!", "Thông báo",
                         //    MessageBoxButton.OK, MessageBoxImage.Information);

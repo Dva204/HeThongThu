@@ -29,6 +29,7 @@
     <None Remove="Resources\BaiGiang\BaiGiang2\index.html" />
     <None Remove="Resources\GiaoTrinh\GiaoTrinh1.pdf" />
     <None Remove="Resources\mp3\TuDC.MP3" />
+    <None Remove="Resources\mp3\TuKDCS.MP3" />
     <None Remove="Resources\mp3\TuKDSB.MP3" />
     <None Remove="Resources\mp3\TuNDCA100.MP3" />
     <None Remove="Resources\mp3\TuNDCA50.MP3" />
@@ -58,6 +59,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\mp3\TuDC.MP3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\mp3\TuKDCS.MP3">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\mp3\TuKDSB.MP3">
