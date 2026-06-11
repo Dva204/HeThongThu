@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
@@ -12,6 +12,7 @@ namespace HeThongPhat
         private PdfDocument _pdfDocument;
         private int _currentPage = 0;
         private int _totalPages = 0;
+        private double _zoomFactor = 6.0; // Tăng lên 300% để lấp đầy màn hình và bù cho lề trắng của PDF
 
         public PdfWindow(string pdfPath, string title)
         {
@@ -62,7 +63,8 @@ namespace HeThongPhat
         // ========================
         private void DisplayPage(int page)
         {
-            var image = _pdfDocument.Render(page, 300, 300, true);
+            // Tăng DPI lên 600 để cực kỳ sắc nét khi phóng to 600%
+            var image = _pdfDocument.Render(page, 600, 600, true);
 
             using var ms = new MemoryStream();
             image.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
@@ -76,6 +78,15 @@ namespace HeThongPhat
             bitmap.Freeze();
 
             imgPdfPage.Source = bitmap;
+
+            // Ưu tiên hiển thị theo chiều ngang để chữ được to nhất
+            imgPdfPage.Stretch = System.Windows.Media.Stretch.Uniform;
+            // Tính toán Width sao cho vừa vặn hoặc lớn hơn màn hình một chút
+            // 6.25 vì render ở 600 DPI (600/96 ≈ 6.25)
+            imgPdfPage.Width = bitmap.PixelWidth * (_zoomFactor / 6.25); 
+            
+            // Đảm bảo ảnh luôn căn giữa trong ScrollViewer
+            imgPdfPage.HorizontalAlignment = HorizontalAlignment.Center;
 
             // Cập nhật UI
             txtGoToPage.Text = (_currentPage + 1).ToString();
@@ -112,6 +123,7 @@ namespace HeThongPhat
         // ========================
         // NHẢY ĐẾN TRANG BẤT KỲ
         // ========================
+
         private void BtnGoToPage_Click(object sender, RoutedEventArgs e)
         {
             JumpToPage();

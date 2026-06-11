@@ -127,7 +127,7 @@
                     <Path x:Name="path_365_tp2" Stroke="#333333" StrokeThickness="3" Data="M 130,295 L 184,295 "/>
                     <Path x:Name="path_365_y5" Stroke="#333333" StrokeThickness="3" Data="M 218,672 L 218,524 L 318,524 "/>
                     <Path x:Name="path_to_tp3_tp5" Stroke="#333333" StrokeThickness="3" Data="M 80,672 L 240,672"/>
-                    <Path x:Name="path_195_y5" Stroke="#333333" StrokeThickness="3" Data="M 80,601.5 L 374.5,601.5 L 374.5,554.5 "/>
+                    <Path x:Name="path_195_y5" Stroke="#333333" StrokeThickness="3" Data="M 80,510 L 320,510"/>
                     <Path x:Name="path_tp3_tp5_195" Stroke="#333333" StrokeThickness="3" Data="M 389,671 L 430,671 L 430,740"/>
                     <Path x:Name="path_tp3_tp5_y5" Stroke="#333333" StrokeThickness="3" Data="M 430,670.5 L 429,558 "/>
                     <Path x:Name="path_tp3_tp5_cy3" Stroke="#333333" StrokeThickness="3" Data="M 431.49,671 L 765,671 L 765,550 L 801,550"/>

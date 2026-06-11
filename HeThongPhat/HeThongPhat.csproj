@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -26,6 +26,7 @@
     <None Remove="Assets\TuNDCA.png" />
     <None Remove="Assets\Tutaotinhieu.png" />
     <None Remove="Assets\TuTTH.png" />
+    <None Remove="Resources\BaiGiang\BaiGiang1_Bai2.pdf" />
     <None Remove="Resources\BaiGiang\BaiGiang2\index.html" />
     <None Remove="Resources\GiaoTrinh\GiaoTrinh1.pdf" />
     <None Remove="Resources\mp3\TuDC.MP3" />
@@ -101,6 +102,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\BaiGiang\BaiGiang2\data\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\BaiGiang\BaiGiang1_Bai1_1.pdf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

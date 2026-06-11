@@ -123,8 +123,8 @@ namespace HeThongPhat
             // 3. Khai báo kèm tên cửa sổ
             var radarModules = new[]
             {
-                new { Title = "Bài Giảng 1", Sub = "KHỐI BÀI GIẢNG", Color = Color.FromRgb(76, 175, 80), Emoji = "📂", Window = "BaiGiang1" },
-                new { Title = "Bài Giảng 2", Sub = "KHỐI BÀI GIẢNG", Color = Color.FromRgb(33, 150, 243), Emoji = "📂", Window = "BaiGiang2" },
+                new { Title = "Bài Giảng Word", Sub = "KHỐI BÀI GIẢNG", Color = Color.FromRgb(76, 175, 80), Emoji = "📂", Window = "BaiGiang1" },
+                new { Title = "Bài Giảng Điện tử", Sub = "KHỐI BÀI GIẢNG", Color = Color.FromRgb(33, 150, 243), Emoji = "📂", Window = "BaiGiang2" },
             };
 
             // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình
@@ -147,7 +147,7 @@ namespace HeThongPhat
 
         private void BaiGiang1_ShowSubMenu(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            txtMainTitle.Text = "📂 BÀI GIẢNG 1 — CHỌN BÀI";
+            txtMainTitle.Text = "📂 BÀI GIẢNG WORD — CHỌN BÀI";
             wrpCards.Children.Clear();
 
             // ====== NÚT QUAY LẠI ĐẸP, ĐÚNG KÍCH THƯỚC ======
@@ -211,8 +211,8 @@ namespace HeThongPhat
             // ====== CÁC THẺ CON ======
             var subItems = new[]
             {
-        new { Title = "Bài 1", Sub = "BÀI GIẢNG 1", Color = Color.FromRgb(76, 175, 80),  Emoji = "📄", PdfFile = "BaiGiang1_Bai1.pdf" },
-        new { Title = "Bài 2", Sub = "BÀI GIẢNG 1", Color = Color.FromRgb(33, 150, 243), Emoji = "📄", PdfFile = "BaiGiang1_Bai2.pdf" },
+        new { Title = "Bài 1", Sub = "BÀI GIẢNG WORD", Color = Color.FromRgb(76, 175, 80),  Emoji = "📄", PdfFile = "BaiGiang1_Bai1.pdf" },
+        new { Title = "Bài 2", Sub = "BÀI GIẢNG WORD", Color = Color.FromRgb(33, 150, 243), Emoji = "📄", PdfFile = "BaiGiang1_Bai2.pdf" },
     };
 
             foreach (var item in subItems)
@@ -463,10 +463,10 @@ namespace HeThongPhat
                 switch (windowTag)
                 {
                     case "BaiGiang1":
-                        openBaiGiangWindow("Bài giảng 1", "BaiGiang1.pdf");
+                        openBaiGiangWindow("Bài giảng Word", "BaiGiang1.pdf");
                         break;
                     case "BaiGiang2":
-                        OpenHtmlFile("Bài giảng 2", "BaiGiang2/index.html");
+                        OpenHtmlFile("Bài giảng Điện tử", "BaiGiang2/index.html");
                         break;
                     default:
                         //MessageBox.Show("Không có bài giảng nào được chọn!", "Thông báo",
