@@ -86,8 +86,11 @@ namespace HeThongPhat
 
             foreach (var line in paragraphs)
             {
+                // Normalize common degree-like glyphs early
+                string rawLine = NormalizeDegreeSymbols(line);
+
                 // ── Phát hiện marker độ khó ($DỄ / $TRUNG BÌNH / $KHÓ) ──
-                string upper = line.Trim().ToUpperInvariant();
+                string upper = rawLine.Trim().ToUpperInvariant();
 
                 if (upper == "$DỄ" || upper == "$DE")
                 {
@@ -109,13 +112,13 @@ namespace HeThongPhat
                 }
 
                 // ── Bỏ qua dòng phân cách chỉ có "#" hoặc rỗng ──
-                if (line == "#" || line.Length == 0) continue;
+                if (rawLine == "#" || rawLine.Length == 0) continue;
 
                 // ── Chỉ xử lý dòng kết thúc bằng "#" ──
-                if (!line.EndsWith("#")) continue;
+                if (!rawLine.EndsWith("#")) continue;
 
                 // Lấy nội dung, bỏ dấu "#" cuối
-                string content = line.TrimEnd('#').Trim();
+                string content = rawLine.TrimEnd('#').Trim();
                 if (content.Length == 0) continue;
 
                 if (current == null)
@@ -124,6 +127,9 @@ namespace HeThongPhat
                     // Bỏ số thứ tự đầu dòng kiểu "1." "62." nếu có
                     string qText = System.Text.RegularExpressions
                                          .Regex.Replace(content, @"^\d+\.\s*", "").Trim();
+                    // Normalize again after removing numbering
+                    qText = NormalizeDegreeSymbols(qText);
+
                     current = new Question
                     {
                         Difficulty = currentDifficulty,
@@ -134,7 +140,9 @@ namespace HeThongPhat
                 else if (current.Options.Count < 4)
                 {
                     // ── 4 dòng tiếp theo → các đáp án A B C D ──
-                    current.Options.Add(content);
+                    // Normalize option line as well
+                    string opt = NormalizeDegreeSymbols(content);
+                    current.Options.Add(opt);
                 }
                 else
                 {
@@ -163,6 +171,27 @@ namespace HeThongPhat
             }
 
             return list;
+        }
+
+        // Normalize degree-like characters that may be encoded or formatted differently in Word.
+        private static string NormalizeDegreeSymbols(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+
+            // Replace common glyphs mapped from Word fonts
+            s = s.Replace('\u00BA', '°'); // masculine ordinal -> degree
+            s = s.Replace('\u02DA', '°'); // ring above
+            s = s.Replace('º', '°');      // another variant
+            s = s.Replace("\u030A", "°"); // combining ring above -> degree
+
+            // If Word used a plain 'o' (often seen when superscript formatting is lost),
+            // convert an 'o' or 'O' that immediately follows a digit to a degree sign.
+            s = System.Text.RegularExpressions.Regex.Replace(s, @"(?<=\d)\s*[oO](?=\b|\s|[^a-zA-Z0-9])", "°");
+
+            // Also fix cases like "0 o" or "0  o" -> "0°"
+            s = System.Text.RegularExpressions.Regex.Replace(s, @"(?<=\d)\s+°", "°");
+
+            return s;
         }
 
         // ═══════════════════════════════════════
@@ -672,7 +701,7 @@ namespace HeThongPhat
                 sp.Children.Add(new TextBlock
                 {
                     Text        = q.Text,
-                    Foreground  = new SolidColorBrush(Color.FromRgb(232, 244, 253)),
+                    Foreground  = new SolidColorBrush(Colors.Black),
                     FontSize    = 13,
                     TextWrapping= TextWrapping.Wrap,
                     Margin      = new Thickness(0, 6, 0, 6)

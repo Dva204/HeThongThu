@@ -19,16 +19,18 @@
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Padding" Value="16,0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="bd"
                                 Background="{TemplateBinding Background}"
                                 CornerRadius="8"
-                                Padding="16,0">
+                                Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center"/>
                         </Border>
+
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
@@ -151,10 +153,11 @@
 
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="200"/>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
+
 
                 <!-- TRÁI: Nút Trang trước -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
@@ -166,48 +169,75 @@
                             Click="BtnPrev_Click"/>
                 </StackPanel>
 
-                <!-- GIỮA: Thông tin trang + nhập số trang -->
+
+                <!-- GIỮA: Zoom Out + Thông tin trang + Zoom In -->
                 <StackPanel Grid.Column="1"
                             Orientation="Horizontal"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
 
-                    <!-- Trang hiện tại (có thể nhập) -->
-                    <TextBlock Text="Trang"
-                               FontSize="13" Foreground="#555"
-                               FontFamily="Segoe UI"
-                               VerticalAlignment="Center"
-                               Margin="0,0,8,0"/>
-
-                    <Border BorderBrush="#BBDEFB" BorderThickness="1.5"
-                            CornerRadius="6" Background="#F8FBFF">
-                        <TextBox x:Name="txtGoToPage"
-                                 Width="48" Height="30"
-                                 FontSize="13" FontWeight="SemiBold"
-                                 Foreground="#1A1A2E"
-                                 FontFamily="Consolas"
-                                 TextAlignment="Center"
-                                 VerticalContentAlignment="Center"
-                                 BorderThickness="0"
-                                 Background="Transparent"
-                                 KeyDown="TxtGoToPage_KeyDown"
-                                 PreviewTextInput="TxtGoToPage_PreviewTextInput"/>
-                    </Border>
-
-                    <TextBlock x:Name="txtTotalPages"
-                               Text="/ 1"
-                               FontSize="13" Foreground="#555"
-                               FontFamily="Segoe UI"
-                               VerticalAlignment="Center"
-                               Margin="8,0,16,0"/>
-
-                    <!-- Nút Go -->
-                    <Button Content="↵ Đến"
+                    <!-- Thu nhỏ -->
+                    <Button x:Name="btnZoomOut"
+                            Content="–"
+                            FontSize="22" FontWeight="Bold"
                             Style="{StaticResource NavButtonStyle}"
-                            Background="#42A5F5"
-                            Width="70"
-                            Click="BtnGoToPage_Click"
-                            ToolTip="Nhảy đến trang (Enter)"/>
+                            Background="#90A4AE"
+                            Width="40" Height="40"
+                            Padding="0,0,0,5"
+                            Margin="0,0,15,0"
+                            Click="BtnZoomOut_Click"
+                            ToolTip="Thu nhỏ (Ctrl + -)"/>
+
+                    <!-- Cụm thông tin trang -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Trang"
+                                   FontSize="13" Foreground="#555"
+                                   FontFamily="Segoe UI"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0"/>
+
+                        <Border BorderBrush="#BBDEFB" BorderThickness="1.5"
+                                CornerRadius="6" Background="#F8FBFF">
+                            <TextBox x:Name="txtGoToPage"
+                                     Width="48" Height="30"
+                                     FontSize="13" FontWeight="SemiBold"
+                                     Foreground="#1A1A2E"
+                                     FontFamily="Consolas"
+                                     Padding="0"
+                                     TextAlignment="Center"
+                                     VerticalContentAlignment="Center"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     KeyDown="TxtGoToPage_KeyDown"
+                                     PreviewTextInput="TxtGoToPage_PreviewTextInput"/>
+                        </Border>
+
+                        <TextBlock x:Name="txtTotalPages"
+                                   Text="/ 1"
+                                   FontSize="13" Foreground="#555"
+                                   FontFamily="Segoe UI"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,15,0"/>
+
+                        <Button Content="↵ Đến"
+                                Style="{StaticResource NavButtonStyle}"
+                                Background="#42A5F5"
+                                Width="70" Padding="12,0"
+                                Click="BtnGoToPage_Click"
+                                ToolTip="Nhảy đến trang (Enter)"/>
+                    </StackPanel>
+
+                    <!-- Phóng to -->
+                    <Button x:Name="btnZoomIn"
+                            Content="+"
+                            FontSize="22" FontWeight="Bold"
+                            Style="{StaticResource NavButtonStyle}"
+                            Background="#90A4AE"
+                            Width="40" Height="40"
+                            Padding="0,0,0,2"
+                            Margin="15,0,0,0"
+                            Click="BtnZoomIn_Click"
+                            ToolTip="Phóng to (Ctrl + +)"/>
                 </StackPanel>
 
                 <!-- PHẢI: Nút Trang sau + Đóng -->

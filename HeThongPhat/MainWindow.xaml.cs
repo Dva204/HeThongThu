@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -24,16 +24,14 @@ namespace HeThongPhat
             // 1. Chỉ giữ lại Kích thước, Margin và Tag (Vì mỗi thẻ giống nhau cái này)
             var cardFrame = new Border
             {
-                Width = 230,
-                Height = 190,
+                Width = 250, // Tăng nhẹ chiều rộng để chữ không bị bó hẹp
+                Height = 250, // Tăng nhẹ chiều cao
                 Margin = new Thickness(0, 0, 25, 25),
                 Tag = windowTag // Gắn tên cửa sổ vào đây để code biết cửa sổ nào cần mở
             };
 
             // 2. BÍ THUẬT: Gọi Style có chứa hiệu ứng Hover từ file XAML đắp vào đây
             cardFrame.Style = (Style)FindResource("RadarCardStyle");
-
-            // ĐÃ XÓA ĐOẠN cardFrame.Effect VÌ TRONG STYLE ĐÃ CÓ SẴN BÓNG ĐỔ RỒI NHÉ NAM!
 
             // 3. Phần ruột bên trong (Icon, Chữ) giữ nguyên y hệt
             var cardContent = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
@@ -61,13 +59,14 @@ namespace HeThongPhat
             cardContent.Children.Add(new TextBlock
             {
                 Text = title,
-                FontSize = 18,
+                FontSize = 16, // Giảm cỡ chữ xuống 16 để tránh bị tràn/ngắt dòng quá nhiều
                 FontWeight = FontWeights.Bold,
                 Foreground = Brushes.Black,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 TextAlignment = TextAlignment.Center,   // căn giữa chữ
                 TextWrapping = TextWrapping.Wrap,       // 🔥 QUAN TRỌNG
-                Width = 180
+                Width = 210, // Tăng độ rộng hiển thị chữ
+                Margin = new Thickness(10, 0, 10, 0)
             });
 
             cardContent.Children.Add(new TextBlock
@@ -87,7 +86,7 @@ namespace HeThongPhat
         private void MenuGiaoTrinh_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             // 1. Đổi dòng tiêu đề
-            txtMainTitle.Text = "📚 GIÁO TRÌNH HỆ THỐNG RADAR";
+            txtMainTitle.Text = "📚 GIÁO TRÌNH";
             
             // 2. Xóa sạch các thẻ cũ trên màn hình
             wrpCards.Children.Clear();
@@ -95,17 +94,102 @@ namespace HeThongPhat
             // 3. Khai báo kèm tên cửa sổ
             var radarModules = new[]
             {
-                new { Title = "Giáo trình 1", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(76, 175, 80), Emoji = "📚", Window = "GiaoTrinh1" },
-                //new { Title = "Giáo trình 2", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(33, 150, 243), Emoji = "📚", Window = "GiaoTrinh2" },
+                new { Title = "Giáo trình Word", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(76, 175, 80), Emoji = "📚", Window = "GiaoTrinh1" },
+                new { Title = "Giáo trình Điện tử", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(33, 150, 243), Emoji = "📚", Window = "GiaoTrinh2" },
             };
 
-            // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình
+            // 4. Vòng lặp vẽ các Thẻ (Card) mới tinh lên màn hình
             foreach (var module in radarModules)
             {
                 // Truyền module.Window vào làm windowTag
                 var card = CreateModernDataCard(module.Title, module.Sub, module.Color, module.Emoji, module.Window);
-                // Gắn sự kiện click cho thẻ để mở cửa sổ
-                card.MouseLeftButtonDown += Process_MouseLeftGiaoTrinh;
+                
+                if (module.Window == "GiaoTrinh1")
+                {
+                    card.MouseLeftButtonDown += GiaoTrinh1_ShowSubMenu;
+                }
+                else
+                {
+                    card.MouseLeftButtonDown += Process_MouseLeftGiaoTrinh;
+                }
+
+                wrpCards.Children.Add(card);
+            }
+        }
+
+        private void GiaoTrinh1_ShowSubMenu(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            txtMainTitle.Text = "📚 GIÁO TRÌNH WORD — CHỌN BÀI";
+            wrpCards.Children.Clear();
+
+            // ====== NÚT QUAY LẠI ======
+            var backButton = new Border
+            {
+                Width = 150,
+                Height = 42,
+                Margin = new Thickness(0, 0, 25, 25),
+                CornerRadius = new CornerRadius(10),
+                Background = new SolidColorBrush(Color.FromRgb(220, 53, 69)),
+                Cursor = System.Windows.Input.Cursors.Hand,
+                Effect = new DropShadowEffect
+                {
+                    BlurRadius = 10,
+                    ShadowDepth = 3,
+                    Color = Colors.Black,
+                    Opacity = 0.2
+                },
+                Child = new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Children =
+                    {
+                        new TextBlock
+                        {
+                            Text = "⬅",
+                            FontSize = 16,
+                            Foreground = Brushes.White,
+                            VerticalAlignment = VerticalAlignment.Center
+                        },
+                        new TextBlock
+                        {
+                            Text = "  Quay lại",
+                            FontSize = 14,
+                            FontWeight = FontWeights.Bold,
+                            Foreground = Brushes.White,
+                            VerticalAlignment = VerticalAlignment.Center
+                        }
+                    }
+                }
+            };
+
+            // Click quay lại màn hình Giáo Trình
+            backButton.MouseLeftButtonDown += (s, args) => MenuGiaoTrinh_Click(null, null);
+
+            var rowBreaker = new Border
+            {
+                Width = 3000,
+                Height = 0,
+                Background = Brushes.Transparent
+            };
+
+            wrpCards.Children.Add(backButton);
+            wrpCards.Children.Add(rowBreaker);
+
+            // ====== CÁC THẺ CON ======
+            var subItems = new[]
+            {
+                new { Title = "Binh khí đài rađa Sóng Cen-ti-mét, tập 1, Đài rađa 36Д6M1-1", Sub = "", Color = Color.FromRgb(76, 175, 80), Emoji = "📄", PdfFile = "GiaoTrinh1.pdf" },
+                new { Title = "Binh khí đài rađa 36Д6M1-1, tập 2, Phần kiểm tra, hiệu chỉnh", Sub = "", Color = Color.FromRgb(33, 150, 243), Emoji = "📄", PdfFile = "GiaoTrinh2.pdf" },
+            };
+
+            foreach (var item in subItems)
+            {
+                var card = CreateModernDataCard(item.Title, item.Sub, item.Color, item.Emoji, item.PdfFile);
+                var capturedPdf = item.PdfFile;
+                var capturedTitle = item.Title;
+                card.MouseLeftButtonDown += (s, args) => openGiaoTrinhWindow(capturedTitle, capturedPdf);
                 wrpCards.Children.Add(card);
             }
         }
@@ -115,7 +199,7 @@ namespace HeThongPhat
         private void MenuBaiGiang_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             // 1. Đổi dòng tiêu đề
-            txtMainTitle.Text = "📂 BÀI GIẢNG HỆ THỐNG RADAR";
+            txtMainTitle.Text = "📂 BÀI GIẢNG";
             
             // 2. Xóa sạch các thẻ cũ trên màn hình
             wrpCards.Children.Clear();
@@ -211,8 +295,8 @@ namespace HeThongPhat
             // ====== CÁC THẺ CON ======
             var subItems = new[]
             {
-        new { Title = "Bài 1", Sub = "BÀI GIẢNG WORD", Color = Color.FromRgb(76, 175, 80),  Emoji = "📄", PdfFile = "BaiGiang1_Bai1.pdf" },
-        new { Title = "Bài 2", Sub = "BÀI GIẢNG WORD", Color = Color.FromRgb(33, 150, 243), Emoji = "📄", PdfFile = "BaiGiang1_Bai2.pdf" },
+        new { Title = "Bài 30. Hệ thống phát đài rađa 36Д6M1-1", Sub = "", Color = Color.FromRgb(76, 175, 80),  Emoji = "📄", PdfFile = "BaiGiang1_Bai1.pdf" },
+        new { Title = "Bài 31. Kiểm tra, hiệu chỉnh hệ thống phát đài rađa 36Д6M1-1", Sub = "", Color = Color.FromRgb(33, 150, 243), Emoji = "📄", PdfFile = "BaiGiang1_Bai2.pdf" },
     };
 
             foreach (var item in subItems)
@@ -268,9 +352,9 @@ namespace HeThongPhat
             // Xóa sạch các thẻ cũ trên màn hình
             wrpCards.Children.Clear();
 
-            // Tạo thẻ Thi Trắc Nghiệm
+            // Tạo thẻ Câu hỏi kiểm tra
             var card = CreateModernDataCard(
-                "Thi Trắc Nghiệm",
+                "Câu hỏi kiểm tra",
                 "Bài thi trắc nghiệm về hệ thống radar",
                 Color.FromRgb(255, 193, 7), // Màu vàng
                 "📝",
@@ -380,21 +464,14 @@ namespace HeThongPhat
 
         private void Process_MouseLeftGiaoTrinh(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            // Xử lý sự kiện khi click vào "Giáo trình"
-            //MessageBox.Show("Bạn đã chọn Giáo trình!");
-            if(sender is Border numGiaoTrinh && numGiaoTrinh.Tag is string windowTag)
+            if (sender is Border numGiaoTrinh && numGiaoTrinh.Tag is string windowTag)
             {
                 switch (windowTag)
                 {
-                    case "GiaoTrinh1":
-                        openGiaoTrinhWindow("Giáo trình 1", "GiaoTrinh1.pdf");
+                    case "GiaoTrinh2":
+                        OpenHtmlFile("Giáo trình Điện tử", "index.html", "GiaoTrinh");
                         break;
-                    //case "GiaoTrinh2":
-                    //    openGiaoTrinhWindow("Giáo trình 2", "GiaoTrinh2.pdf");
-                    //    break;  
                     default:
-                        //MessageBox.Show("Không có giáo trình nào được chọn!", "Thông báo",
-                        //    MessageBoxButton.OK, MessageBoxImage.Information);
                         break;
                 }
             }
@@ -477,7 +554,7 @@ namespace HeThongPhat
         }
 
 
-        private void OpenHtmlFile(string title, string htmlRelativePath)
+        private void OpenHtmlFile(string title, string htmlRelativePath, string folder = "BaiGiang")
         {
             try
             {
@@ -487,7 +564,7 @@ namespace HeThongPhat
                 string htmlPath = System.IO.Path.Combine(
                     baseDir,
                     "Resources",
-                    "BaiGiang",
+                    folder,
                     htmlRelativePath
                 );
 

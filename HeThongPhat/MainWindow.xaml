@@ -244,7 +244,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="🖼️" FontSize="18" Foreground="#4D4D4D"/>
-                                        <TextBlock Grid.Column="1" Text="Thi trắc nghiệm" FontWeight="Bold" FontSize="16" Foreground="#4D4D4D" Margin="15,0,0,0"/>
+                                        <TextBlock Grid.Column="1" Text="Câu hỏi kiểm tra" FontWeight="Bold" FontSize="16" Foreground="#4D4D4D" Margin="15,0,0,0"/>
                                         <TextBlock Grid.Column="2" Text=">" FontSize="18" Foreground="#4D4D4D" HorizontalAlignment="Right"/>
                                     </Grid>
                                 </Border>

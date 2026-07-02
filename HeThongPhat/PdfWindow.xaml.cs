@@ -37,6 +37,8 @@ namespace HeThongPhat
                 }), System.Windows.Threading.DispatcherPriority.Input);
             };
 
+            this.PreviewMouseWheel += Window_PreviewMouseWheel;
+
             LoadPdf(pdfPath);
         }
 
@@ -79,13 +81,8 @@ namespace HeThongPhat
 
             imgPdfPage.Source = bitmap;
 
-            // Ưu tiên hiển thị theo chiều ngang để chữ được to nhất
-            imgPdfPage.Stretch = System.Windows.Media.Stretch.Uniform;
-            // Tính toán Width sao cho vừa vặn hoặc lớn hơn màn hình một chút
-            // 6.25 vì render ở 600 DPI (600/96 ≈ 6.25)
-            imgPdfPage.Width = bitmap.PixelWidth * (_zoomFactor / 6.25); 
-            
             // Đảm bảo ảnh luôn căn giữa trong ScrollViewer
+            RefreshZoom();
             imgPdfPage.HorizontalAlignment = HorizontalAlignment.Center;
 
             // Cập nhật UI
@@ -117,6 +114,53 @@ namespace HeThongPhat
             {
                 _currentPage++;
                 DisplayPage(_currentPage);
+            }
+        }
+
+        // ========================
+        // ZOOM (THU PHÓNG)
+        // ========================
+        private void BtnZoomIn_Click(object sender, RoutedEventArgs e)
+        {
+            ZoomIn();
+        }
+
+        private void BtnZoomOut_Click(object sender, RoutedEventArgs e)
+        {
+            ZoomOut();
+        }
+
+        private void ZoomIn()
+        {
+            _zoomFactor += 0.5;
+            RefreshZoom();
+        }
+
+        private void ZoomOut()
+        {
+            if (_zoomFactor > 1.0)
+            {
+                _zoomFactor -= 0.5;
+                RefreshZoom();
+            }
+        }
+
+        private void RefreshZoom()
+        {
+            if (imgPdfPage.Source is BitmapSource bitmap)
+            {
+                // 6.25 vì render ở 600 DPI (600/96 ≈ 6.25)
+                imgPdfPage.Width = bitmap.PixelWidth * (_zoomFactor / 6.25);
+            }
+        }
+
+        private void Window_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+        {
+            if (Keyboard.Modifiers == ModifierKeys.Control)
+            {
+                if (e.Delta > 0) ZoomIn();
+                else ZoomOut();
+                e.Handled = true;
             }
         }
 
@@ -210,6 +254,24 @@ namespace HeThongPhat
                 case Key.Escape:
                     this.Close();
                     e.Handled = true;
+                    break;
+
+                case Key.OemPlus:
+                case Key.Add:
+                    if (Keyboard.Modifiers == ModifierKeys.Control)
+                    {
+                        ZoomIn();
+                        e.Handled = true;
+                    }
+                    break;
+
+                case Key.OemMinus:
+                case Key.Subtract:
+                    if (Keyboard.Modifiers == ModifierKeys.Control)
+                    {
+                        ZoomOut();
+                        e.Handled = true;
+                    }
                     break;
             }
         }
