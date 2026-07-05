@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <link rel="stylesheet" type="text/css" href="base.css" />
+<link rel="stylesheet" type="text/css" href="exe_effects.css" />
 <link rel="stylesheet" type="text/css" href="content.css" />
 <link rel="stylesheet" type="text/css" href="nav.css" />
 <meta http-equiv="content-type" content="text/html;  charset=utf-8" />
@@ -11,6 +12,7 @@
 <meta name="generator" content="eXeLearning 2.9 - exelearning.net" />
 <!--[if lt IE 9]><script type="text/javascript" src="exe_html5.js"></script><![endif]-->
 <script type="text/javascript" src="exe_jquery.js"></script>
+<script type="text/javascript" src="exe_effects.js"></script>
 <script type="text/javascript" src="common_i18n.js"></script>
 <script type="text/javascript" src="common.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,7 +56,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_2_h_thng_anten_ng_truyn_sng.html" class="no-ch">Chương 2: HỆ THỐNG ANTEN, ĐƯỜNG TRUYỀN SÓNG</a></li>
    <li><a href="i_tc_dng_tnh_nng_thnh_phn0.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
    <ul class="other-section">
@@ -85,7 +86,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan0.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp0.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp0.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_3_h_thng_pht.html" class="no-ch">Chương 3: HỆ THỐNG PHÁT</a></li>
    <li><a href="i_tc_dng_tnh_nng_thnh_phn1.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
    <ul class="other-section">
@@ -136,7 +136,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan1.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp1.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp1.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_4_h_thng_thu.html" class="daddy">Chương 4: HỆ THỐNG THU</a>
    <ul class="other-section">
       <li><a href="i_tc_dng_tnh_nng_thnh_phn2.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
@@ -169,6 +168,8 @@
       </li>
    </ul>
    </li>
+   <li><a href="trc_nghim_khch_quan2.html" class="no-ch">Trắc nghiệm khách quan</a></li>
+   <li><a href="cu_hi_n_tp2.html" class="no-ch">Câu hỏi ôn tập</a></li>
    <li class="current-page-parent"><a href="chng_5_h_thng_x_l_tn_hiu_v_d_liu.html" class="current-page-parent daddy">Chương 5: HỆ THỐNG XỬ LÝ TÍN HIỆU VÀ DỮ LIỆU</a>
    <ul>
       <li><a href="i_tc_dng_tnh_nng_thnh_phn3.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
@@ -193,9 +194,8 @@
       </li>
    </ul>
    </li>
-   <li><a href="trc_nghim_khch_quan2.html" class="no-ch">Trắc nghiệm khách quan</a></li>
-   <li><a href="cu_hi_n_tp2.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp2.html" class="no-ch">Hướng dẫn ôn tập</a></li>
+   <li><a href="trc_nghim_khch_quan3.html" class="no-ch">Trắc nghiệm khách quan</a></li>
+   <li><a href="cu_hi_n_tp3.html" class="no-ch">Câu hỏi ôn tập</a></li>
 </ul>
 </nav>
 <div id='topPagination'>
@@ -206,14 +206,18 @@
 <div id="main-wrapper">
 <section id="main">
 <header id="nodeDecoration"><h1 id="nodeTitle">1. Khối xử lý tín hiệu</h1></header>
-<article class="iDevice_wrapper textIdevice" id="id95">
-<div class="iDevice emphasis0" >
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_rep_lee" id="id95">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_rep_lee.svg)"><h1 class="iDeviceTitle">Nguyên lý hoạt động</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
 <div id="ta95_131_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Khối xử lý tín hiệu 354ПC01 được dùng để:</span></p>
+<div class="exe-text"><div class="exe-fx exe-tabs">
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Tác dụng</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Xử lý các tín hiệu phản xạ về ở tần số trung tần (ПЧ1 ÷ ПЧ4) và các tín hiệu chắn ("ББ01" ÷ "ББ04") được đưa đến từ hệ thống thu;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Chế áp các dạng nhiễu tiêu cực, lọc mục tiêu ra khỏi nhiễu tiêu cực và tính toán toạ độ phương vị, cự ly của các tín hiệu phản xạ về ;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Chuẩn bị dữ liệu để tính toán vận tốc hướng tâm của mục tiêu (Vr), góc tà của mục tiêu (e), độ cao của mục tiêu (Н).</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Nguyên lý hoạt động</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Nguyên lý hoạt động</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Tín hiệu trung tần từ đầu ra các kênh tần số hệ thống thu được đưa vào qua bộ biến đổi tương tư - số (AЏП). Tại đây, tín hiệu trung tần được rời rạc hóa theo thời gian và lượng tử hóa theo biên độ, với chu kỳ lấy mẫu tùy thuộc vào chế độ kích</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">1,33µs chế độ “mau“ tương ứng với cự ly 90Km;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">2,66µs chế độ “thưa“ tương ứng với cự ly 180Km;</span></p>
@@ -232,21 +236,7 @@
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Các phản xạ từ nhiễu khí tượng và nhiễu tiêu cực có tổ chức, các phản xạ này có phổ tần số đốp le không rộng, nhưng có độ rộng lớn sẽ đi qua bộ lọc bất kỳ trong các bộ lọc đốp le. Phản xạ từ các nhiễu trải dài này được suy giảm bằng các thiết bị lọc “СУЛТ”;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Các phản xạ từ các nhiễu tiêu cực rời rạc “thăng giáng”, các nhiễu rời rạc có độ rộng giống như các tín hiệu có ích, vận tốc đốp le khác “0” rất nhiều, việc chế áp các nhiễu này chỉ có thể bằng cách lọc theo vận tốc.</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Trong đài rađa cho phép điều chỉnh linh hoạt vùng tác động của “thiết bị lọc theo vận tốc” về mặt cự ly, cũng như theo giá trị vận tốc hướng tâm của nhiễu cần chế áp theo độ rộng vùng cắt;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;"></span></p></div>
-</div>
-</div>
-</article>
-<article class="iDevice_wrapper textIdevice" id="id96">
-<div class="iDevice emphasis0" >
-<div id="ta96_132_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: center;"><img src="hinh_5.3c.png" alt="" width="3285" height="1936" style="display: block; margin-left: auto; margin-right: auto;" /><strong>Hình 5.3. Sơ đồ chức năng khối xử lý tín hiệu (354ПС01</strong>)  </p></div>
-</div>
-</div>
-</article>
-<article class="iDevice_wrapper textIdevice" id="id97">
-<div class="iDevice emphasis0" >
-<div id="ta97_127_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Trong đài sử dụng sự thay đổi tần số lặp các xung của máy phát theo chùm. Do đó các tín hiệu phản xạ từ các mục tiêu di động ở các tần số lặp khác nhau có sự di pha khác nhau, sẽ đi qua các bộ lọc đốp le khác nhau. Các trường hợp mục tiêu bay với vận tốc pha mù đài sử dụng phương pháp thay đổi tần số lặp sau một số chùm 8, 12, 16 xung;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Trong đài sử dụng sự thay đổi tần số lặp các xung của máy phát theo chùm. Do đó các tín hiệu phản xạ từ các mục tiêu di động ở các tần số lặp khác nhau có sự di pha khác nhau, sẽ đi qua các bộ lọc đốp le khác nhau. Các trường hợp mục tiêu bay với vận tốc pha mù đài sử dụng phương pháp thay đổi tần số lặp sau một số chùm 8, 12, 16 xung;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Các tín hiệu đầu ra thiết bị phát hiện tự động được đưa tới ОПРК. Trong mô đun chương trình thực hiện:</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Phát hiện chùm và tính toán các tọa độ phẳng (phương vị và cự ly) của các tín hiệu phản xạ;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Chuẩn bị dữ liệu để tính toán vận tốc hướng tâm của mục tiêu (Vr), góc tà của mục tiêu (e), độ cao của mục tiêu (Н);</span></p>
@@ -256,7 +246,23 @@
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Toàn bộ thông tin nhận được trong quá trình xử lý, được truyền từ đầu ra của các mô đun chương trình xử lý tín hiệu kênh 1, 3 và  kênh 2, 4 đến bộ xử lý dữ liệu rađa (354ЦУ03Г) theo kênh RS-422 (TD1, TD2) qua bộ trao đổi dữ liệu với РПД, thu nhận các tín hiệu đồng bộ;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Việc điều khiển hoạt động của các mô đun chương trình xử lý tín hiệu của các khối 354ПС01 được thực hiện từ bộ xử lý dữ liệu rađa (354ЦУ03Г) theo các kênh RS-422 (TD1, TD2);</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Việc ghi các tín hiệu vào các cổng liên lạc tương ứng được thực hiện bằng các xung nhịp ТИ. 8MHz (các xung nhịp có tần số 8MHz). Các tín hiệu này được tính đến khi hình thành sự phát hiện chùm để nối chế độ chế áp các cánh sóng bên (ПБО);</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Việc chặn nhiễu xung trả lời do thu bởi các cánh sóng bên của giản đồ hướng anten được thực hiện nhờ kết quả xử lý các tín hiệu chắn ББО1, ББО3, ББО2 và ББО4 (các tín hiệu này, được đưa từ đầu ra hệ thống thu đi đến đầu vào của các mô đun chương trình xử lý tín hiệu theo các cổng liên lạc, các cổng LINK-L1, LINK-L2).</span></p></div>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Việc chặn nhiễu xung trả lời do thu bởi các cánh sóng bên của giản đồ hướng anten được thực hiện nhờ kết quả xử lý các tín hiệu chắn ББО1, ББО3, ББО2 và ББО4 (các tín hiệu này, được đưa từ đầu ra hệ thống thu đi đến đầu vào của các mô đun chương trình xử lý tín hiệu theo các cổng liên lạc, các cổng LINK-L1, LINK-L2).</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Sơ đồ chức năng</span></h2>
+</div></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_exp_competenciadigital" id="id96">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_exp_competenciadigital.svg)"><h1 class="iDeviceTitle">Sơ đồ chức năng</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
+<div id="ta96_132_2" class="block iDevice_content">
+<div class="exe-text"><p style="text-align: center;"><img src="hinh_5.3c.png" alt="" width="3285" height="1936" style="display: block; margin-left: auto; margin-right: auto;" /><strong>Hình 5.3. Sơ đồ chức năng khối xử lý tín hiệu (354ПС01</strong>)  </p></div>
+</div>
+</div>
 </div>
 </div>
 </article>

@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <link rel="stylesheet" type="text/css" href="base.css" />
+<link rel="stylesheet" type="text/css" href="exe_effects.css" />
 <link rel="stylesheet" type="text/css" href="content.css" />
 <link rel="stylesheet" type="text/css" href="nav.css" />
 <meta http-equiv="content-type" content="text/html;  charset=utf-8" />
@@ -11,6 +12,7 @@
 <meta name="generator" content="eXeLearning 2.9 - exelearning.net" />
 <!--[if lt IE 9]><script type="text/javascript" src="exe_html5.js"></script><![endif]-->
 <script type="text/javascript" src="exe_jquery.js"></script>
+<script type="text/javascript" src="exe_effects.js"></script>
 <script type="text/javascript" src="common_i18n.js"></script>
 <script type="text/javascript" src="common.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,7 +56,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_2_h_thng_anten_ng_truyn_sng.html" class="no-ch">Chương 2: HỆ THỐNG ANTEN, ĐƯỜNG TRUYỀN SÓNG</a></li>
    <li><a href="i_tc_dng_tnh_nng_thnh_phn0.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
    <ul class="other-section">
@@ -85,7 +86,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan0.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp0.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp0.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_3_h_thng_pht.html" class="no-ch">Chương 3: HỆ THỐNG PHÁT</a></li>
    <li><a href="i_tc_dng_tnh_nng_thnh_phn1.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
    <ul class="other-section">
@@ -136,7 +136,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan1.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp1.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp1.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_4_h_thng_thu.html" class="daddy">Chương 4: HỆ THỐNG THU</a>
    <ul class="other-section">
       <li><a href="i_tc_dng_tnh_nng_thnh_phn2.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
@@ -169,6 +168,8 @@
       </li>
    </ul>
    </li>
+   <li><a href="trc_nghim_khch_quan2.html" class="no-ch">Trắc nghiệm khách quan</a></li>
+   <li><a href="cu_hi_n_tp2.html" class="no-ch">Câu hỏi ôn tập</a></li>
    <li class="current-page-parent"><a href="chng_5_h_thng_x_l_tn_hiu_v_d_liu.html" class="current-page-parent daddy">Chương 5: HỆ THỐNG XỬ LÝ TÍN HIỆU VÀ DỮ LIỆU</a>
    <ul>
       <li><a href="i_tc_dng_tnh_nng_thnh_phn3.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
@@ -193,9 +194,8 @@
       </li>
    </ul>
    </li>
-   <li><a href="trc_nghim_khch_quan2.html" class="no-ch">Trắc nghiệm khách quan</a></li>
-   <li><a href="cu_hi_n_tp2.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp2.html" class="no-ch">Hướng dẫn ôn tập</a></li>
+   <li><a href="trc_nghim_khch_quan3.html" class="no-ch">Trắc nghiệm khách quan</a></li>
+   <li><a href="cu_hi_n_tp3.html" class="no-ch">Câu hỏi ôn tập</a></li>
 </ul>
 </nav>
 <div id='topPagination'>
@@ -206,12 +206,16 @@
 <div id="main-wrapper">
 <section id="main">
 <header id="nodeDecoration"><h1 id="nodeTitle">c) Thiết bị chuẩn bị dữ liệu</h1></header>
-<article class="iDevice_wrapper textIdevice" id="id105">
-<div class="iDevice emphasis0" >
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_emociones" id="id105">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_emociones.svg)"><h1 class="iDeviceTitle">Khối tạo tín hiệu đồng bộ</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
 <div id="ta105_135_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">* Tác dụng</span></p>
+<div class="exe-text"><div class="exe-fx exe-tabs">
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Tác dụng</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Thiết bị chuẩn bị dữ liệu (УПД) dùng để thu nhận và xử lý mã góc quay của anten, tạo ra các tín hiệu điều khiển tuỳ thuộc vào giá trị phương vị hiện hành của anten và thực hiện các hoạt động khác để trao đổi dữ liệu.</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">* Thành phần</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Thành phần</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Bộ biến đổi các mã (mảng И2ВЕ041) gồm:</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Bộ biến đổi chức năng;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Thiết bị vi xử lý.</span></p>
@@ -219,7 +223,7 @@
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Bộ biến đổi chức năng;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Thiết bị vi xử lý.</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Bộ tạo các mức (mảng И2УИ029А).</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">* Nguyên lý</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Nguyên lý hoạt động</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Trong bộ biến đổi chức năng của mảng И2ВЕ041, theo tín hiệu từ thiết bị vi xử lý của mảng này có các xung nhịp hỏi được tạo ra, các xung nhịp này đi đến bộ cảm biến vị trí góc - AVM58-N, bộ cảm biến này được đấu nối đến trục đo của thiết bị trụ quay đài rađa;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Mã góc quay anten đài rađa 24 bit được đưa ra từ bộ cảm biến vị trí góc bằng các xung nhịp này. Mã góc quay từ bộ cảm biến AVM58-N được đưa ra ở dạng mã Gray;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Trong bộ biến đổi chức năng của mảng И2ВЕ041, mã này được biến đổi thành mã nhị phân, mã này được truyền đến thiết bị vi xử lý của mảng И2ВЕ041;</span></p>
@@ -232,30 +236,14 @@
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Khi đồng thời có các dấu hiệu dừng quay anten và nối kiểm tra chức năng từ tủ 365УУ02 đi qua các bộ tạo đầu vào của mảng И2УИ029А đưa tới các đầu vào của bộ biến đổi chức năng, trong bộ biến đổi chức năng tạo ra mã phương vị giả quay anten, mã phương vị giả quay anten này tiếp sau đó được xử lý thay vào vị trí của mã nhận được từ mảng И2ВЕ041;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Việc phân tích mã phương vị sẽ được thực hiện trong bộ biến đổi chức năng, từ việc phân tích này các tín hiệu xung КТФ1 va КТФ2 được tạo ra;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Thứ tự của việc tạo ra các tín hiệu КТФ1 va КТФ2 được giải thích trên biểu đồ thời gian (Hình 5.7). Các tín hiệu được đưa đến các máy thu của đài rađa qua các bộ tạo đầu ra của mảng И2УИ029А;</span></p>
-<p style="text-align: justify;"><img src="hinh_5.7.png" alt="" width="2698" height="1199" /></p>
-<p style="text-align: center;"><strong>Hình 5.7. Biểu đồ thời gian của các tín hiệu KTФ1, KTФ2</strong></p></div>
-</div>
-</div>
-</article>
-<article class="iDevice_wrapper textIdevice" id="id106">
-<div class="iDevice emphasis0" >
-<div id="ta106_136_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Mã phương vị được truyền đi cùng với dấu hiệu nối kiểm tra chức năng và dấu hiệu của cửa sóng kiểm tra trong thành phần của mã biểu КА đến УФСС. Khi đài rađa làm việc ở vùng trên theo góc tà, mã phương vị trong thành phần của mã biểu КА được truyền đi có tính đến lượng tinh chỉnh phương vị khi đài rađa làm việc ở vùng trên theo góc tà. Giá trị của lượng tinh chỉnh này được xác định bởi kết cấu của anten và được lưu trong bộ nhớ của РПД. Thiết bị vi xử lý của Mảng И2ВА006В thực hiện thu nhận giá trị của lượng tinh chỉnh này từ  РПД trong thành phần của các thông báo nối tiếp “Lượng tinh chỉnh định hướng” và truyền giá trị của lượng tinh chỉnh đã thu nhận được đến bộ biến đổi chức năng. Thông tin về hoạt động của đài rađa ở vùng trên được đưa đến từ УФСС trong thành phần của mã biểu các dấu hiệu КПР ở dạng mã Код зон (mã các vùng). Để đồng bộ cho việc truyền mã biểu KA, tới bộ biến đổi chức năng có các xung nhịp ТИ КА từ УФСС đưa đến;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Mã phương vị được truyền đi cùng với dấu hiệu nối kiểm tra chức năng và dấu hiệu của cửa sóng kiểm tra trong thành phần của mã biểu КА đến УФСС. Khi đài rađa làm việc ở vùng trên theo góc tà, mã phương vị trong thành phần của mã biểu КА được truyền đi có tính đến lượng tinh chỉnh phương vị khi đài rađa làm việc ở vùng trên theo góc tà. Giá trị của lượng tinh chỉnh này được xác định bởi kết cấu của anten và được lưu trong bộ nhớ của РПД. Thiết bị vi xử lý của Mảng И2ВА006В thực hiện thu nhận giá trị của lượng tinh chỉnh này từ  РПД trong thành phần của các thông báo nối tiếp “Lượng tinh chỉnh định hướng” và truyền giá trị của lượng tinh chỉnh đã thu nhận được đến bộ biến đổi chức năng. Thông tin về hoạt động của đài rađa ở vùng trên được đưa đến từ УФСС trong thành phần của mã biểu các dấu hiệu КПР ở dạng mã Код зон (mã các vùng). Để đồng bộ cho việc truyền mã biểu KA, tới bộ biến đổi chức năng có các xung nhịp ТИ КА từ УФСС đưa đến;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Mã phương vị cũng được truyền trong thành phần của các mã biểu bп đến mảng И2ВА007;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Mã phương vị thu nhận được cũng được ghi lại trong thanh ghi của bộ biến đổi chức năng;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Thiết bị vi xử lý của Mảng И2ВА006В đọc theo chu kỳ các giá trị từ các thanh ghi này và phân tích chung. Mỗi khi có sự thay đổi mã phương vị đi một lượng 11,25°, thiết bị vi xử lý tạo ra một thông báo “Điểm dấu phương vị”, thông báo này được truyền đến cổng СОМ1 của РПД. Trong thành phần của các thông báo này được truyền đi cả thời gian tạo ra các thông báo;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Thời gian tạo ra các thông báo được tính toán dựa trên cơ sở dữ liệu thu nhận được từ máy thu của hệ thống GPS như sau:</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Xung đếm giây (PPS) và thông báo GGA về mã thời gian của các xung này đi qua bộ tạo mức đầu vào đến đầu vào của Mảng И2ВА006В;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Trình tự đi đến của thông tin từ máy thu GPS (Hình 5.8).</span></p>
-<p><span style="font-family: arial, helvetica, sans-serif;"><img src="hinh_5.7c.png" alt="" width="843" height="287" style="display: block; margin-left: auto; margin-right: auto;" /></span></p>
-<p style="text-align: center;"><strong><span style="font-family: arial, helvetica, sans-serif;">Hình 5.8. Biểu đồ thời gian của thông tin từ máy thu </span></strong></p></div>
-</div>
-</div>
-</article>
-<article class="iDevice_wrapper textIdevice" id="id107">
-<div class="iDevice emphasis0" >
-<div id="ta107_137_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Các thông báo về mã thời gian đi đến trong khuôn dạng NMEA gồm:</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Các thông báo về mã thời gian đi đến trong khuôn dạng NMEA gồm:</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Mã thời gian, khi xung đếm giây sau cùng được hình thành;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Các toạ độ điểm đặt đài (РЛС);</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Khi có thông báo PPS đi đến, bộ định thời tách riêng bằng chương trình trong thiết bị vi xử lý bắt đầu đếm thời gian giữ chậm. Việc đếm thời gian giữ chậm được hoàn thành vào thời điểm tạo ra thông báo “Điểm dấu phương vị”;</span></p>
@@ -265,21 +253,8 @@
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Thiết bị vi xử lý của Mảng И2ВА006В thường xuyên thực hiện việc thu nhận các thông báo “dải quạt cấm”, КРМ từ РПД. Trong thành phần của thông báo “dải quạt cấm” có chứa dữ liệu về đường phân giác và độ rộng của dải quạt cấm phát. Việc so sánh giá trị mã phương vị tức thời của anten và dữ liệu thu nhận được về dải quạt cấm đã thiết lập thường xuyên được thực hiện trong thiết bị vi xử lý. Căn cứ theo các kết quả của việc so sánh, tín hiệu nhị phân cấm phát xạ được tạo ra, tín hiệu naà qua bộ tạo mức đầu ra đi đến thiết bị tự động của Tủ 365УУ02;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Mỗi lần, sau khi thu nhận các thông báo КРМ, thiết bị vi xử lý của Mảng И2ВА006В ghi dữ liệu được truyền đi trong thành phần của các thông báo này vào các thanh ghi của bộ biến đổi chức năng:</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Giá trị suy giảm ban đầu của ВАРУ;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Dấu hiệu của cac lệnh nối các chế độ chống nhiễu (АП, А+П, ПБО НАП).</span></p></div>
-</div>
-</div>
-</article>
-<article class="iDevice_wrapper textIdevice" id="id108">
-<div class="iDevice emphasis0" >
-<div id="ta108_138_2" class="block iDevice_content">
-<div class="exe-text"><p><img src="hinh_5.9.png" alt="" width="3258" height="2211" /></p></div>
-</div>
-</div>
-</article>
-<article class="iDevice_wrapper textIdevice" id="id109">
-<div class="iDevice emphasis0" >
-<div id="ta109_139_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Bộ biến đổi chức năng bảo đảm việc truyền dữ liệu từ thanh ghi này ở  dạng mã biểu nối tiếp код РМ đến các thiết bị thu của đài ra đa - “mã PM”. Để thu được mã biểu này trong các thiết bị thu, trong bộ biến đổi chức năng tạo ra các xung nhịp ТИ РМ-ПУ. Các mã biểu và các xung nhịp đã được tạo ra đi qua các bộ tạo mức đầu ra của các mảng И2УИ029А đến các đầu ra của tủ;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Dấu hiệu của cac lệnh nối các chế độ chống nhiễu (АП, А+П, ПБО НАП).</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Bộ biến đổi chức năng bảo đảm việc truyền dữ liệu từ thanh ghi này ở  dạng mã biểu nối tiếp код РМ đến các thiết bị thu của đài ra đa - “mã PM”. Để thu được mã biểu này trong các thiết bị thu, trong bộ biến đổi chức năng tạo ra các xung nhịp ТИ РМ-ПУ. Các mã biểu và các xung nhịp đã được tạo ra đi qua các bộ tạo mức đầu ra của các mảng И2УИ029А đến các đầu ra của tủ;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Kiểm tra hoạt động của thiết bị chuẩn bị dữ liệu</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Các bài kiểm tra chức năng thường xuyên được thực hiện trong mảng  И2ВА006В. Khi phát hiện ra hỏng hóc nhờ việc kiểm tra này, sẽ tạo ra dấu hiệu hỏng hóc;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Thiết bị vi xử lý của mảng И2ВА006В thường xuyên trao đổi với РПД bằng các thông báo kiểm tra;</span></p>
@@ -298,7 +273,40 @@
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Qua mảng И2ВА006В còn thực hiện việc chuyển tiếp đến РПД các tín hiệu hỏng hóc của УФСС:</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">НЕТ ПЧ (các tín hiệu ПЧ không đi đến tủ);</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">НЕИСПРАВНОСТЬ СВ038 (hỏng CB038);</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">НЕИСПРАВНОСТЬ СВ039 (hỏng CB039).</span></p></div>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">НЕИСПРАВНОСТЬ СВ039 (hỏng CB039).</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">Biểu đồ thời gian</span></h2>
+<h2><span style="font-family: arial, helvetica, sans-serif;">Sơ đồ chức năng</span></h2>
+</div>
+<p style="text-align: justify;"><img src="hinh_5.7.png" alt="" width="2698" height="1199" /></p>
+<p style="text-align: center;"><strong>Hình 5.7. Biểu đồ thời gian của các tín hiệu KTФ1, KTФ2</strong></p></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_exp_competenciadigital" id="id106">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_exp_competenciadigital.svg)"><h1 class="iDeviceTitle">Biểu đồ thời gian</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
+<div id="ta106_136_2" class="block iDevice_content">
+<div class="exe-text"><p style="text-align: justify;"></p>
+<p><span style="font-family: arial, helvetica, sans-serif;"><img src="hinh_5.7c.png" alt="" width="843" height="287" style="display: block; margin-left: auto; margin-right: auto;" /></span></p>
+<p style="text-align: center;"><strong><span style="font-family: arial, helvetica, sans-serif;">Hình 5.8. Biểu đồ thời gian của thông tin từ máy thu </span></strong></p></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_exp_competenciadigital" id="id108">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_exp_competenciadigital.svg)"><h1 class="iDeviceTitle">Sơ đồ chức năng</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
+<div id="ta108_138_2" class="block iDevice_content">
+<div class="exe-text"><p><img src="hinh_5.9.png" alt="" width="3258" height="2211" /></p></div>
+</div>
+</div>
 </div>
 </div>
 </article>

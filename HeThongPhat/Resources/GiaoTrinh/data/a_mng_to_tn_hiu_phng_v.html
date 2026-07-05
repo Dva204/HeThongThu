@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <link rel="stylesheet" type="text/css" href="base.css" />
+<link rel="stylesheet" type="text/css" href="exe_effects.css" />
 <link rel="stylesheet" type="text/css" href="content.css" />
 <link rel="stylesheet" type="text/css" href="nav.css" />
 <meta http-equiv="content-type" content="text/html;  charset=utf-8" />
@@ -11,6 +12,7 @@
 <meta name="generator" content="eXeLearning 2.9 - exelearning.net" />
 <!--[if lt IE 9]><script type="text/javascript" src="exe_html5.js"></script><![endif]-->
 <script type="text/javascript" src="exe_jquery.js"></script>
+<script type="text/javascript" src="exe_effects.js"></script>
 <script type="text/javascript" src="common_i18n.js"></script>
 <script type="text/javascript" src="common.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,7 +56,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_2_h_thng_anten_ng_truyn_sng.html" class="no-ch">Chương 2: HỆ THỐNG ANTEN, ĐƯỜNG TRUYỀN SÓNG</a></li>
    <li><a href="i_tc_dng_tnh_nng_thnh_phn0.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
    <ul class="other-section">
@@ -85,7 +86,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan0.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp0.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp0.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_3_h_thng_pht.html" class="no-ch">Chương 3: HỆ THỐNG PHÁT</a></li>
    <li><a href="i_tc_dng_tnh_nng_thnh_phn1.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
    <ul class="other-section">
@@ -136,7 +136,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan1.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp1.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp1.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_4_h_thng_thu.html" class="daddy">Chương 4: HỆ THỐNG THU</a>
    <ul class="other-section">
       <li><a href="i_tc_dng_tnh_nng_thnh_phn2.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
@@ -169,6 +168,8 @@
       </li>
    </ul>
    </li>
+   <li><a href="trc_nghim_khch_quan2.html" class="no-ch">Trắc nghiệm khách quan</a></li>
+   <li><a href="cu_hi_n_tp2.html" class="no-ch">Câu hỏi ôn tập</a></li>
    <li class="current-page-parent"><a href="chng_5_h_thng_x_l_tn_hiu_v_d_liu.html" class="current-page-parent daddy">Chương 5: HỆ THỐNG XỬ LÝ TÍN HIỆU VÀ DỮ LIỆU</a>
    <ul>
       <li><a href="i_tc_dng_tnh_nng_thnh_phn3.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
@@ -193,9 +194,8 @@
       </li>
    </ul>
    </li>
-   <li><a href="trc_nghim_khch_quan2.html" class="no-ch">Trắc nghiệm khách quan</a></li>
-   <li><a href="cu_hi_n_tp2.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp2.html" class="no-ch">Hướng dẫn ôn tập</a></li>
+   <li><a href="trc_nghim_khch_quan3.html" class="no-ch">Trắc nghiệm khách quan</a></li>
+   <li><a href="cu_hi_n_tp3.html" class="no-ch">Câu hỏi ôn tập</a></li>
 </ul>
 </nav>
 <div id='topPagination'>
@@ -206,57 +206,80 @@
 <div id="main-wrapper">
 <section id="main">
 <header id="nodeDecoration"><h1 id="nodeTitle">a) Mảng tạo tín hiệu phương vị</h1></header>
-<article class="iDevice_wrapper textIdevice" id="id98">
-<div class="iDevice emphasis0" >
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_rep_lee" id="id98">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_rep_lee.svg)"><h1 class="iDeviceTitle">Tác dụng, thành phần, cấu tạo</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
 <div id="ta98_128_2" class="block iDevice_content">
-<div class="exe-text"><p><span style="font-family: arial, helvetica, sans-serif;">* Tác dụng</span></p>
+<div class="exe-text"><div class="exe-fx exe-tabs">
+<h2><span style="font-family: arial, helvetica, sans-serif;">Tác dụng</span></h2>
 <p><span style="font-family: arial, helvetica, sans-serif;">Mảng tạo tín hiệu phương vị được dùng để tạo ra các tín hiệu định vị nguồn nhiễu cho từng kênh góc tà khi nhiễu tạp tích cực tác động lên đài rađa trong trường hợp mức tạp trong kênh chính vượt quá mức tạp trong kênh bổ trợ.</span></p>
-<p><span style="font-family: arial, helvetica, sans-serif;">* Thành phần</span></p>
+<h2><span style="font-family: arial, helvetica, sans-serif;">Thành phần</span></h2>
 <p><span style="font-family: arial, helvetica, sans-serif;">- Mảng tạo tín hiệu phương vị là mảng И2ПВ020 (Hình 5.4);</span></p>
 <p><span style="font-family: arial, helvetica, sans-serif;">- Thành phần chức năng của mảng И2ПВ020 (Hình 5.5):</span></p>
 <p><span style="font-family: arial, helvetica, sans-serif;">+ Bộ lọc F;</span></p>
 <p><span style="font-family: arial, helvetica, sans-serif;">+ Hai bộ biến đổi tương tự - số (АЦП) bốn kênh;</span></p>
-<p><span style="font-family: arial, helvetica, sans-serif;">+ Bộ biến đổi chức năng.</span></p></div>
+<p><span style="font-family: arial, helvetica, sans-serif;">+ Bộ biến đổi chức năng.</span></p>
+<h2><span style="font-family: arial, helvetica, sans-serif;">Cấu tạo</span></h2>
+</div></div>
+</div>
+</div>
 </div>
 </div>
 </article>
-<article class="iDevice_wrapper textIdevice" id="id99">
-<div class="iDevice emphasis0" >
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_exp_competenciadigital" id="id99">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_exp_competenciadigital.svg)"><h1 class="iDeviceTitle">Cấu tạo Khối tạo tín hiệu đồng bộ</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
 <div id="ta99_129_2" class="block iDevice_content">
 <div class="exe-text"><p><img src="hinh_5.4.png" alt="" width="862" height="615" style="display: block; margin-left: auto; margin-right: auto;" /></p>
 <p style="text-align: center;"><strong><span style="font-family: arial, helvetica, sans-serif;">Hình 5.4. Khối tạo tín hiệu đồng bộ trong tủ 365УУ02</span></strong></p>
-<p style="text-align: center;"><span style="font-family: arial, helvetica, sans-serif;">1. Mảng tạo tín hiệu phương vị (mảng И2ПВ020); 2. Mảng xử lý các tín hiệu nhận biết và tính toán toạ độ (mảng И2ВА007); </span></p>
-<p style="text-align: center;"><span style="font-family: arial, helvetica, sans-serif;">3. Bộ tạo các thông báo (mảng И2ВА006В); 4. Bộ tạo các mức (mảng И2УИ029А); 5. Bộ biến đổi các mã (mảng И2ВЕ041).</span></p></div>
+<p style="text-align: center;"><span style="font-family: arial, helvetica, sans-serif;">1. Mảng tạo tín hiệu phương vị (mảng И2ПВ020); 2. Mảng xử lý các tín hiệu nhận biết và tính toán toạ độ (mảng И2ВА007); <br /></span><span style="font-family: arial, helvetica, sans-serif;">3. Bộ tạo các thông báo (mảng И2ВА006В); 4. Bộ tạo các mức (mảng И2УИ029А); 5. Bộ biến đổi các mã (mảng И2ВЕ041).</span></p></div>
+</div>
+</div>
 </div>
 </div>
 </article>
-<article class="iDevice_wrapper textIdevice" id="id100">
-<div class="iDevice emphasis0" >
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_rep_lee" id="id100">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_rep_lee.svg)"><h1 class="iDeviceTitle">Nguyên lý hoạt động mảng tạo tín hiệu phương vị</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
 <div id="ta100_130_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">* Nguyên lý</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Tín hiệu nhiễu tạp trung tần ПОК, ПДК thu được từ anten chính và anten chế áp từ đầu ra 4 kênh góc tà khối 354ПY04 hệ thống thu được đưa tới đầu vào mảng tạo tín hiệu phương vị định hướng nguồn nhiễu</span></p>
+<div class="exe-text"><div class="exe-fx exe-accordion">
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Tín hiệu nhiễu tạp trung tần ПОК, ПДК thu được từ anten chính và anten chế áp từ đầu ra 4 kênh góc tà khối 354ПY04 hệ thống thu được đưa tới đầu vào mảng tạo tín hiệu phương vị định hướng nguồn nhiễu</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Tín hiệu nhiễu tạp ПОК đầu ra kênh chính đài rađa được đưa qua 4 bộ lọc F, cộng hưởng ở tần số trung tần, đưa đến bộ АЦП thứ nhất;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Đến bộ biến đổi tương tự - số АЦП thứ hai có các tín hiệu nhiễu tạp ПДК từ các đầu ra 4 kênh góc tà của kênh bổ trợ (ПБО).</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Tại bộ biến đổi tương tự - số (АЦП), tín hiệu được rời rạc hóa theo thời gian và lượng tử hóa theo biên độ, tạo ra tín hiệu số mã nhị phân;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Tín hiệu đầu ra bộ biến đổi tương tự - số АЦП, được đưa tới bộ biến đổi chức năng. Đồng thời đưa đến bộ biến đổi chức năng còn có xung kích ИЗ.П-1 và dấu hiệu nhiễu tạp. Các dấu hiệu nhiễu tạp gồm có:</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Tại bộ biến đổi tương tự - số (АЦП), tín hiệu được rời rạc hóa theo thời gian và lượng tử hóa theo biên độ, tạo ra tín hiệu số mã nhị phân;</span></h2>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Tín hiệu đầu ra bộ biến đổi tương tự - số АЦП, được đưa tới bộ biến đổi chức năng. Đồng thời đưa đến bộ biến đổi chức năng còn có xung kích ИЗ.П-1 và dấu hiệu nhiễu tạp. Các dấu hiệu nhiễu tạp gồm có:</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ ПШАП1 là dấu hiệu phát hiện ra nhiễu tạp tích cực trong kênh góc tà thứ nhất của đài rađa;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ ПШАП2 là dấu hiệu phát hiện ra nhiễu tạp tích cực trong kênh góc tà thứ hai của đài rađa;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ ПШАП3 là dấu hiệu phát hiện ra nhiễu tạp tích cực trong kênh góc tà thứ ba của đài rađa;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ ПШАП4 là dấu hiệu phát hiện ra nhiễu tạp tích cực trong kênh góc tà thứ tư của đài rađa.</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Việc tạo ra các tín hiệu định hướng nguồn nhiễu được thực hiện trong khoảng thời gian của mỗi chùm xung thăm dò theo tần số. Độ rộng của chùm này được xác định bởi chế độ kích của đài rađa;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Bộ biến đổi chức năng:</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Việc tạo ra các tín hiệu định hướng nguồn nhiễu được thực hiện trong khoảng thời gian của mỗi chùm xung thăm dò theo tần số. Độ rộng của chùm này được xác định bởi chế độ kích của đài rađa;</span></h2>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Bộ biến đổi chức năng:</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Được thực hiện trên các vi mạch lô gic khả trình. Khi có đồng thời các tín hiệu đưa đến, bộ biến đổi chức năng thực hiện trừ tín hiệu nhiễu tạp thu được từ anten chính với anten chế áp, lúc này, việc xử lý các tín hiệu tạp trong mảng được thực hiện lần lượt cho tất cả bốn kênh góc tà;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Đồng thời, bộ biến đổi chức năng thực hiện tích lũy kết quả phép trừ có tính đến dấu hiệu nhiễu trong thời gian tác động của xung ИЗ.П-1. Dấu dương của kết quả tích luỹ, có nghĩa là trong khoảng thời gian của chùm xung có nhiễu tạp tích cực tác động lên cánh sóng chính của giản đồ hướng anten đài rađa. Dấu này chính là dấu hiệu của nhiễu - dấu hiệu П;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Đầu ra bộ biến đổi chức năng là các mã có chứa thông tin về mức các tín hiệu định hướng nguồn nhiễu đối với tất cả các kênh góc tà trong suốt thời gian của chùm xung thăm dò cuối cùng, được đưa tới thiết bị tính toán tọa độ ở mỗi lần thay đổi tần số lặp, và đồng thời với việc truyền trong thiết bị tạo tín hiệu pêlêng sẽ thực hiện việc xóa các kết quả tích lũy;    </span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Khi không có một dấu hiệu ПШАП nào trong suốt 8 chu kỳ của xung ИЗ.П-1 đưa đến, trong bộ biến đổi chức năng sẽ đưa ra quyết định rằng không có nhiễu tạp, và sẽ tạo ra các tín hiệu điều khiển bộ tạo các tín hiệu kiểm tra để tạo tín hiệu kiểm tra КОД1. Trong trường hợp không tương ứng, bộ biến đổi chức năng sẽ tạo ra tín hiệu hỏng hóc НЕИСПР П (hỏng thiết bị định hướng nguồn nhiễu) từ mảng И2ПВ020 sẽ được truyền đi trong thành phần của thông báo kiểm tra tới bộ xử lý dữ liệu rađa (354ЦУ03Г). Tín hiệu hỏng hóc cũng được tạo ra, nếu như không có các xung ИЗ.П-1 đi đến đầu vào của mảng trong toàn bộ chu kỳ lặp xung.</span></p></div>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Khi không có một dấu hiệu ПШАП nào trong suốt 8 chu kỳ của xung ИЗ.П-1 đưa đến, trong bộ biến đổi chức năng sẽ đưa ra quyết định rằng không có nhiễu tạp, và sẽ tạo ra các tín hiệu điều khiển bộ tạo các tín hiệu kiểm tra để tạo tín hiệu kiểm tra КОД1. Trong trường hợp không tương ứng, bộ biến đổi chức năng sẽ tạo ra tín hiệu hỏng hóc НЕИСПР П (hỏng thiết bị định hướng nguồn nhiễu) từ mảng И2ПВ020 sẽ được truyền đi trong thành phần của thông báo kiểm tra tới bộ xử lý dữ liệu rađa (354ЦУ03Г). Tín hiệu hỏng hóc cũng được tạo ra, nếu như không có các xung ИЗ.П-1 đi đến đầu vào của mảng trong toàn bộ chu kỳ lặp xung.</span></p>
+</div></div>
+</div>
+</div>
 </div>
 </div>
 </article>
-<article class="iDevice_wrapper textIdevice" id="id101">
-<div class="iDevice emphasis0" >
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_exp_competenciadigital" id="id101">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_exp_competenciadigital.svg)"><h1 class="iDeviceTitle">Sơ đồ chức năng</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
 <div id="ta101_131_2" class="block iDevice_content">
 <div class="exe-text"><p><img src="hinh_5.5.png" alt="" width="3244" height="2086" /></p>
 <p style="text-align: center;"><span style="font-family: arial, helvetica, sans-serif;"><strong>Hình 5.5. Sơ đồ chức năng của mảng tạo tín hiệu phương vị</strong></span></p></div>
+</div>
+</div>
 </div>
 </div>
 </article>

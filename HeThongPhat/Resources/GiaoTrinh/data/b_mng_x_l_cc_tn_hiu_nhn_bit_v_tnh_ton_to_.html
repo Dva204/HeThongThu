@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <link rel="stylesheet" type="text/css" href="base.css" />
+<link rel="stylesheet" type="text/css" href="exe_effects.css" />
 <link rel="stylesheet" type="text/css" href="content.css" />
 <link rel="stylesheet" type="text/css" href="nav.css" />
 <meta http-equiv="content-type" content="text/html;  charset=utf-8" />
@@ -11,6 +12,7 @@
 <meta name="generator" content="eXeLearning 2.9 - exelearning.net" />
 <!--[if lt IE 9]><script type="text/javascript" src="exe_html5.js"></script><![endif]-->
 <script type="text/javascript" src="exe_jquery.js"></script>
+<script type="text/javascript" src="exe_effects.js"></script>
 <script type="text/javascript" src="common_i18n.js"></script>
 <script type="text/javascript" src="common.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,7 +56,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_2_h_thng_anten_ng_truyn_sng.html" class="no-ch">Chương 2: HỆ THỐNG ANTEN, ĐƯỜNG TRUYỀN SÓNG</a></li>
    <li><a href="i_tc_dng_tnh_nng_thnh_phn0.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
    <ul class="other-section">
@@ -85,7 +86,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan0.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp0.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp0.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_3_h_thng_pht.html" class="no-ch">Chương 3: HỆ THỐNG PHÁT</a></li>
    <li><a href="i_tc_dng_tnh_nng_thnh_phn1.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
    <ul class="other-section">
@@ -136,7 +136,6 @@
    </li>
    <li><a href="trc_nghim_khch_quan1.html" class="no-ch">Trắc nghiệm khách quan</a></li>
    <li><a href="cu_hi_n_tp1.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp1.html" class="no-ch">Hướng dẫn ôn tập</a></li>
    <li><a href="chng_4_h_thng_thu.html" class="daddy">Chương 4: HỆ THỐNG THU</a>
    <ul class="other-section">
       <li><a href="i_tc_dng_tnh_nng_thnh_phn2.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
@@ -169,6 +168,8 @@
       </li>
    </ul>
    </li>
+   <li><a href="trc_nghim_khch_quan2.html" class="no-ch">Trắc nghiệm khách quan</a></li>
+   <li><a href="cu_hi_n_tp2.html" class="no-ch">Câu hỏi ôn tập</a></li>
    <li class="current-page-parent"><a href="chng_5_h_thng_x_l_tn_hiu_v_d_liu.html" class="current-page-parent daddy">Chương 5: HỆ THỐNG XỬ LÝ TÍN HIỆU VÀ DỮ LIỆU</a>
    <ul>
       <li><a href="i_tc_dng_tnh_nng_thnh_phn3.html" class="daddy">I. TÁC DỤNG, TÍNH NĂNG, THÀNH PHẦN</a>
@@ -193,9 +194,8 @@
       </li>
    </ul>
    </li>
-   <li><a href="trc_nghim_khch_quan2.html" class="no-ch">Trắc nghiệm khách quan</a></li>
-   <li><a href="cu_hi_n_tp2.html" class="no-ch">Câu hỏi ôn tập</a></li>
-   <li><a href="hng_dn_n_tp2.html" class="no-ch">Hướng dẫn ôn tập</a></li>
+   <li><a href="trc_nghim_khch_quan3.html" class="no-ch">Trắc nghiệm khách quan</a></li>
+   <li><a href="cu_hi_n_tp3.html" class="no-ch">Câu hỏi ôn tập</a></li>
 </ul>
 </nav>
 <div id='topPagination'>
@@ -206,24 +206,53 @@
 <div id="main-wrapper">
 <section id="main">
 <header id="nodeDecoration"><h1 id="nodeTitle">b) Mảng xử lý các tín hiệu nhận biết và tính toán toạ độ</h1></header>
-<article class="iDevice_wrapper textIdevice" id="id102">
-<div class="iDevice emphasis0" >
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_emociones" id="id102">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_emociones.svg)"><h1 class="iDeviceTitle">Tác dụng, thành phần</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
 <div id="ta102_132_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">* Tác dụng</span></p>
+<div class="exe-text"><div class="exe-fx exe-tabs">
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;"> Tác dụng</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Xử lý các tín hiệu đầu ra của máy hỏi nhận biết với đầu ra tương tự;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Thu nhận thông tin từ thiết bị tạo các tín hiệu định vị nguồn nhiễu, tính toán các hướng phương vị cho từng kênh góc tà riêng biệt và truyền các tín hiệu định hướng nguồn nhiễu đến 354ЦУ03Г.</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">* Thành phần</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;"> Thành phần</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Mảng xử lý các tín hiệu nhận biết, tính toán toạ độ là mảng И2ВА007 (Hình 5.4);</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Thành phần chức năng của mảng И2ПВ020 (Hình 5.6):</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Thiết bị xử lý sơ bộ các tín hiệu;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Thiết bị vi xử lý;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Bộ cân chỉnh đầu vào, đầu ra.</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">* Nguyên lý</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Các xung nhịp ТИ 2MHz được tạo ra từ các tín hiệu đầu ra của máy phát xung 8MHz, điều này được thực hiện trong thiết bị xử lý sơ bộ các tín hiệu. Các xung nhịp này được truyền đến bộ tạo các thông báo (mảng И2ВА006В);</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Khi có tín hiệu đồng bộ từ УФСС (xung ИЗ.7) đi qua bộ cân chỉnh đầu vào đến thiết bị xử lý sơ bộ các tín hiệu, các xung nhịp sẽ truyền các mã bо và mã bп từ mảng И2ВА006В đến mảng xử lý các tín hiệu nhận biết, tính toán toạ độ (mảng И2ВА007)</span></p>
+</div></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_exp_competenciadigital" id="id103">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_exp_competenciadigital.svg)"><h1 class="iDeviceTitle">Sơ đồ chức năng</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
+<div id="ta103_133_2" class="block iDevice_content">
+<div class="exe-text"><p style="text-align: justify;"><img src="hinh_5.6.png" alt="" width="3257" height="2098" /></p>
+<p style="text-align: center;"><strong>Hình 5.6. Sơ đồ chức năng mảng xử lý các tín hiệu nhận biết và tính toán toạ độ</strong></p></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="iDevice_wrapper textIdevice em_iDevice em_iDevice_udl_exp_lee" id="id104">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header" style="background-image:url(icon_udl_exp_lee.svg)"><h1 class="iDeviceTitle">Nguyên lý hoạt động</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
+<div id="ta104_134_2" class="block iDevice_content">
+<div class="exe-text"><div class="exe-fx exe-accordion">
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Các xung nhịp ТИ 2MHz được tạo ra từ các tín hiệu đầu ra của máy phát xung 8MHz, điều này được thực hiện trong thiết bị xử lý sơ bộ các tín hiệu. Các xung nhịp này được truyền đến bộ tạo các thông báo (mảng И2ВА006В);</span></h2>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Khi có tín hiệu đồng bộ từ УФСС (xung ИЗ.7) đi qua bộ cân chỉnh đầu vào đến thiết bị xử lý sơ bộ các tín hiệu, các xung nhịp sẽ truyền các mã bо và mã bп từ mảng И2ВА006В đến mảng xử lý các tín hiệu nhận biết, tính toán toạ độ (mảng И2ВА007)</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Mã bо, mã này có chứa các thông tin về phương vị hiện hành của anten và được sử dụng để tính toán toạ độ của các tín hiệu trả lời nhận biết;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Mã bп, mã này có chứa thông tin về phương vị hiện hành của anten đài ra đa có tính đến lượng tinh chỉnh bù cho sự xê dịch phương vị ở các vùng theo các góc tà và mã này cũng được sử dụng để tính toán các hướng phương vị.</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Từ máy hỏi mặt đất (НРЗ) đến các đầu vào của mảng И2ВА007 đưa đến các tín hiệu sau:</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Từ máy hỏi mặt đất (НРЗ) đến các đầu vào của mảng И2ВА007 đưa đến các tín hiệu sau:</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Tín hiệu nhận biết chung OO;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Tín hiệu nhận biết bảo đảm ГО;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Dấu hiệu của tín hiệu nhận biết cá nhân ПИО;</span></p>
@@ -231,36 +260,26 @@
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Tín hiệu bắt đầu chùm phương vị НАП;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Tín hiệu kết thúc chùm phương vị КАП;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Thông báo về các mã nhận được từ máy hỏi НРЗ về số hiệu máy bay và độ cao khí áp.</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Việc thu nhận và xử lý các tín hiệu này được đồng bộ bằng các tín hiệu ИЗ.ОП, ТИ.ОП từ thiết bị УФСС (thiết bị tạo các tín hiệu đồng bộ) qua bộ cân chỉnh đầu vào đến thiết bị xử lý sơ bộ các tín hiệu;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Căn cứ theo các tín hiệu bắt đầu chùm phương vị НАП và kết thúc chùm phương vị КАП, trong mảng И2ВА007 sẽ tính toán các toạ độ của các tín hiệu trả lời nhận biết của đối tượng trên không (BO). Khi đó, cự ly của các tín hiệu nhận biết đối tượng trên không (BO) được xác định theo độ giữ chậm thời điểm đến của các tín hiệu НАП và КАП so với xung kích ИЗ0;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Phương vị đầu chùm của tín hiệu trả lời nhận biết của BO được xác định bằng cách ghi vị trí phương vị của anten tại thời điểm có tín hiệu НАП đi đến;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Phương vị cuối chùm được xác định bằng cách ghi giá trị vị trí phương vị của anten tại thời điểm có tín hiệu КАП đi đến;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Phương vị của tín hiệu trả lời nhận biết đối tượng trên không (BO) được xác định như giá trị trung bình giữa vị trí phương vị của anten ở đầu chùm và vị trí phương vị  của anten ở cuối chùm;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Thông tin về các toạ độ phương vị và cự ly được xác định bằng cách như trên của các tín hiệu trả lời nhận biết của BO đi từ mảng И2ВА007 đến РПД ở dạng các thông báo nối tiếp “điểm dấu nhận biết”;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Nếu như tại thời điểm có tín hiệu “НАП” đi đến, từ máy hỏi có các tín hiệu ГО, ПИО hoặc ПБ đi đến, thì các dấu hiệu tương ứng sẽ được truyền trong thành phần của thông báo đưa đến РПД (bộ xử lý các dữ liệu rađa);</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Khi từ máy hỏi (НРЗ) có các thông báo của thông tin chuyến bay (ИЧПИ) đi đến, trong mảng И2ВА007 tách các mã thông tin chuyến bay của đối tượng trên không gồm có số hiệu của máy bay, độ cao khí áp và lượng nhiên liệu còn tồn;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Lúc này, cự ly của đối tượng trên không, sẽ được xác định theo độ giữ chậm của thời điểm đến của thông báo ИЧПИ so với xung kích ИЗ.ОП. Sau đó, các mã thông tin chuyến bay của đối tượng trên không đã được tách ra sẽ được đồng nhất (hợp nhất) với các toạ độ của các tín hiệu trả lời theo các giá trị của các mã cự ly;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Kết quả của việc đồng nhất là, trong thành phần của các thông báo “điểm dấu nhận biết”, các thông báo này được truyền đến 354ЦУ03Г (bộ xử lý dữ liệu rađa) cùng với các toạ độ đã được tính toán của các tín hiệu trả lời nhận biết, các mã thông tin chuyến bay đã được tách ra;</span></p></div>
-</div>
-</div>
-</article>
-<article class="iDevice_wrapper textIdevice" id="id103">
-<div class="iDevice emphasis0" >
-<div id="ta103_133_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><img src="hinh_5.6.png" alt="" width="3257" height="2098" /></p>
-<p style="text-align: center;"><strong>Hình 5.6. Sơ đồ chức năng mảng xử lý các tín hiệu nhận biết và tính toán toạ độ</strong></p></div>
-</div>
-</div>
-</article>
-<article class="iDevice_wrapper textIdevice" id="id104">
-<div class="iDevice emphasis0" >
-<div id="ta104_134_2" class="block iDevice_content">
-<div class="exe-text"><p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Đối với tín hiệu định hướng nguồn nhiễu</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Xử lý tín hiệu</span></h2>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Việc thu nhận và xử lý các tín hiệu này được đồng bộ bằng các tín hiệu ИЗ.ОП, ТИ.ОП từ thiết bị УФСС (thiết bị tạo các tín hiệu đồng bộ) qua bộ cân chỉnh đầu vào đến thiết bị xử lý sơ bộ các tín hiệu;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Căn cứ theo các tín hiệu bắt đầu chùm phương vị НАП và kết thúc chùm phương vị КАП, trong mảng И2ВА007 sẽ tính toán các toạ độ của các tín hiệu trả lời nhận biết của đối tượng trên không (BO). Khi đó, cự ly của các tín hiệu nhận biết đối tượng trên không (BO) được xác định theo độ giữ chậm thời điểm đến của các tín hiệu НАП và КАП so với xung kích ИЗ0;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Phương vị đầu chùm của tín hiệu trả lời nhận biết của BO được xác định bằng cách ghi vị trí phương vị của anten tại thời điểm có tín hiệu НАП đi đến;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Phương vị cuối chùm được xác định bằng cách ghi giá trị vị trí phương vị của anten tại thời điểm có tín hiệu КАП đi đến;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Phương vị của tín hiệu trả lời nhận biết đối tượng trên không (BO) được xác định như giá trị trung bình giữa vị trí phương vị của anten ở đầu chùm và vị trí phương vị  của anten ở cuối chùm;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Thông tin về các toạ độ phương vị và cự ly được xác định bằng cách như trên của các tín hiệu trả lời nhận biết của BO đi từ mảng И2ВА007 đến РПД ở dạng các thông báo nối tiếp “điểm dấu nhận biết”;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Nếu như tại thời điểm có tín hiệu “НАП” đi đến, từ máy hỏi có các tín hiệu ГО, ПИО hoặc ПБ đi đến, thì các dấu hiệu tương ứng sẽ được truyền trong thành phần của thông báo đưa đến РПД (bộ xử lý các dữ liệu rađa);</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Khi từ máy hỏi (НРЗ) có các thông báo của thông tin chuyến bay (ИЧПИ) đi đến, trong mảng И2ВА007 tách các mã thông tin chuyến bay của đối tượng trên không gồm có số hiệu của máy bay, độ cao khí áp và lượng nhiên liệu còn tồn;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Lúc này, cự ly của đối tượng trên không, sẽ được xác định theo độ giữ chậm của thời điểm đến của thông báo ИЧПИ so với xung kích ИЗ.ОП. Sau đó, các mã thông tin chuyến bay của đối tượng trên không đã được tách ra sẽ được đồng nhất (hợp nhất) với các toạ độ của các tín hiệu trả lời theo các giá trị của các mã cự ly;</span></p>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Kết quả của việc đồng nhất là, trong thành phần của các thông báo “điểm dấu nhận biết”, các thông báo này được truyền đến 354ЦУ03Г (bộ xử lý dữ liệu rađa) cùng với các toạ độ đã được tính toán của các tín hiệu trả lời nhận biết, các mã thông tin chuyến bay đã được tách ra;</span></p>
+<h2 style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">- Đối với tín hiệu định hướng nguồn nhiễu</span></h2>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Việc xác định tọa độ các tín hiệu pêlêng được thực hiện nhờ thiết bị xử lý trong mảng И2ВА007, trong thời gian tác động của xung ИЗ.F đưa tới. Khi có xung ИЗ.F từ tủ tạo tín hiệu đồng bộ đưa tới, thiết bị sơ bộ sẽ thu nhận các tín hiệu định hướng nguồn nhiễu từ УФСП thông qua các xung nhịp TИ theo các kênh nhập đồng bộ;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Khi có tín hiệu pê lêng từ И2ПB020 đưa tới, trong thiết bị xử lý thực hiện ghi mã phương vị nhận được và đọc ra các tín hiệu để xử lý các thông tin về nhiễu trong các mã biểu đối với từng kênh góc tà;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Đối với từng búp sóng trong góc tà, việc xử lý theo tiêu chuẩn K/P trong vài chu kỳ của xung ИЗ.F. Trong đó K là số chùm xung có dấu hiệu nhiễu, P số chùm xung được phân tích;</span></p>
 <p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Khi thỏa mãn tiêu chuẩn phát hiện chùm nhiễu (có dấu hiệu của nhiễu ở K chùm trong P chùm được phân tích), thiết bị vi xử lý sẽ đọc mã phương vị và ghi nhận nó như là phương vị điểm đầu của nhiễu. Sự thỏa mãn tiêu chuẩn K/ P sẽ được tiếp tục sau khi kết thúc các chùm tiếp theo;</span></p>
-<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Khi không đạt tiêu chuẩn phát hiện, thiết bị vi xử lý sẽ ghi nhận mã phương vị này như là mã phương vị kết thúc chùm nhiễu. Từ đó, hướng đến từng máy phát nhiễu được xác định trong thiết bị vi xử lý như là giá trị trung bình giữa các mã phương vị điểm đầu và điểm cuối của nhiễu; cường độ của nhiễu được xác định như là độ rộng của chùm nhiễu, có nghĩa là như hiệu giữa các mã phương vị điểm đầu và điểm cuối của nhiễu. Các tham số của nhiễu được xác định như trên được truyền đến khối xử lý dữ liệu (khối 354ЦУ03Г) ở dạng các thông báo nối tiếp.</span></p></div>
+<p style="text-align: justify;"><span style="font-family: arial, helvetica, sans-serif;">+ Khi không đạt tiêu chuẩn phát hiện, thiết bị vi xử lý sẽ ghi nhận mã phương vị này như là mã phương vị kết thúc chùm nhiễu. Từ đó, hướng đến từng máy phát nhiễu được xác định trong thiết bị vi xử lý như là giá trị trung bình giữa các mã phương vị điểm đầu và điểm cuối của nhiễu; cường độ của nhiễu được xác định như là độ rộng của chùm nhiễu, có nghĩa là như hiệu giữa các mã phương vị điểm đầu và điểm cuối của nhiễu. Các tham số của nhiễu được xác định như trên được truyền đến khối xử lý dữ liệu (khối 354ЦУ03Г) ở dạng các thông báo nối tiếp.</span></p>
+</div></div>
+</div>
+</div>
 </div>
 </div>
 </article>
