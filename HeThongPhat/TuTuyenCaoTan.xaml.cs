@@ -7,14 +7,14 @@ using System.Windows.Shapes;
 
 namespace HeThongPhat
 {
-    public partial class TuTTH : UserControl
+    public partial class TuTuyenCaoTan : UserControl
     {
         public event EventHandler EndButtonClicked;
         private Storyboard _sb;
         private bool _isPaused;
         private MediaPlayer _audioPlayer = new MediaPlayer();
 
-        public TuTTH()
+        public TuTuyenCaoTan()
         {
             InitializeComponent();
             ResetAll();

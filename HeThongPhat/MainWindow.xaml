@@ -5,44 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HeThongPhat"
         mc:Ignorable="d"
-        Title="Hệ thống Quản lý - Khoa RaĐa" Height="750" Width="1300"
-        Icon="/Assets/logo.ico"
+        Title="Hệ thống thu - Khoa RaĐa" Height="750" Width="1300"
+        Icon="/HeThongPhat;component/Assets/logo.ico"
         WindowStartupLocation="CenterScreen" WindowState="Maximized"
         WindowStyle="SingleBorderWindow"
-        ResizeMode="CanResize">
+        ResizeMode="CanResize" MinWidth="640" MinHeight="480">
     <Window.Background>
-        <ImageBrush ImageSource="pack://application:,,,/HeThongPhat;component/Assets/Background2.webp"
-                Stretch="Fill"
-                ViewportUnits="RelativeToBoundingBox"
-                Viewport="0,0.1,1,1"/>
+        <ImageBrush ImageSource="/HeThongPhat;component/Assets/Background.png" Stretch="Fill"
+                    ViewportUnits="RelativeToBoundingBox" Viewport="0,0.1,1,1"/>
     </Window.Background>
-
     <Window.Resources>
-        <Style x:Key="SidebarItemStyle" TargetType="Border">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="CornerRadius" Value="10"/>
-            <Setter Property="Padding" Value="15"/>
-            <Setter Property="Margin" Value="15,0,15,10"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#D1E7DD"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
-        <Style x:Key="SidebarExitStyle" TargetType="Border">
-            <Setter Property="Background" Value="#FFE4E1"/>
-            <Setter Property="CornerRadius" Value="10"/>
-            <Setter Property="Padding" Value="15"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#FFB3B3"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
         <Style x:Key="RadarCardStyle" TargetType="Border">
             <Setter Property="Background" Value="White"/>
             <Setter Property="CornerRadius" Value="15"/>
@@ -65,228 +37,206 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
-    </Window.Resources>
-
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="10*"/>
-            <ColumnDefinition Width="25*"/>
-            <ColumnDefinition Width="1118*"/>
-            <ColumnDefinition Width="147*"/>
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="230"/>
-            <RowDefinition Height="35"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <Border Grid.Row="0" CornerRadius="0,0,20,20" Grid.ColumnSpan="4">
-            <Border.Background>
-                <ImageBrush ImageSource="pack://application:,,,/HeThongPhat;component/Assets/Banner.png" Stretch="UniformToFill" AlignmentX="Center" AlignmentY="Top"/>
-            </Border.Background>
-
-            <Border.Effect>
-                <DropShadowEffect BlurRadius="20" ShadowDepth="5" Color="Black" Opacity="0.3"/>
-            </Border.Effect>
-
-            <Grid Margin="30,0,0,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <Border Grid.Column="0" Width="100" Height="100" CornerRadius="50" BorderBrush="White" BorderThickness="3" Background="White" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/HeThongPhat;component/Assets/Logo.png" Margin="6" Stretch="Uniform"/>
-                </Border>
-
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="25,0,0,0">
-                    <TextBlock Text="KHOA RAĐA" FontStyle="Normal" FontWeight="Bold" FontSize="36">
-                        <TextBlock.Foreground>
-                            <SolidColorBrush x:Name="TextColorBrush" Color="#FFD700"/>
-                        </TextBlock.Foreground>
-
-                        <TextBlock.Effect>
-                            <DropShadowEffect BlurRadius="5" ShadowDepth="2" Color="Black" Opacity="0.5"/>
-                        </TextBlock.Effect>
-
-                        <TextBlock.Triggers>
-                            <EventTrigger RoutedEvent="Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <ColorAnimationUsingKeyFrames Storyboard.TargetName="TextColorBrush"
-                                                  Storyboard.TargetProperty="Color"
-                                                  Duration="0:0:3"
-                                                  RepeatBehavior="Forever">
-                                            <LinearColorKeyFrame KeyTime="0:0:0" Value="#FFD700"/>
-                                            <SplineColorKeyFrame KeyTime="0:0:1" Value="#00BFFF"/>
-                                            <SplineColorKeyFrame KeyTime="0:0:2" Value="#9932CC"/>
-                                            <SplineColorKeyFrame KeyTime="0:0:3" Value="#FFD700"/>
-                                        </ColorAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </TextBlock.Triggers>
-                    </TextBlock>
-                </StackPanel>
-            </Grid>
-        </Border>
-
-        <Border Grid.Row="1" Grid.ColumnSpan="4" Background="#CC1A233A" ClipToBounds="True">
-            <Canvas>
-                <TextBlock Text="CHÀO MỪNG CÁC ĐỒNG CHÍ ĐẾN VỚI PHẦN MỀM HỖ TRỢ HỌC TẬP BINH KHÍ ĐÀI RAĐA 36Д6M1-1!" 
-                           Foreground="#FFD700" FontSize="16" Canvas.Top="6" FontWeight="Bold">
-                    <TextBlock.RenderTransform>
-                        <TranslateTransform x:Name="Marquee" X="1920"/>
-                    </TextBlock.RenderTransform>
-                    <TextBlock.Triggers>
-                        <EventTrigger RoutedEvent="Loaded">
-                            <BeginStoryboard>
-                                <Storyboard>
-                                    <DoubleAnimation Storyboard.TargetName="Marquee" 
-                                                     Storyboard.TargetProperty="X" 
-                                                     From="1920" To="-1000" 
-                                                     Duration="0:0:15" 
-                                                     RepeatBehavior="Forever"/>
-                                </Storyboard>
-                            </BeginStoryboard>
-                        </EventTrigger>
-                    </TextBlock.Triggers>
-                </TextBlock>
-            </Canvas>
-        </Border>
-        <Grid Grid.Row="2" Grid.ColumnSpan="4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="300"/> 
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <Border Grid.Column="0" Margin="15,30,15,15" CornerRadius="20" Background="#D9FFFFFF">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="*"/> 
-                        <RowDefinition Height="Auto"/> 
-                    </Grid.RowDefinitions>
-
-                    <Grid Grid.Row="0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-                        
-                        <Grid Grid.Row="0" Margin="15,15,15,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="DANH MỤC" FontWeight="Bold" FontSize="14" Foreground="#4D4D4D"/>
-                        </Grid>
-
-                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0" PanningMode="Both">
-                            <StackPanel Margin="0,10,0,0">
-                                <Border Style="{StaticResource SidebarItemStyle}" MouseLeftButtonDown="MenuGiaoTrinh_Click">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="📚" FontSize="18" Foreground="#4D4D4D"/>
-                                        <TextBlock Grid.Column="1" Text="Giáo trình" FontWeight="Bold" FontSize="16" Foreground="#4D4D4D" Margin="15,0,0,0"/>
-                                        <TextBlock Grid.Column="2" Text=">" FontSize="18" Foreground="#4D4D4D" HorizontalAlignment="Right"/>
+        <Style x:Key="LibraryTile" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="9"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Tile" CornerRadius="16" Background="White" BorderBrush="#DCE5EF" BorderThickness="2">
+                            <StackPanel>
+                                <Border Background="{TemplateBinding Background}" CornerRadius="14,14,0,0" Height="116">
+                                    <Grid ClipToBounds="True">
+                                        <Ellipse Width="240" Height="240" Margin="-110,-95,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Fill="#10FFFFFF"/>
+                                        <Ellipse Width="180" Height="180" Margin="0,0,-60,-85" HorizontalAlignment="Right" VerticalAlignment="Bottom" Stroke="#24FFFFFF" StrokeThickness="22"/>
+                                        <Viewbox Height="76">
+                                            <Canvas Width="120" Height="112">
+                                                <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="White" StrokeThickness="4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                            </Canvas>
+                                        </Viewbox>
                                     </Grid>
                                 </Border>
-
-                                <Border Style="{StaticResource SidebarItemStyle}" MouseLeftButtonDown="MenuBaiGiang_Click">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="📂" FontSize="18" Foreground="#4D4D4D"/>
-                                        <TextBlock Grid.Column="1" Text="Bài giảng" FontWeight="Bold" FontSize="16" Foreground="#4D4D4D" Margin="15,0,0,0"/>
-                                        <TextBlock Grid.Column="2" Text=">" FontSize="18" Foreground="#4D4D4D" HorizontalAlignment="Right"/>
-                                    </Grid>
-                                </Border>
-
-                                <Border Style="{StaticResource SidebarItemStyle}" MouseLeftButtonDown="MenuDuLieuMoPhong_Click">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="📝" FontSize="18" Foreground="#4D4D4D"/>
-                                        <TextBlock Grid.Column="1" Text="Dữ liệu mô phỏng" FontWeight="Bold" FontSize="16" Foreground="#4D4D4D" Margin="15,0,0,0"/>
-                                        <TextBlock Grid.Column="2" Text=">" FontSize="18" Foreground="#4D4D4D" HorizontalAlignment="Right"/>
-                                    </Grid>
-                                </Border>
-
-                                <Border Style="{StaticResource SidebarItemStyle}" MouseLeftButtonDown="MenuVideo_Click">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="🎬" FontSize="18" Foreground="#4D4D4D"/>
-                                        <TextBlock Grid.Column="1" Text="Video huấn luyện" FontWeight="Bold" FontSize="16" Foreground="#4D4D4D" Margin="15,0,0,0"/>
-                                        <TextBlock Grid.Column="2" Text="&gt;" FontSize="18" Foreground="#4D4D4D" HorizontalAlignment="Right"/>
-                                    </Grid>
-                                </Border>
-                                <Border Style="{StaticResource SidebarItemStyle}" MouseLeftButtonDown="MenuTN_Click">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="🖼️" FontSize="18" Foreground="#4D4D4D"/>
-                                        <TextBlock Grid.Column="1" Text="Câu hỏi kiểm tra" FontWeight="Bold" FontSize="16" Foreground="#4D4D4D" Margin="15,0,0,0"/>
-                                        <TextBlock Grid.Column="2" Text=">" FontSize="18" Foreground="#4D4D4D" HorizontalAlignment="Right"/>
-                                    </Grid>
-                                </Border>
-
-                            </StackPanel>
-                        </ScrollViewer>
-                    </Grid>
-
-                    <StackPanel Grid.Row="1" Margin="15">
-                        <Border Style="{StaticResource SidebarExitStyle}" MouseLeftButtonDown="BtnThoat_Click">
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                <TextBlock Text="🚪" FontSize="18" Foreground="#DC3545"/>
-                                <TextBlock Text="Thoát chương trình" FontWeight="Bold" FontSize="16" Foreground="#DC3545" Margin="10,0,0,0"/>
+                                <TextBlock Text="{TemplateBinding Content}" Margin="6,14" FontSize="17" FontWeight="SemiBold"
+                                           TextAlignment="Center" TextWrapping="Wrap" Foreground="#102C4B"/>
                             </StackPanel>
                         </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Tile" Property="BorderBrush" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <Setter TargetName="Tile" Property="RenderTransform">
+                                    <Setter.Value><TranslateTransform Y="-5"/></Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Tile" Property="Opacity" Value="0.82"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid RenderOptions.BitmapScalingMode="HighQuality" UseLayoutRounding="True" TextElement.Foreground="#102C4B" TextElement.FontFamily="Segoe UI">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="230"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Background="#0B345D">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="44*"/>
+                <ColumnDefinition Width="56*"/>
+            </Grid.ColumnDefinitions>
+            <Rectangle Grid.ColumnSpan="2" MaxWidth="1000" Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}" HorizontalAlignment="Right">
+                <Rectangle.OpacityMask>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="Transparent" Offset="0"/>
+                        <GradientStop Color="White" Offset=".44"/>
+                    </LinearGradientBrush>
+                </Rectangle.OpacityMask>
+                <Rectangle.Fill>
+                    <ImageBrush ImageSource="/HeThongPhat;component/Assets/Banner.png"
+                                ViewboxUnits="RelativeToBoundingBox" Viewbox="0,0.015,1,0.68"
+                                Stretch="Uniform" AlignmentX="Right" AlignmentY="Center"/>
+                </Rectangle.Fill>
+
+            </Rectangle>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,18,0">
+                <Button Click="BtnThoat_Click" Content="Thoát  ⏻" Margin="8,0,0,0" Background="#DA07284A"
+                        Foreground="White" BorderThickness="0" Cursor="Hand" Padding="16,8" FontSize="15"/>
+            </StackPanel>
+            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="24,12,12,12">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/HeThongPhat;component/Assets/logo.png" Width="100" Margin="0,0,24,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="KHOA RAĐA   •   HỆ THỐNG THU" Foreground="#FFDF78" FontSize="19" FontWeight="Bold"/>
+                        <TextBlock Margin="0,6,0,0" FontSize="34" FontWeight="Bold" Foreground="White"
+                                   Text="Phần Mềm Hỗ Trợ Học Tập&#10;Binh Khí Đài RaĐa Sóng Xen-ti-mét"/>
                     </StackPanel>
-                </Grid>
-            </Border>
-
-            <Grid Grid.Column="1" Margin="30">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="60"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock x:Name="txtMainTitle" FontWeight="Bold" FontSize="22" Foreground="#FFD700">
-                        <TextBlock.Effect>
-                            <DropShadowEffect BlurRadius="6" ShadowDepth="3" Color="Black" Opacity="0.9"/>
-                        </TextBlock.Effect>
-                    </TextBlock>
                 </StackPanel>
-
-                <Grid Grid.Row="2" Margin="0,10,0,0">
-
-                    <ScrollViewer Grid.Row="2" x:Name="scrollCards" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
-                        <WrapPanel x:Name="wrpCards" Margin="0,10,0,0">
+            </Viewbox>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Rectangle IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#00072446" Offset="0"/>
+                        <GradientStop Color="#00072446" Offset=".55"/>
+                        <GradientStop Color="#78061D38" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <ScrollViewer x:Name="Home" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top">
+                <StackPanel MaxWidth="1360" Margin="32,20,32,28" VerticalAlignment="Top">
+                    <Border HorizontalAlignment="Center" Background="#F0082748" CornerRadius="12"
+                            Padding="24,7" Margin="0,0,0,8">
+                        <TextBlock Text="Thư viện học liệu" FontSize="28" FontWeight="Bold" Foreground="White"/>
+                    </Border>
+                    <UniformGrid x:Name="Library" Columns="5" Margin="-9,0" SizeChanged="Library_SizeChanged">
+                        <UniformGrid.Resources>
+                            <Style TargetType="Button" BasedOn="{StaticResource LibraryTile}"/>
+                        </UniformGrid.Resources>
+                    <Button Click="MenuGiaoTrinh_Click" Content="Giáo trình, tài liệu" Background="#2259AD" Tag="M8,22 Q32,14 60,30 Q88,14 112,22 V84 Q84,78 60,94 Q36,78 8,84 Z M60,30 V94 M21,39 L45,44 M21,52 L45,57 M76,44 L99,39 M76,57 L99,52" />
+                    <Button Click="MenuBaiGiang_Click" Content="Bài giảng" Background="#087C80" Tag="M10,16 H110 V78 H10 Z M4,16 H116 M60,78 V96 M40,103 L60,91 80,103 M27,59 L46,42 65,54 91,32 M78,32 H91 V45" />
+                    <Button Click="MenuDuLieuMoPhong_Click" Content="Dữ liệu mô phỏng" Background="#5046A6" Tag="M60,9 A46,46 0 1 0 106,55 M60,29 A26,26 0 1 0 86,55 M60,55 L96,19 M60,55 V9 M60,9 Q83,9 96,19 M60,55 H112 M35,69 h4 M72,79 h4" />
+                    <Button Click="MenuVideo_Click" Content="Video huấn luyện" Background="#B34D27" Tag="M9,20 H111 V92 H9 Z M9,34 H111 M9,78 H111 M25,20 V34 M44,20 V34 M63,20 V34 M82,20 V34 M25,78 V92 M44,78 V92 M63,78 V92 M82,78 V92 M51,44 L73,56 51,68 Z" />
+                    <Button Click="MenuTN_Click" Content="Câu hỏi kiểm tra" Background="#196D54" Tag="M43,16 H23 V103 H97 V16 H77 M43,9 H77 V25 H43 Z M36,44 L42,50 52,38 M63,45 H83 M36,65 L42,71 52,59 M63,66 H83 M37,87 H50 M63,87 H83" />
+                    </UniformGrid>
+                </StackPanel>
+            </ScrollViewer>
+            <Grid x:Name="Details" Visibility="Collapsed" Background="#770B2440">
+                <DockPanel Margin="30,20,30,0">
+                    <Border DockPanel.Dock="Top" Background="#F0082748" CornerRadius="12" Padding="14,10">
+                        <WrapPanel Orientation="Horizontal" TextElement.Foreground="White" TextElement.FontSize="17">
+                            <WrapPanel.Resources>
+                                <Style TargetType="Button">
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderBrush" Value="Transparent"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="7"
+                                                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="10,7">
+                                                    <ContentPresenter VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#315981"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </WrapPanel.Resources>
+                            <Button x:Name="BackButton" Content="← Quay lại" Click="Back_Click" BorderBrush="#9EBBD5" Margin="0,0,10,0"/>
+                            <Button Content="Trang chủ" Click="Home_Click"/>
+                            <TextBlock Text="›" VerticalAlignment="Center"/>
+                            <Button x:Name="ParentLink" Click="Back_Click" Visibility="Collapsed"/>
+                            <TextBlock Text="›" VerticalAlignment="Center" Visibility="{Binding Visibility, ElementName=ParentLink}"/>
+                            <TextBlock x:Name="CurrentPage" Foreground="#FFDF78" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
                         </WrapPanel>
-                    </ScrollViewer>
+                    </Border>
+                    <ScrollViewer x:Name="scrollCards" VerticalScrollBarVisibility="Auto" Margin="0,18,0,0">
+                        <Grid VerticalAlignment="Center" Margin="8,8,8,26">
+                            <local:CenteredCardPanel x:Name="Folders" Visibility="Collapsed">
+                                <local:CenteredCardPanel.Resources>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Cursor" Value="Hand"/>
 
-                </Grid>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Frame" Background="#55092039" CornerRadius="12" Padding="4,24">
+                                                        <StackPanel VerticalAlignment="Center">
+                                                            <Viewbox Width="92" Height="76">
+                                                                <Canvas Width="100" Height="82">
+                                                                    <Path Fill="#EA9718" Data="M0,10 Q0,2 8,2 H34 Q38,2 41,6 L48,14 H91 Q100,14 100,23 V73 Q100,82 91,82 H9 Q0,82 0,73 Z"/>
+                                                                    <Rectangle Canvas.Left="5" Canvas.Top="18" Width="90" Height="30" RadiusX="4" RadiusY="4" Fill="#FFF4CA"/>
+                                                                    <Path Data="M0,30 Q0,23 8,23 H92 Q100,23 100,30 V73 Q100,82 91,82 H9 Q0,82 0,73 Z">
+                                                                        <Path.Fill>
+                                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                <GradientStop Color="#FFE582" Offset="0"/>
+                                                                                <GradientStop Color="#FFC331" Offset="1"/>
+                                                                            </LinearGradientBrush>
+                                                                        </Path.Fill>
+                                                                    </Path>
+                                                                </Canvas>
+                                                            </Viewbox>
+                                                            <TextBlock Text="{TemplateBinding Content}" Foreground="White" FontSize="18" FontWeight="SemiBold"
+                                                                       TextWrapping="Wrap" TextAlignment="Center" Margin="0,14,0,0">
+                                                                <TextBlock.Effect>
+                                                                    <DropShadowEffect BlurRadius="5" ShadowDepth="1"/>
+                                                                </TextBlock.Effect>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Frame" Property="Background" Value="#CC195389"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                            <Setter TargetName="Frame" Property="Background" Value="#CC195389"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </local:CenteredCardPanel.Resources>
+                                <Button Content="Giáo trình, tài liệu" Click="OpenTextbooks"/>
+                                <Button Content="Giáo trình điện tử" Click="OpenDigitalTextbook"/>
+                                <Button Content="Bài giảng Word" Click="OpenWordLessons"/>
+                                <Button Content="Bài giảng điện tử" Click="OpenDigitalLessons"/>
+                                <Button Content="Video huấn luyện" Click="OpenVideos"/>
+                                <Button Content="Hình ảnh, tranh vẽ" Click="EmptyFolder_Click"/>
+                                <Button Content="Phần mềm" Click="EmptyFolder_Click"/>
+                            </local:CenteredCardPanel>
+                            <local:CenteredCardPanel x:Name="wrpCards"/>
+                        </Grid>
+                    </ScrollViewer>
+                </DockPanel>
             </Grid>
         </Grid>
     </Grid>

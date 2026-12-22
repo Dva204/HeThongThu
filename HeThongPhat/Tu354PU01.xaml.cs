@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,9 +17,9 @@ using System.Windows.Shapes;
 namespace HeThongPhat
 {
     /// <summary>
-    /// Interaction logic for TuDC.xaml
+    /// Interaction logic for Tu354PU01.xaml
     /// </summary>
-    public partial class TuDC : UserControl
+    public partial class Tu354PU01 : UserControl
     {
         public event EventHandler EndButtonClicked;
         private Storyboard _sb;
@@ -29,7 +29,7 @@ namespace HeThongPhat
         private enum CabinetState { Ready, Charging, Triggering, Discharging, Completed }
         private CabinetState _currentState = CabinetState.Ready;
 
-        public TuDC()
+        public Tu354PU01()
         {
             InitializeComponent();
             ResetAll();

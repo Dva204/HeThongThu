@@ -1,0 +1,611 @@
+<UserControl x:Class="HeThongPhat.Tu354PU05"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HeThongPhat"
+             mc:Ignorable="d" 
+             d:DesignHeight="1080" d:DesignWidth="1920"
+             >
+
+    <UserControl.Resources>
+        <Geometry x:Key="PulseShape">M -10,0 L -5,0 L 0,-15 L 5,15 L 10,0 L 15,0</Geometry>
+        <Geometry x:Key="LongPulseShape">M -30,0 L -25,0 L -20,-15 L -15,15 L -10,-15 L -5,15 L 0,-15 L 5,15 L 10,0 L 15,0</Geometry>
+        <Geometry x:Key="SquarePulseVertical">M -20,0 L -10,0 L -10,-15 L 10,-15 L 10,0 L 20,0</Geometry>
+
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="Margin" Value="0,10,0,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="25" Padding="15,10">
+                            <Border.Effect>
+                                <DropShadowEffect Color="Black" BlurRadius="5" Opacity="0.4" ShadowDepth="2"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" CornerRadius="0,0,10,10" ClipToBounds="True">
+            <Border.Background>
+                <ImageBrush ImageSource="pack://application:,,,/HeThongPhat;component/Assets/Banner.png" Stretch="UniformToFill" AlignmentY="Top"/>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="3" Color="Black" Opacity="0.4"/>
+            </Border.Effect>
+
+            <Grid Margin="20,0,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="70" Height="70" CornerRadius="35" BorderBrush="White" BorderThickness="2" Background="White" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/HeThongPhat;component/Assets/Logo.png" Margin="4" Stretch="Uniform"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0">
+                    <TextBlock Text="PHẦN MỀM HỖ TRỢ HỌC TẬP BINH KHÍ HỆ THỐNG THU ĐÀI RAĐA 36Д6M1-1" FontWeight="Bold" FontSize="28" Foreground="#FFD700">
+                        <TextBlock.Effect>
+                            <DropShadowEffect BlurRadius="4" ShadowDepth="2" Color="Black" Opacity="0.8"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="#CC1A233A" ClipToBounds="True" Margin="0,5,0,0">
+            <Canvas>
+                <TextBlock Text="{Binding DiagramTitle}"
+                           Foreground="#FFFFCD00" FontSize="14" Canvas.Top="5" FontWeight="Bold">
+                    <TextBlock.RenderTransform>
+                        <TranslateTransform x:Name="MarqueeDiagram" X="1920"/>
+                    </TextBlock.RenderTransform>
+                    <TextBlock.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="MarqueeDiagram" 
+                                                     Storyboard.TargetProperty="X" 
+                                                     From="1920" To="-1000" 
+                                                     Duration="0:0:15" 
+                                                     RepeatBehavior="Forever"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </TextBlock.Triggers>
+                </TextBlock>
+            </Canvas>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="0,5,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="8.7*"/>
+                <ColumnDefinition Width="1.3*"/>
+            </Grid.ColumnDefinitions>
+
+            <Viewbox Grid.Column="0" Stretch="Fill">
+                <Canvas x:Name="SimulationCanvas" Width="1200" Height="800">
+                    <Image Source="{Binding DiagramImage}" Width="1200" Height="800" Stretch="Uniform"/>
+
+                    <!-- ================= PATHS ================= -->
+
+                    <!--<Path x:Name="day_DongBo" Stroke="Transparent" StrokeThickness="1" Data="M 30,306 L 119,306" Opacity="0.3"/>-->
+
+
+                    <!-- New Connections -->
+                    <Path x:Name="path_28_to_01" Stroke="Transparent" StrokeThickness="1" Data="M 90,110 L 118,110" Opacity="0.3"/>
+                    <Path x:Name="path_fx32_to_y01" Stroke="Transparent" StrokeThickness="1" Data="M 185,110 L 207,110 L 207,205 L 19,205 L 19,306 L 120,306" Opacity="0.3"/>
+
+                    <Path x:Name="path_fr1" Stroke="Transparent" StrokeThickness="1" Data="M 194,279 L 215,279 L 215,110 L 290,110 " Opacity="0.3"/>
+                    <Path x:Name="path_fr3" Stroke="Transparent" StrokeThickness="1" Data="M 194,295 L 223,295 L 223,350 L 290,350" Opacity="0.3"/>
+                    <Path x:Name="path_fr5" Stroke="Transparent" StrokeThickness="1" Data="M 194,306 L 212,306 L 212,510 L 290,510" Opacity="0.3"/>
+                    <Path x:Name="path_fr7" Stroke="Transparent" StrokeThickness="1" Data="M 194,327 L 205,327 L 205,662 L 290,662" Opacity="0.3"/>
+
+                    <!--<Path x:Name="path_Sync_Main" Stroke="Transparent" StrokeThickness="1" Data="M 30,306 L 192,306" Opacity="0.3"/>
+                    <Path x:Name="path_Sync_Dist" Stroke="Transparent" StrokeThickness="1" Data="M 192,306 L 240,306 V 60" Opacity="0.3"/>-->
+                    <Path x:Name="path_365yy02_to_pk1" Stroke="Transparent" StrokeThickness="1" Data="M 150,455 L 238,455 L 238,208 L 400,208" Opacity="0.3"/>
+                    <Path x:Name="path_365yy02_to_pk2" Stroke="Transparent" StrokeThickness="1" Data="M 150,487 L 245,487 L 245,366 L 290,366" Opacity="0.3"/>
+                    <Path x:Name="path_365yy02_to_pk3" Stroke="Transparent" StrokeThickness="1" Data="M 150,524 L 290,524" Opacity="0.3"/>
+                    <Path x:Name="path_365yy02_to_pk4" Stroke="Transparent" StrokeThickness="1" Data="M 150,559 L 241,559 L 241,700 L 290,700" Opacity="0.3"/>
+                    <!--<Path x:Name="day_PhanKenh1" Stroke="#00E5FF" StrokeThickness="2" HorizontalAlignment="Center" Stretch="Fill" VerticalAlignment="Top" Width="207" Height="110">
+                        <Path.Data>
+                            <PathGeometry Figures="M 186,110 L 944,110"/>
+                        </Path.Data>
+                    </Path>
+                     -->
+                    <Path x:Name="path_maythu" Stroke="Transparent" StrokeThickness="1" Data="M 90,783 H 260 V 252" Opacity="0.3"/>
+                    <Path x:Name="path_maythu_to_pk1" Stroke="Transparent" StrokeThickness="1" Data="M 260,253 L 402,253" Opacity="0.3"/>
+                    <Path x:Name="path_maythu_to_pk2" Stroke="Transparent" StrokeThickness="1" Data="M 260,400 L 290,400" Opacity="0.3"/>
+                    <Path x:Name="path_maythu_to_pk3" Stroke="Transparent" StrokeThickness="1" Data="M 260,550 L 290,550" Opacity="0.3"/>
+                    <Path x:Name="path_maythu_to_pk4" Stroke="Transparent" StrokeThickness="1" Data="M 260,730 L 290,730" Opacity="0.3"/>
+
+
+                    <Path x:Name="path_K1_LocToChia" Stroke="Transparent" StrokeThickness="1" Data="M 400,110 H 500" Opacity="0.3"/>
+                    <Path x:Name="path_K1_ChiaToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 593,130 H 660 V 200 " Opacity="0.3"/>
+                    <!--<Path x:Name="path_K1_BienDoiToIZPU" Stroke="Transparent" StrokeThickness="1" Data="M 210,270 H 420" Opacity="0.3"/>-->
+                    <Path x:Name="path_K1_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 475,230 H 625" Opacity="0.3"/>
+                    <Path x:Name="path_K1_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,230 H 720" Opacity="0.3"/>
+
+                    <Path x:Name="path_K2_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 402,375 H 625" Opacity="0.3"/>
+                    <Path x:Name="path_K2_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,375 H 734" Opacity="0.3"/>
+
+                    <Path x:Name="path_K3_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 402,535 H 625" Opacity="0.3"/>
+                    <Path x:Name="path_K3_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,535 H 734" Opacity="0.3"/>
+
+                    <Path x:Name="path_K4_Y031ToMixer" Stroke="Transparent" StrokeThickness="1" Data="M 402,700 H 625" Opacity="0.3"/>
+                    <Path x:Name="path_K4_MixerToLoc" Stroke="Transparent" StrokeThickness="1" Data="M 682,700 H 734" Opacity="0.3"/>
+
+                    <Path x:Name="path_fr1_out" Stroke="Transparent" StrokeThickness="1" Data="M 592,90 L 884,90  L 884,780 L 1100,780" Opacity="0.3"/>
+                    <Path x:Name="path_fn1_out" Stroke="Transparent" StrokeThickness="1" Data="M 810,230 L 944,230" Opacity="0.3"/>
+                    <Path x:Name="path_fr3_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,335 L 884,335 V 780 L 1100,780" Opacity="0.3"/>
+                    <Path x:Name="path_fn3_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,375 L 896,375 V 259 L 944,259" Opacity="0.3"/>
+                    <Path x:Name="path_fr5_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,507 L 884,507 V 780 L 1100,780" Opacity="0.3"/>
+                    <Path x:Name="path_fn5_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,537 L 910,537 V 280 L 944,280" Opacity="0.3"/>
+                    <Path x:Name="path_fr7_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,658 L 884,658 V 780 L 1100,780" Opacity="0.3"/>
+                    <Path x:Name="path_fn7_out" Stroke="Transparent" StrokeThickness="1" Data="M 835,694 L 930,694 V 315 L 944,315" Opacity="0.3"/>
+
+                    <Path x:Name="path_out_end" Stroke="Transparent" StrokeThickness="1" Data="M 1042,135 H 1180" Opacity="0.3"/>
+
+                    <!--
+                    <Path x:Name="path_Out_KuechDai" Stroke="Transparent" StrokeThickness="1" Data="M 1044,135 L 1150,135" Opacity="0.3"/>
+                    <Path x:Name="path_Out_NgoaiSai" Stroke="Transparent" StrokeThickness="1" Data="M 1044,280 L 1150,280 V 780 H 1180" Opacity="0.3"/>
+                    -->
+                    <!-- Animation Paths (Hidden)
+                    <Path x:Name="anim_Sync_Dist" Stroke="Transparent" Data="M 192,306 L 240,306 V 60 L 290,60"/>
+                    <Path x:Name="anim_Recv_Dist" Stroke="Transparent" Data="M 30,780 H 220 V 205 L 290,205"/>
+                    <Path x:Name="anim_fr_Dist" Stroke="Transparent" Data="M 186,270 L 210,270 V 675 L 290,675"/>
+                    <Path x:Name="anim_Out_fr1" Stroke="Transparent" Data="M 835,110 L 944,110"/>
+                    <Path x:Name="anim_Out_fn1" Stroke="Transparent" Data="M 835,205 L 944,180"/>
+                    
+                    <Path x:Name="day_PhanKenh2" Stroke="Transparent">
+                        <Path.Data>
+                            <PathGeometry Figures="M 192,306 L 240,306 L 240,373 L 835,373 L 890,373 L 890,250 L 944,250"/>
+                        </Path.Data>
+                    </Path>
+                    <Path x:Name="day_PhanKenh3" Stroke="Transparent">
+                        <Path.Data>
+                            <PathGeometry Figures="M 192,306 L 220,306 L 220,532 L 837,532 L 920,532 L 920,280 L 944,280"/>
+                        </Path.Data>
+                    </Path>
+                    <Path x:Name="day_PhanKenh4" Stroke="Transparent">
+                        <Path.Data>
+                            <PathGeometry Figures="M 192,306 L 200,306 L 200,693 L 835,693 L 935,693 L 935,310 L 944,310"/>
+                        </Path.Data>
+                    </Path>
+                    <Path x:Name="day_TongHopRaKhoKuechDai" Stroke="Transparent">
+                        <Path.Data>
+                            <PathGeometry Figures="M 1044,135 L 1180,135"/>
+                        </Path.Data>
+                    </Path>
+                    <Path x:Name="day_TongHopRaNgoaiSai" Stroke="Transparent">
+                        <Path.Data>
+                            <PathGeometry Figures="M 1044,280 L 1180,280"/>
+                        </Path.Data>
+                    </Path> -->
+
+                    <!-- ================= PULSES ================= -->
+                    <Path x:Name="nhipTim_DongBo" Data="{StaticResource PulseShape}" Stroke="#00FFAA" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00FFAA" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_DaoDongCoSo" Data="{StaticResource PulseShape}" Stroke="#00FFAA" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="#00FFAA" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_PhanKenh1" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_PhanKenh2" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_PhanKenh3" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_PhanKenh4" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_TongHopRaKhoKuechDai" Data="{StaticResource PulseShape}" Stroke="#FF00AA" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="#FF00AA" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_TongHopRaNgoaiSai" Data="{StaticResource PulseShape}" Stroke="#FF00AA" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="#FF00AA" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <!-- New Pulses -->
+                    <Path x:Name="nhipTim_Sync_Dist" Data="{StaticResource SquarePulseVertical}" Stroke="DeepSkyBlue" StrokeThickness="4" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="DeepSkyBlue" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Recv_Dist" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_fr_Dist" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_fr1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_fr3" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_fr5" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_fr7" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Out_fr1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Out_fn1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Out_fr3" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Out_fn3" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Out_fr5" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Out_fn5" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Out_fr7" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Out_fn7" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <!-- Pulse cho Kênh 1 chi tiết -->
+                    <Path x:Name="nhipTim_K1_Internal" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_K1_Internal_2" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_K2_Internal" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_K3_Internal" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_K4_Internal" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <Path x:Name="nhipTim_Yellow" Data="{StaticResource LongPulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Yellow_fn1" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Yellow_fn3" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Yellow_fn5" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Yellow_fn7" Data="{StaticResource PulseShape}" Stroke="Yellow" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Yellow" BlurRadius="15" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <Path x:Name="nhipTim_Long" Data="{StaticResource LongPulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <Grid x:Name="txtF0" Opacity="0">
+                        <Grid.RenderTransform>
+                            <MatrixTransform/>
+                        </Grid.RenderTransform>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="f" FontSize="24" Foreground="Black" FontWeight="Bold"/>
+                            <TextBlock Text="0" FontSize="14" Foreground="Black" FontWeight="Bold" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Path x:Name="nhipTim_Recv_pk1" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Recv_pk2" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Recv_pk3" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+                    <Path x:Name="nhipTim_Recv_pk4" Data="{StaticResource PulseShape}" Stroke="Red" StrokeThickness="5" Opacity="0" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Effect>
+                            <DropShadowEffect Color="Red" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                        </Path.Effect>
+                    </Path>
+
+                    <!-- ================= LIGHTS ================= -->
+                    <Rectangle x:Name="light_B28" Fill="#5527FF00" Opacity="0" Height="80" Width="52" Canvas.Left="37.034" Canvas.Top="70" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                    </Rectangle>
+                    <Polygon x:Name="light_Y01"
+                         Points="0,105 72,53 0,0"
+                         Fill="#5527FF00"
+                         Opacity="0"
+                         Stroke="Black"
+                         StrokeThickness="2"
+                         Canvas.Left="37.034"
+                         Canvas.Top="253.5"
+                         HorizontalAlignment="Left"
+                         VerticalAlignment="Center" Height="105" Width="73">
+
+                        <Polygon.Effect>
+                            <DropShadowEffect Color="Cyan"
+                          BlurRadius="30"
+                          ShadowDepth="0"
+                          Opacity="0.8"/>
+                        </Polygon.Effect>
+
+                    </Polygon>
+
+                    <Rectangle x:Name="light_fx32" Fill="#5527FF00" Opacity="0" Height="80" Width="67" Canvas.Left="119.103" Canvas.Top="70" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+                    <Rectangle x:Name="light_Khoi_BienDoi354" Fill="#5527FF00" Opacity="0" Height="75" Width="74" Canvas.Left="119.103" Canvas.Top="268.75" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+                    <Rectangle x:Name="light_365yy02" Fill="#5527FF00" Opacity="0" Height="75" Width="103" Canvas.Left="27.103" Canvas.Top="466.75" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+                    <Rectangle x:Name="light_Fu" Fill="#5527FF00" Opacity="0" Height="40" Width="150" Canvas.Left="82.615" Canvas.Top="743.768" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_K1_354BB09M" Fill="#5527FF00" Opacity="0" Height="96" Width="90" Canvas.Left="312.5" Canvas.Top="68.791" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Polygon x:Name="light_Y01_K1"
+                         Points="0,89 62,45 0,0"
+                         Fill="#5527FF00"
+                         Opacity="0"
+                         Stroke="Black"
+                         StrokeThickness="2"
+                         Canvas.Left="421.034"
+                         Canvas.Top="66"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Top" Height="85" Width="67">
+
+                        <Polygon.Effect>
+                            <DropShadowEffect Color="Cyan"
+                              BlurRadius="30"
+                              ShadowDepth="0"
+                              Opacity="0.8"/>
+                        </Polygon.Effect>
+
+                    </Polygon>
+
+                    <Rectangle x:Name="light_K1_chia" Fill="#5527FF00" Opacity="0" Height="94" Width="92" Canvas.Left="501" Canvas.Top="69" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_K1_Triangle" Fill="#5527FF00" Opacity="0" Height="70" Width="71" Canvas.Left="402.663" Canvas.Top="193.33" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+                    <Rectangle x:Name="light_K1_Mixer" Fill="#5527FF00" Opacity="0" Height="67" Width="58" Canvas.Left="627.404" Canvas.Top="199.334" RadiusX="40" RadiusY="40" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_K1_354BB01M" Fill="#5527FF00" Opacity="0" Height="76" Width="90" Canvas.Left="719.163" Canvas.Top="193.33" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_Kenh1" Fill="#4CADFF2F" Opacity="0" Height="240" Width="547" Canvas.Left="290" Canvas.Top="39.505" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_Kenh2" Fill="#4CADFF2F" Opacity="0" Height="104" Width="543" Canvas.Left="292" Canvas.Top="321" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+                    <Rectangle x:Name="light_K2_354BB11M" Fill="#5527FF00" Opacity="0" Height="88" Width="87" Canvas.Left="314.615" Canvas.Top="331.33" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_K2_354BB03M" Fill="#5527FF00" Opacity="0" Height="89" Width="88" Canvas.Left="732.663" Canvas.Top="331.33" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_Kenh3" Fill="#4CADFF2F" Opacity="0" Height="106" Width="545" Canvas.Left="292" Canvas.Top="479.399" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_K3_354BB13M" Fill="#5527FF00" Opacity="0" Height="88" Width="87" Canvas.Left="314.615" Canvas.Top="491.83" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_K3_354BB05M" Fill="#5527FF00" Opacity="0" Height="89" Width="88" Canvas.Left="732.663" Canvas.Top="490.33" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_Kenh4" Fill="#4CADFF2F" Opacity="0" Height="106" Width="543" Canvas.Left="292" Canvas.Top="640.498" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+                    <Rectangle x:Name="light_K4_354BB15M" Fill="#5527FF00" Opacity="0" Height="88" Width="87" Canvas.Left="314.615" Canvas.Top="650.83" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Rectangle x:Name="light_K3_354BB07M" Fill="#5527FF00" Opacity="0" Height="89" Width="88" Canvas.Left="732.663" Canvas.Top="652.33" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="LimeGreen" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+
+                    <Grid x:Name="txt_Kenh4" Canvas.Left="200" Canvas.Top="390" Width="200" Height="60" Opacity="0">
+                        <TextBlock Text="" FontWeight="Bold" Foreground="White" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Rectangle x:Name="light_BoCong_IZBB07" Fill="#559AFF00" Opacity="0" Height="291" Width="100" Canvas.Left="944.345" Canvas.Top="33.437" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="Cyan" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+                    <Grid x:Name="txt_BoCong_IZBB07" Canvas.Left="450" Canvas.Top="250" Width="100" Height="150" Opacity="0">
+                        <TextBlock Text="" FontWeight="Bold" Foreground="White" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+                    </Grid>
+
+                    <StackPanel Height="800" Width="1200"/>
+                </Canvas>
+            </Viewbox>
+            <Border Grid.Column="1" Background="#1B4332" Padding="10" BorderThickness="1,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Viewbox Grid.Row="0" Stretch="Uniform" VerticalAlignment="Top" Margin="0,0,0,20">
+                        <StackPanel Width="200">
+                            <Button Content="▶ START" Style="{StaticResource ModernButton}" Background="#FF28A745" Click="btnStart_Click"/>
+                            <Button Content="⏸ PAUSE" Style="{StaticResource ModernButton}" Background="#FFFD7E14" Click="btnPause_Click"/>
+                            <Button Content="⏹ END" Style="{StaticResource ModernButton}" Background="#FFDC3545" Click="btnStop_Click"/>
+                        </StackPanel>
+                    </Viewbox>
+
+                    <Border Grid.Row="1" Background="#050505" BorderBrush="#333333" BorderThickness="2" CornerRadius="12" Padding="5">
+                        <Grid>
+                            <TextBlock Text="MONITOR" Foreground="#444444" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,5,0,0"/>
+                            <Viewbox VerticalAlignment="Center" Margin="10">
+                                <TextBlock x:Name="txtTrangThai" Text="READY" Foreground="#00BFFF" FontWeight="Bold" FontFamily="Consolas">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect x:Name="glowTrangThai" Color="#00BFFF" BlurRadius="20" ShadowDepth="0"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                            </Viewbox>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -141,4 +141,7 @@
     <Resource Include="Assets\TuTTH.png" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Resource Include="Assets\Sơ đồ chức năng*.png" />
+  </ItemGroup>
 </Project>

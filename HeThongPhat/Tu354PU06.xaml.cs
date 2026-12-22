@@ -8,7 +8,7 @@ using System.Windows.Shapes;
 
 namespace HeThongPhat
 {
-    public partial class TunanDCA : UserControl
+    public partial class Tu354PU06 : UserControl
     {
         public event EventHandler EndButtonClicked;
         private Storyboard _sb;
@@ -16,7 +16,7 @@ namespace HeThongPhat
         private const double durationFactor = 2.0; // Slow down simulation speed
         private MediaPlayer _audioPlayer = new MediaPlayer();
 
-        public TunanDCA()
+        public Tu354PU06()
         {
             InitializeComponent();
             ResetAll();

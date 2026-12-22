@@ -12,6 +12,39 @@ namespace HeThongPhat
 {
     public partial class MainWindow : Window
     {
+        private void Library_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            Library.Columns = e.NewSize.Width >= 1000 ? 5 : e.NewSize.Width >= 630 ? 3 : 2;
+        }
+
+        private void Home_Click(object sender, RoutedEventArgs e)
+        {
+            Details.Visibility = Visibility.Collapsed;
+            Home.Visibility = Visibility.Visible;
+        }
+
+        private RoutedEventHandler? parentPage;
+
+        private void Back_Click(object sender, RoutedEventArgs e)
+        {
+            if (parentPage == null)
+                Home_Click(sender, e);
+            else
+                parentPage(sender, e);
+        }
+
+        private void ShowDetails(string title, RoutedEventHandler? parent = null)
+        {
+            Folders.Visibility = Visibility.Collapsed;
+            parentPage = parent;
+            ParentLink.Content = parent == null ? null : CurrentPage.Text;
+            ParentLink.Visibility = parent == null ? Visibility.Collapsed : Visibility.Visible;
+            CurrentPage.Text = title;
+            Home.Visibility = Visibility.Collapsed;
+            Details.Visibility = Visibility.Visible;
+            scrollCards.ScrollToTop();
+        }
+
         public MainWindow()
         {
             InitializeComponent();
@@ -24,9 +57,6 @@ namespace HeThongPhat
             // 1. Chỉ giữ lại Kích thước, Margin và Tag (Vì mỗi thẻ giống nhau cái này)
             var cardFrame = new Border
             {
-                Width = 250, // Tăng nhẹ chiều rộng để chữ không bị bó hẹp
-                Height = 250, // Tăng nhẹ chiều cao
-                Margin = new Thickness(0, 0, 25, 25),
                 Tag = windowTag // Gắn tên cửa sổ vào đây để code biết cửa sổ nào cần mở
             };
 
@@ -34,23 +64,23 @@ namespace HeThongPhat
             cardFrame.Style = (Style)FindResource("RadarCardStyle");
 
             // 3. Phần ruột bên trong (Icon, Chữ) giữ nguyên y hệt
-            var cardContent = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            var cardContent = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16) };
             cardFrame.Child = cardContent;
 
             var iconCircle = new Border
             {
-                Width = 60,
-                Height = 60,
+                Width = 76,
+                Height = 76,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Margin = new Thickness(0, 0, 0, 15),
-                CornerRadius = new CornerRadius(30),
+                CornerRadius = new CornerRadius(38),
                 Background = new SolidColorBrush(Color.FromArgb(50, themeColor.R, themeColor.G, themeColor.B))
             };
 
             iconCircle.Child = new TextBlock
             {
                 Text = iconEmoji,
-                FontSize = 26,
+                FontSize = 32,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -59,20 +89,19 @@ namespace HeThongPhat
             cardContent.Children.Add(new TextBlock
             {
                 Text = title,
-                FontSize = 16, // Giảm cỡ chữ xuống 16 để tránh bị tràn/ngắt dòng quá nhiều
+                FontSize = 18,
                 FontWeight = FontWeights.Bold,
                 Foreground = Brushes.Black,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 TextAlignment = TextAlignment.Center,   // căn giữa chữ
                 TextWrapping = TextWrapping.Wrap,       // 🔥 QUAN TRỌNG
-                Width = 210, // Tăng độ rộng hiển thị chữ
-                Margin = new Thickness(10, 0, 10, 0)
+                Margin = new Thickness(0)
             });
 
             cardContent.Children.Add(new TextBlock
             {
                 Text = subtitle,
-                FontSize = 10,
+                FontSize = 13, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center,
                 Foreground = Brushes.Gray,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Margin = new Thickness(0, 5, 0, 0)
@@ -80,102 +109,36 @@ namespace HeThongPhat
 
             return cardFrame;
         }
-        // ==========================================
-        // SỰ KIỆN BẤM VÀO "Giáo trình " TRÊN SIDEBAR
-        // ==========================================
-        private void MenuGiaoTrinh_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void MenuGiaoTrinh_Click(object sender, RoutedEventArgs e)
         {
-            // 1. Đổi dòng tiêu đề
-            txtMainTitle.Text = "📚 GIÁO TRÌNH";
-            
-            // 2. Xóa sạch các thẻ cũ trên màn hình
+            ShowDetails("Giáo trình, tài liệu");
             wrpCards.Children.Clear();
-
-            // 3. Khai báo kèm tên cửa sổ
-            var radarModules = new[]
-            {
-                new { Title = "Giáo trình Word", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(76, 175, 80), Emoji = "📚", Window = "GiaoTrinh1" },
-                new { Title = "Giáo trình Điện tử", Sub = "KHỐI GIÁO TRÌNH", Color = Color.FromRgb(33, 150, 243), Emoji = "📚", Window = "GiaoTrinh2" },
-            };
-
-            // 4. Vòng lặp vẽ các Thẻ (Card) mới tinh lên màn hình
-            foreach (var module in radarModules)
-            {
-                // Truyền module.Window vào làm windowTag
-                var card = CreateModernDataCard(module.Title, module.Sub, module.Color, module.Emoji, module.Window);
-                
-                if (module.Window == "GiaoTrinh1")
-                {
-                    card.MouseLeftButtonDown += GiaoTrinh1_ShowSubMenu;
-                }
-                else
-                {
-                    card.MouseLeftButtonDown += Process_MouseLeftGiaoTrinh;
-                }
-
-                wrpCards.Children.Add(card);
-            }
+            Folders.Visibility = Visibility.Visible;
         }
 
-        private void GiaoTrinh1_ShowSubMenu(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void EmptyFolder_Click(object sender, RoutedEventArgs e)
         {
-            txtMainTitle.Text = "📚 GIÁO TRÌNH WORD — CHỌN BÀI";
+            ShowDetails(((Button)sender).Content.ToString()!, MenuGiaoTrinh_Click);
             wrpCards.Children.Clear();
-
-            // ====== NÚT QUAY LẠI ======
-            var backButton = new Border
+            wrpCards.Children.Add(new TextBlock
             {
-                Width = 150,
-                Height = 42,
-                Margin = new Thickness(0, 0, 25, 25),
-                CornerRadius = new CornerRadius(10),
-                Background = new SolidColorBrush(Color.FromRgb(220, 53, 69)),
-                Cursor = System.Windows.Input.Cursors.Hand,
-                Effect = new DropShadowEffect
-                {
-                    BlurRadius = 10,
-                    ShadowDepth = 3,
-                    Color = Colors.Black,
-                    Opacity = 0.2
-                },
-                Child = new StackPanel
-                {
-                    Orientation = Orientation.Horizontal,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center,
-                    Children =
-                    {
-                        new TextBlock
-                        {
-                            Text = "⬅",
-                            FontSize = 16,
-                            Foreground = Brushes.White,
-                            VerticalAlignment = VerticalAlignment.Center
-                        },
-                        new TextBlock
-                        {
-                            Text = "  Quay lại",
-                            FontSize = 14,
-                            FontWeight = FontWeights.Bold,
-                            Foreground = Brushes.White,
-                            VerticalAlignment = VerticalAlignment.Center
-                        }
-                    }
-                }
-            };
+                Text = "Thư mục này chưa có tài liệu.",
+                FontSize = 18, Foreground = Brushes.White,
+                Background = new SolidColorBrush(Color.FromRgb(8, 39, 72)),
+                Padding = new Thickness(20)
+            });
+        }
 
-            // Click quay lại màn hình Giáo Trình
-            backButton.MouseLeftButtonDown += (s, args) => MenuGiaoTrinh_Click(null, null);
+        private void OpenDigitalTextbook(object sender, RoutedEventArgs e)
+            => OpenHtmlFile("Giáo trình điện tử", "index.html", "GiaoTrinh");
 
-            var rowBreaker = new Border
-            {
-                Width = 3000,
-                Height = 0,
-                Background = Brushes.Transparent
-            };
+        private void OpenDigitalLessons(object sender, RoutedEventArgs e)
+            => OpenHtmlFile("Bài giảng điện tử", "BaiGiang2/index.html");
 
-            wrpCards.Children.Add(backButton);
-            wrpCards.Children.Add(rowBreaker);
+        private void OpenTextbooks(object sender, RoutedEventArgs e)
+        {
+            ShowDetails("Giáo trình, tài liệu", MenuGiaoTrinh_Click);
+            wrpCards.Children.Clear();
 
             // ====== CÁC THẺ CON ======
             var subItems = new[]
@@ -196,10 +159,9 @@ namespace HeThongPhat
         // ==========================================
         // SỰ KIỆN BẤM VÀO "Bài Giảng " TRÊN SIDEBAR
         // ==========================================
-        private void MenuBaiGiang_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void MenuBaiGiang_Click(object sender, RoutedEventArgs e)
         {
-            // 1. Đổi dòng tiêu đề
-            txtMainTitle.Text = "📂 BÀI GIẢNG";
+            ShowDetails("Bài giảng");
             
             // 2. Xóa sạch các thẻ cũ trên màn hình
             wrpCards.Children.Clear();
@@ -231,66 +193,16 @@ namespace HeThongPhat
 
         private void BaiGiang1_ShowSubMenu(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            txtMainTitle.Text = "📂 BÀI GIẢNG WORD — CHỌN BÀI";
+            ShowWordLessons(MenuBaiGiang_Click);
+        }
+
+        private void OpenWordLessons(object sender, RoutedEventArgs e)
+            => ShowWordLessons(MenuGiaoTrinh_Click);
+
+        private void ShowWordLessons(RoutedEventHandler parent)
+        {
+            ShowDetails("Bài giảng Word", parent);
             wrpCards.Children.Clear();
-
-            // ====== NÚT QUAY LẠI ĐẸP, ĐÚNG KÍCH THƯỚC ======
-            var backButton = new Border
-            {
-                Width = 150,
-                Height = 42,
-                Margin = new Thickness(0, 0, 25, 25),
-                CornerRadius = new CornerRadius(10),
-                Background = new SolidColorBrush(Color.FromRgb(220, 53, 69)),
-                Cursor = System.Windows.Input.Cursors.Hand,
-                Effect = new DropShadowEffect
-                {
-                    BlurRadius = 10,
-                    ShadowDepth = 3,
-                    Color = Colors.Black,
-                    Opacity = 0.2
-                },
-                Child = new StackPanel
-                {
-                    Orientation = Orientation.Horizontal,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center,
-                    Children =
-            {
-                new TextBlock
-                {
-                    Text = "⬅",
-                    FontSize = 16,
-                    Foreground = Brushes.White,
-                    VerticalAlignment = VerticalAlignment.Center
-                },
-                new TextBlock
-                {
-                    Text = "  Quay lại",
-                    FontSize = 14,
-                    FontWeight = FontWeights.Bold,
-                    Foreground = Brushes.White,
-                    VerticalAlignment = VerticalAlignment.Center
-                }
-            }
-                }
-            };
-
-            // Click quay lại màn hình Bài Giảng
-            backButton.MouseLeftButtonDown += (s, args) => MenuBaiGiang_Click(null, null);
-
-            // Thêm spacer trong suốt để nút back chiếm 1 dòng riêng (đẩy card xuống dòng kế)
-            // Kỹ thuật: thêm 1 Border trong suốt rộng đủ để lấp đầy phần còn lại của hàng
-            var rowBreaker = new Border
-            {
-                // Chiều rộng lớn đủ để xuống dòng, nhưng trong suốt hoàn toàn
-                Width = 3000,
-                Height = 0,
-                Background = Brushes.Transparent
-            };
-
-            wrpCards.Children.Add(backButton);
-            wrpCards.Children.Add(rowBreaker); // Ép xuống dòng mới
 
             // ====== CÁC THẺ CON ======
             var subItems = new[]
@@ -308,46 +220,52 @@ namespace HeThongPhat
                 wrpCards.Children.Add(card);
             }
         }
-        // ==========================================
-        // SỰ KIỆN BẤM VÀO "DỮ LIỆU MÔ PHỎNG" TRÊN SIDEBAR
-        // ==========================================
-        private void MenuDuLieuMoPhong_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void MenuDuLieuMoPhong_Click(object sender, RoutedEventArgs e)
         {
-            // 1. Đổi dòng tiêu đề
-            txtMainTitle.Text = "📝 DỮ LIỆU MÔ PHỎNG";
-            
-            // 2. Xóa sạch các thẻ cũ trên màn hình
+            ShowDetails("Dữ liệu mô phỏng");
             wrpCards.Children.Clear();
-
-            // 3. Khai báo 5 khối dữ liệu mới lấy từ sơ đồ Nam gửi, kèm tên cửa sổ
-            var radarModules = new[]
+            (string File, Func<UserControl> CreateView)[] diagrams =
             {
-                new { Title = "Tạo tín hiệu phát và ngoại sai", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(76, 175, 80), Emoji = "📡", Window = "TuTTH" },
-                new { Title = "Khuếch đại sơ bộ", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(33, 150, 243), Emoji = "📻", Window = "TuKDSB" },
-                new { Title = "Khuếch đại công suất", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(244, 67, 54), Emoji = "🔋", Window = "TuKDCS" },
-                new { Title = "Tủ điều chế", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(255, 87, 34), Emoji = "🎛️", Window = "TuDC" },
-                new { Title = "Nắn dòng cao áp", Sub = "KHỐI CHỨC NĂNG", Color = Color.FromRgb(233, 30, 99), Emoji = "⚡", Window = "TunanDCA" }
+                ("Sơ đồ chức năng bộ tự động bù khử, chống nhiễu tạp tích cực (354ПУ05).png", () => new Tu354PU05()),
+                ("Sơ đồ chức năng chống nhiễu tạp tích cực không cố định,khuếch đại các tín hiệu trung tần và tạo dao động định pha (354ПУ07).png", () => new Tu354PU07()),
+                ("Sơ đồ chức năng của khối đo hệ số tạp và tạo tín hiệu kiểm tra (194ПУ15).png", () => new Tu194PU15()),
+                ("Sơ đồ chức năng của khối tạo dao động trung tần và xung định pha (354ПУ01).png", () => new Tu354PU01()),
+                ("Sơ đồ chức năng khối chống nhiễu tạp tích cực không cố định và khuếch đại các tín hiệu trung tần (354ПУ06).png", () => new Tu354PU06()),
+                ("Sơ đồ chức năng tuyến cao tần.png", () => new TuTuyenCaoTan()),
             };
 
-            // 4. Vòng lặp vẽ 5 cái Thẻ (Card) mới tinh lên màn hình
-            foreach (var module in radarModules)
+            foreach (var diagram in diagrams)
             {
-                // Truyền module.Window vào làm windowTag
-                var card = CreateModernDataCard(module.Title, module.Sub, module.Color, module.Emoji, module.Window);
-
-                // Gắn sự kiện click cho thẻ để mở cửa sổ
-                card.MouseLeftButtonDown += Card_MouseLeftButtonDown;
-
+                string title = System.IO.Path.GetFileNameWithoutExtension(diagram.File).Replace(",k", ", k");
+                var card = CreateModernDataCard(title, "", Color.FromRgb(33, 150, 243), "📡", diagram.File);
+                card.MouseLeftButtonDown += (_, _) =>
+                {
+                    var view = diagram.CreateView();
+                    view.DataContext = new
+                    {
+                        DiagramTitle = title,
+                        DiagramImage = new BitmapImage(new Uri("pack://application:,,,/HeThongPhat;component/Assets/" + diagram.File))
+                    };
+                    new Window
+                    {
+                        Owner = this,
+                        Title = title,
+                        Content = view,
+                        WindowStyle = WindowStyle.None,
+                        WindowState = WindowState.Maximized,
+                        WindowStartupLocation = WindowStartupLocation.CenterOwner
+                    }.Show();
+                };
                 wrpCards.Children.Add(card);
             }
         }
+
         // ==========================================
         // SỰ KIỆN BẤM VÀO "Thi TN"TRÊN SIDEBAR
         // ==========================================
-        private void MenuTN_Click(object sender, MouseButtonEventArgs e)
+        private void MenuTN_Click(object sender, RoutedEventArgs e)
         {
-            // Đổi dòng tiêu đề
-            txtMainTitle.Text = "📝 CÁC CÂU HỎI TRẮC NGHIỆM VỀ HỆ THỐNG";
+            ShowDetails("Câu hỏi kiểm tra");
 
             // Xóa sạch các thẻ cũ trên màn hình
             wrpCards.Children.Clear();
@@ -377,10 +295,17 @@ namespace HeThongPhat
         // ==========================================
         // SỰ KIỆN BẤM VÀO "Video " TRÊN SIDEBAR
         // ==========================================
-        private void MenuVideo_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void MenuVideo_Click(object sender, RoutedEventArgs e)
         {
-            // 1. Đổi dòng tiêu đề
-            txtMainTitle.Text = "🎬 VIDEO HUẤN LUYỆN";
+            ShowVideos(null);
+        }
+
+        private void OpenVideos(object sender, RoutedEventArgs e)
+            => ShowVideos(MenuGiaoTrinh_Click);
+
+        private void ShowVideos(RoutedEventHandler? parent)
+        {
+            ShowDetails("Video huấn luyện", parent);
 
             // 2. Xóa sạch các thẻ cũ trên màn hình
             wrpCards.Children.Clear();
@@ -399,85 +324,11 @@ namespace HeThongPhat
             // 4. Tạo các thẻ video
             foreach (var video in trainingVideos)
             {
-                var card = CreateVideoCard(video.Title, video.Sub, video.Color, video.Emoji, video.VideoFile);
+                var card = CreateModernDataCard(video.Title, video.Sub, video.Color, video.Emoji, $"{video.VideoFile}|{video.Title}");
                 card.MouseLeftButtonDown += Process_MouseLeftVideo;
                 wrpCards.Children.Add(card);
             }
         }
-        // ==========================================
-        // SỰ KIỆN BẤM VÀO THẺ DỮ LIỆU TRÊN MÀN HÌNH CHÍNH
-        // ==========================================
-        private void Card_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            // Lấy Border được click
-            Border clickedCard = sender as Border;
-            if (clickedCard == null || clickedCard.Tag == null) return;
-
-            string controlName = clickedCard.Tag.ToString();
-
-            // Khai báo một UserControl thay vì Window
-            UserControl targetControl = null;
-            string windowTitle = "Chi tiết sơ đồ";
-
-            // Tạo UserControl tương ứng dựa trên Tag Nam đã đặt
-            switch (controlName)
-            {
-                case "TuDC":
-                    targetControl = new TuDC();
-                    windowTitle = "Sơ đồ Tủ điều chế";
-                    break;
-                case "TunanDCA":
-                    targetControl = new TunanDCA();
-                    windowTitle = "Sơ đồ Nắn dòng cao áp";
-                    break;
-                case "TuKDSB":
-                    targetControl = new TuKDSB();
-                    windowTitle = "Sơ đồ Khuếch đại sơ bộ";
-                    break;
-                case "TuKDCS":
-                    targetControl = new TuKDCS();
-                    windowTitle = "Sơ đồ Khuếch đại công suất";
-                    break;
-                case "TuTTH":
-                    targetControl = new TuTTH();
-                    windowTitle = "Sơ đồ Tạo tín hiệu thăm dò";
-                    break;
-            }
-
-            if (targetControl != null)
-            {
-                // BÍ THUẬT: Tạo một cái Window "vỏ bọc" và nhét UserControl của Nam vào
-                Window popupWindow = new Window
-                {
-                    Title = windowTitle,
-                    Content = targetControl, // Nhét bức tranh (UserControl) vào khung (Window)
-                    WindowStyle = WindowStyle.None,        // Xóa thanh tiêu đề (mất nút X, thu bé)
-                    WindowState = WindowState.Maximized,   // Phóng to tràn toàn bộ màn hình
-                    WindowStartupLocation = WindowStartupLocation.CenterOwner,
-                    Owner = this,
-                    // WindowStyle = WindowStyle.ToolWindow // Bỏ comment dòng này nếu muốn cửa sổ popup trông giống thanh công cụ nhỏ
-                };
-
-                popupWindow.Show(); // Hiển thị cửa sổ chứa UserControl lên
-            }
-        }
-
-        private void Process_MouseLeftGiaoTrinh(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            if (sender is Border numGiaoTrinh && numGiaoTrinh.Tag is string windowTag)
-            {
-                switch (windowTag)
-                {
-                    case "GiaoTrinh2":
-                        OpenHtmlFile("Giáo trình Điện tử", "index.html", "GiaoTrinh");
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-
-    // Phương thức dùng chung để mở file PDF
     private void OpenPdfFile(string title, string pdfFile, string resourcePath)
     {
         try
@@ -596,85 +447,9 @@ namespace HeThongPhat
         // ==========================================
         // SỰ KIỆN BẤM NÚT THOÁT TRÊN SIDEBAR
         // ==========================================
-        private void BtnThoat_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void BtnThoat_Click(object sender, RoutedEventArgs e)
         {
             Application.Current.Shutdown();
-        }
-
-        private Border CreateVideoCard(string title, string subtitle, Color themeColor, string iconEmoji, string videoFile)
-        {
-            // 1. Tạo khung card
-            var cardFrame = new Border
-            {
-                Width = 260, // Tăng chiều rộng cho video card
-                Height = 200, // Tăng chiều cao cho video card
-                Margin = new Thickness(0, 0, 20, 20),
-                Tag = $"{videoFile}|{title}", // Gắn tên file video vào đây để biết video nào cần mở
-                CornerRadius = new CornerRadius(15), // Bo góc mềm mại hơn
-                Background = Brushes.White,
-                Effect = new DropShadowEffect
-                {
-                    Color = Colors.Gray,
-                    Direction = 320,
-                    ShadowDepth = 5,
-                    Opacity = 0.5,
-                    BlurRadius = 10
-                }
-            };
-
-            // 2. Phần nội dung bên trong card
-            var cardContent = new StackPanel
-            {
-                VerticalAlignment = VerticalAlignment.Center,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                Margin = new Thickness(10)
-            };
-            cardFrame.Child = cardContent;
-
-            // 3. Thêm biểu tượng video
-            var iconCircle = new Border
-            {
-                Width = 70,
-                Height = 70,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                Margin = new Thickness(0, 0, 0, 10),
-                CornerRadius = new CornerRadius(35),
-                Background = new SolidColorBrush(Color.FromArgb(50, themeColor.R, themeColor.G, themeColor.B))
-            };
-
-            iconCircle.Child = new TextBlock
-            {
-                Text = iconEmoji,
-                FontSize = 30,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center
-            };
-            cardContent.Children.Add(iconCircle);
-
-            // 4. Thêm tiêu đề video
-            cardContent.Children.Add(new TextBlock
-            {
-                Text = title,
-                FontSize = 16,
-                FontWeight = FontWeights.Bold,
-                Foreground = Brushes.Black,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                TextAlignment = TextAlignment.Center,
-                TextWrapping = TextWrapping.Wrap,
-                Width = 220
-            });
-
-            // 5. Thêm phụ đề video
-            cardContent.Children.Add(new TextBlock
-            {
-                Text = subtitle,
-                FontSize = 12,
-                Foreground = Brushes.Gray,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                Margin = new Thickness(0, 10, 0, 0)
-            });
-
-            return cardFrame;
         }
 
         private void Process_MouseLeftVideo(object sender, MouseButtonEventArgs e)

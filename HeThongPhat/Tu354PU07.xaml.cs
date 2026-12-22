@@ -17,16 +17,16 @@ using System.Windows.Shapes;
 namespace HeThongPhat
 {
     /// <summary>
-    /// Interaction logic for TuKDSB.xaml
+    /// Interaction logic for Tu354PU07.xaml
     /// </summary>
-    public partial class TuKDSB : UserControl
+    public partial class Tu354PU07 : UserControl
     {
         public event EventHandler EndButtonClicked;
         private Storyboard _sb;
         private bool _isPaused;
         private MediaPlayer _audioPlayer = new MediaPlayer();
 
-        public TuKDSB()
+        public Tu354PU07()
         {
             InitializeComponent();
             ResetAll();

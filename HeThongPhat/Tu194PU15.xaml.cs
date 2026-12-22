@@ -7,7 +7,7 @@ using System.Windows.Shapes;
 
 namespace HeThongPhat
 {
-    public partial class TuKDCS : UserControl
+    public partial class Tu194PU15 : UserControl
     {
         public event EventHandler EndButtonClicked;
         private Storyboard _sb;
@@ -17,7 +17,7 @@ namespace HeThongPhat
         // ═══════════════════════════════════════════════════════
         //  CONSTRUCTOR
         // ═══════════════════════════════════════════════════════
-        public TuKDCS()
+        public Tu194PU15()
         {
             InitializeComponent();
             ResetAll();
